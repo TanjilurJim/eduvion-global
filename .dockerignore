@@ -1,0 +1,36 @@
+# Dependencies
+node_modules
+
+# Next.js build output
+.next
+out
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Git
+.git
+.gitignore
+
+# Docker configuration
+Dockerfile*
+compose*.yaml
+.dockerignore
+
+# IDE
+.vscode
+.idea
+
+# Logs
+*.log
+
+# Testing
+coverage
+
+# TypeScript
+*.tsbuildinfo
+
+# Documentation
+*.md

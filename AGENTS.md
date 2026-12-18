@@ -1,0 +1,28 @@
+# Eduvion Global project rules
+
+Read `AGENTS (2).md`, `PROJECT_CONTEXT.md`, `ARCHITECTURE.md` and `REQUIREMENTS.md` before planning or changing code. Keep these project rules outside the generated Next.js blocks.
+
+## Production decisions
+
+- Build incrementally to production standards from the first milestone. A cached Docker image or a convenient local setup alone never justifies a technology or version choice.
+- For significant decisions, compare viable alternatives and explain the recommendation using support lifetime, maturity, compatibility, security, maintainability, expected load and upgrade or migration risks. Verify version and lifecycle claims against official sources.
+- Keep development and production on the same major versions. PostgreSQL 18 is the agreed baseline for both. Review and test patch updates regularly, pin production images by digest and plan major upgrades with tested backups and recovery steps.
+- Document approved decisions and their rationale in the relevant project docs. Explain setup step by step, using Laravel and phpMyAdmin comparisons where helpful.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
