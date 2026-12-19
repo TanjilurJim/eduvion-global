@@ -13,7 +13,7 @@ These are conventions. Creating a branch does not provision a site, configure Gi
 
 1. Before editing, run `git status -sb`. Tell Jim the current branch and intended pull request target. Preserve unrelated changes. If on a long-lived branch, move to an appropriate task branch before editing. If the base or ownership of existing work is unclear, flag it first.
 2. Start short-lived branches from up-to-date `develop`. Use lowercase names such as `feature/navbar`, `fix/menu-links`, `docs/branch-strategy` or `chore/docker-dev`. Use Conventional Commits, for example `docs: document release workflow`.
-3. Before committing, review staged changes for credentials and unintended files. Keep real environment files out of Git. Run applicable checks and report anything skipped.
+3. Include a [dated change note](CHANGE_NOTES.md) in every authored commit. Before committing, review staged changes for credentials and unintended files. Keep real environment files out of Git. Run applicable checks and report anything skipped.
 4. Before pushing or opening a pull request, remind Jim of the source and target. Use pull requests into `develop`, then a release pull request from `develop` to `main`. Avoid direct work on either long-lived branch. Initial publication of an unchanged branch is a setup exception.
 5. Never infer permission to push, merge or deploy from this document. Before a production release, identify the tested version, approval, migration risks, backup and rollback plan.
 

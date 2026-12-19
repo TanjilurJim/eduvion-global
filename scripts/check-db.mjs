@@ -1,10 +1,8 @@
-import { sql } from "drizzle-orm";
-import { getDatabase } from "../src/infrastructure/database/index.ts";
+import { checkDatabase, getDatabase } from "../src/infrastructure/database/index.ts";
 
 const db = getDatabase();
 try {
-  const { rows } = await db.execute(sql`select 1 as ok`);
-  if (rows[0]?.ok !== 1) throw new Error("Unexpected result");
+  await checkDatabase();
   console.log("Drizzle connected to PostgreSQL.");
 } catch {
   console.error("Database check failed. Check DATABASE_URL and database readiness.");

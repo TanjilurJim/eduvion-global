@@ -1,5 +1,7 @@
 # Eduvion Global
 
+[Documentation index](docs/README.md) · [Change history](docs/changes/) · [Before committing](docs/CHANGE_NOTES.md)
+
 ## Local development
 
 Install Docker Engine with Compose and the VS Code Dev Containers extension. Run the following from the project root in Ubuntu. If you already have a configured `.env`, skip the copy.
@@ -43,7 +45,7 @@ docker compose -f compose.yaml -f compose.dev.yaml down
 
 The app binds to loopback. PostgreSQL is available inside Compose at `db:5432`. Keep the same project name to reuse local data. Adding `-v` to `down` deletes the database volume.
 
-See [branch and release conventions](BRANCH_STRATEGY.md) for the separate hosted environments.
+See [branch and release conventions](docs/BRANCH_STRATEGY.md) for the separate hosted environments.
 
 ## Drizzle and PostgreSQL
 
@@ -54,3 +56,9 @@ Run these commands inside the app container. If the dependency volume predates t
 3. Review the SQL, confirm the local target, then run `npm run db:migrate` to apply pending migrations. Commit schema changes, SQL and metadata together.
 
 Production migrations require a separate reviewed release step and a tested backup. Never run migrations automatically on app startup.
+
+## Readiness
+
+With `npm run dev` running, open [GET /api/health](http://localhost:3000/api/health) or run `node scripts/check-health.mjs` in a second container terminal. Expect HTTP 200 and `{"status":"healthy"}`. The endpoint runs a read-only PostgreSQL query on every request. HTTP 503 and `{"status":"unhealthy"}` mean the check failed. Check the database service and run `npm run db:check` inside the app. A connection refusal from localhost may mean Next.js itself is stopped.
+
+For a failure test, start a separate process inside the container with `DATABASE_URL=postgresql://127.0.0.1:1/test npm run start -- -H 127.0.0.1 -p 3212` after `npm run build`. Run `node scripts/check-health.mjs http://127.0.0.1:3212 unhealthy` in another terminal, then stop the test server with Ctrl+C. This leaves the running database and local credentials unchanged.

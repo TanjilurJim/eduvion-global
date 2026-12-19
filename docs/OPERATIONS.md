@@ -5,7 +5,7 @@ Scope: the entire Eduvion Global repository. Read this file before scaffolding, 
 
 ## Required project context — read before any code changes
 
-Read the root `PROJECT_CONTEXT.md`, `ARCHITECTURE.md` and `REQUIREMENTS.md` in full before proposing a plan or generating code. They carry the project decisions into local and future Codex sessions; do not assume access to ChatGPT conversation history or project memories. If missing or contradictory, ask Jim before making material decisions. Read README.md when it exists for actual commands and layout.
+Read the adjacent `PROJECT_CONTEXT.md`, `ARCHITECTURE.md` and `REQUIREMENTS.md` in full before proposing a plan or generating code. They carry the project decisions into local and future Codex sessions; do not assume access to ChatGPT conversation history or project memories. If missing or contradictory, ask Jim before making material decisions. Read ../README.md when it exists for actual commands and layout.
 
 - Approved architecture: loosely coupled modular monolith; one Next.js application, one PostgreSQL instance, feature-owned business logic and data access with explicit module contracts. Avoid cross-module repository imports, circular dependencies, unnecessary abstraction and premature microservices.
 - Phase 1: public website and protected administrative CMS to customize page content/options, navigation, footer, banners and logo. Future CRM, chat, student portal, applications and integrations are deferred. Do not scaffold future features.
