@@ -75,6 +75,6 @@ Steps 2–5 are iterative, not rigid waterfall stages. Do not implement the comp
 - Storage choice: durable local volume vs external object store, uploaded media formats/limits and backup.
 - Which enquiries/forms, email notifications or analytics belong in Phase 1, if any.
 - Design system, rich-text editor and exact database schema, dependency versions and testing tools.
-- Deployment automation and certificate renewal plan, when production release is scheduled.
+- Confirm Coolify integration with host Nginx, backup and rollback procedures, and certificate renewal before rollout. Both hosted sites use manual deployments as specified in [BRANCH_STRATEGY.md](BRANCH_STRATEGY.md).
 
 Resolve only the decisions needed for the current milestone. Record approved choices before expanding scope. Never invent business rules or use real student/client data in fixtures.

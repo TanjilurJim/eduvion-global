@@ -1,6 +1,10 @@
 # Eduvion Global project rules
 
+Read [BRANCH_STRATEGY.md](BRANCH_STRATEGY.md) before changes. Check the current branch, remind Jim of the intended merge target and flag any mismatch before editing, committing, pushing or releasing.
+
 Read `AGENTS (2).md`, `PROJECT_CONTEXT.md`, `ARCHITECTURE.md` and `REQUIREMENTS.md` before planning or changing code. Keep these project rules outside the generated Next.js blocks.
+
+Use manual self-hosted Coolify deployments for both sites. Dev builds from `develop` and Production rebuilds from `main`. Keep auto-deploy off. A merge grants no deployment permission. Preserve host Nginx and require explicit authorization for VPS changes.
 
 ## Production decisions
 

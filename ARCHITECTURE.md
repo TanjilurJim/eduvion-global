@@ -29,6 +29,12 @@ Private Compose network -> PostgreSQL:5432
 
 Local development uses Compose with a local app port and dev credentials. PostgreSQL is reachable by the app using the Compose service hostname, not localhost. No public DB, Redis or Docker API. Nginx remains on the VPS host, not part of this Compose stack. See AGENTS.md for operational constraints, wildcard TLS, certificate renewal, firewall and tested server versions.
 
+### Hosted environments and deployment
+
+Plan one self-hosted Coolify project on the existing VPS with two isolated environments. Dev serves developer testing and client acceptance at `dev.eduvion-global.com`. Production serves `www.eduvion-global.com`. The topology above describes Production. Give Dev a separate loopback port and restrict access. Each site owns a PostgreSQL 18 instance, private network, credentials, persistent data and uploads.
+
+Keep host Nginx responsible for TLS and routing on ports 80 and 443. Verify proxy compatibility, dashboard access controls and VPS build capacity before installing Coolify. Schedule builds to avoid resource contention with Production. Manual Git builds avoid a deployment dependency on hosted CI minutes. See [the release workflow](BRANCH_STRATEGY.md) for branch mapping, approval and verification.
+
 ## 3. Module boundaries
 
 | Module | Owns | Public responsibilities |
