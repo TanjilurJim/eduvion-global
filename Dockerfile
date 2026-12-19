@@ -6,11 +6,18 @@ WORKDIR /app
 # Development stage
 FROM base AS development
 
-COPY package.json package-lock.json ./
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git openssh-client ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && chown node:node /app
 
-RUN npm ci
+USER node
 
-COPY . .
+COPY --chown=node:node package.json package-lock.json ./
+
+RUN npm ci && mkdir -p .next
+
+COPY --chown=node:node . .
 
 EXPOSE 3000
 

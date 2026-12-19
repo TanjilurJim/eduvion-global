@@ -6,6 +6,10 @@ Read `AGENTS (2).md`, `PROJECT_CONTEXT.md`, `ARCHITECTURE.md` and `REQUIREMENTS.
 
 Use manual self-hosted Coolify deployments for both sites. Dev builds from `develop` and Production rebuilds from `main`. Keep auto-deploy off. A merge grants no deployment permission. Preserve host Nginx and require explicit authorization for VPS changes.
 
+## Local development
+
+Jim prefers the VS Code **Dev Containers: Reopen in Container** workflow used in Yepnext. Check the setup status in PROJECT_CONTEXT.md first. Label commands for the Ubuntu host or the container terminal. Run Node.js, npm and project tooling in Docker and keep host Node.js optional. Keep Next.js startup manual in local development. Jim uses `npm run dev` and Ctrl+C in the attached terminal. Record verified setup and troubleshooting steps in README.md.
+
 ## Production decisions
 
 - Build incrementally to production standards from the first milestone. A cached Docker image or a convenient local setup alone never justifies a technology or version choice.

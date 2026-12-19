@@ -31,6 +31,10 @@ Self-hosted Coolify is selected for manual Git builds. Dev follows `develop` and
 
 ## Next task: local foundation
 
+On `chore/docker-dev` targeting `develop`, Compose and VS Code now share the development stack. See README.md for startup. On 19 December the Docker build, Compose validation, Dev Containers CLI attachment, Git and npm access, lint, TypeScript, HTTP 200 and live source recompilation passed. The app ran as UID 1000 and reached db:5432. PostgreSQL 18 retained its cluster identifier across container recreation. No database host port was published.
+
+Pending checks include interactive VS Code reopening and browser Fast Refresh, production builds and authenticated application queries with Drizzle.
+
 Continue the existing scaffold. Verify local Docker development and production builds before feature work. Include a reproducible dev and prod Docker configuration, PostgreSQL persistence, Drizzle connection/tooling, safe env templates, README, health check and smoke tests. Do not design the final business schema, install unrelated services or build future modules. Leave DNS/VPS unchanged.
 
 After successfully validating the foundation, review Figma and final Phase 1 requirements with Jim before implementing the CMS. As milestones are completed, update this context with actual files, test results and pending decisions; do not promote assumptions into verified facts.
