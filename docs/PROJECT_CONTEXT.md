@@ -2,9 +2,9 @@
 
 Checkpoint: 18 December 2026 (Bangladesh time).
 
-## Current handoff — 19 December 2026
+## Current handoff — 20 December 2026
 
-The local stack includes pgAdmin, manual Next.js startup, Drizzle and the [readiness endpoint](../README.md#readiness). The production Docker stack passed local rehearsal. VPS verification, Coolify integration and deployment remain pending. Read [change notes](changes/) for decisions and [the note guide](CHANGE_NOTES.md) before committing. Earlier checkpoints below describe the state on their recorded dates.
+The local stack includes pgAdmin, manual Next.js startup, Drizzle and the [readiness endpoint](../README.md#readiness). The production Docker stack passed local rehearsal. Jim reports Coolify v4.7.13 installed and the private GitHub repository connected with a read-only ED25519 deploy key. Follow [the hosted setup](deployment.md#hosted-coolify-configuration) for automatic Dev deployment from `develop` and manual Production from `main`. Hosted behavior remains unverified. Read [change notes](changes/) for decisions and [the note guide](CHANGE_NOTES.md) before committing. Earlier checkpoints below describe the state on their recorded dates.
 
 ## Why this file exists
 
@@ -31,7 +31,7 @@ Hostinger Debian 13 amd64 VPS, 4 vCPU, approximately 16 GB RAM, approximately 20
 
 GitHub repository `TanjilurJim/eduvion-global` and the local Next.js scaffold exist. PostgreSQL 18 is the baseline. Use Laravel and phpMyAdmin comparisons when guiding Jim.
 
-Self-hosted Coolify is selected for manual Git builds. Dev follows `develop` and doubles as client acceptance. Production rebuilds from `main` after approval. Keep automatic deployments disabled. Read [BRANCH_STRATEGY.md](BRANCH_STRATEGY.md) before changes. Coolify installation, routing and hosted deployments remain pending and require authorization.
+The original manual Dev policy was superseded on 20 December 2026. Dev follows `develop` and doubles as client acceptance. Production rebuilds from `main` after approval. Dev now follows signed GitHub pushes. Read [BRANCH_STRATEGY.md](BRANCH_STRATEGY.md) before changes. Routing and hosted deployment changes require authorization.
 
 ## Next task: local foundation
 
@@ -49,6 +49,6 @@ On `chore/drizzle-setup` targeting `develop`, the server-only Drizzle connection
 
 ## Local production rehearsal — 19 December 2026
 
-Branch `chore/docker-production` targets `develop`. See [the results](changes/2026-12-19-production-docker.md) and [runbook](deployment.md). After review and merge, return to VPS verification and SSH review with Jim, then plan Coolify for restricted Dev. No server access, deployment or production credentials were used.
+Branch `chore/docker-production` targets `develop`. See [the results](changes/2026-12-19-production-docker.md) and [runbook](deployment.md). See the 20 December handoff above for the current deployment plan. No server access, deployment or production credentials were used.
 
 The optional [pgAdmin rehearsal connection](../README.md#optional-local-production-simulation-in-pgadmin) was verified locally with both databases and with rehearsal access disabled. Reattach after container recreation. Hosted Dev and Production still require independent PostgreSQL provisioning.

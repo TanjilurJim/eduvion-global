@@ -1,0 +1,7 @@
+# Select /compose.coolify.yaml in Coolify's Git Compose build pack.
+# One path list merges the production override before importing the model.
+include:
+  - path:
+      - ./compose.yaml
+      - ./compose.prod.yaml
+      - ./docker/coolify-runtime.yaml

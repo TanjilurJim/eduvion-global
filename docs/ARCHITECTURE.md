@@ -49,7 +49,7 @@ The [production Compose stack](deployment.md) uses a standalone Next.js runner a
 
 Plan one self-hosted Coolify project on the existing VPS with two isolated environments. Dev serves developer testing and client acceptance at `dev.eduvion-global.com`. Production serves `www.eduvion-global.com`. The topology above describes Production. Give Dev a separate loopback port and restrict access. Each site owns a PostgreSQL 18 instance, private network, credentials, persistent data and uploads.
 
-Keep host Nginx responsible for TLS and routing on ports 80 and 443. Verify proxy compatibility, dashboard access controls and VPS build capacity before installing Coolify. Schedule builds to avoid resource contention with Production. Manual Git builds avoid a deployment dependency on hosted CI minutes. See [the release workflow](BRANCH_STRATEGY.md) for branch mapping, approval and verification.
+Keep host Nginx responsible for TLS and routing on ports 80 and 443. Coolify uses Custom (None) proxy mode. Keep the dashboard private via SSH tunnelling. Only the signed GitHub webhook route may be forwarded publicly to Coolify. Dev follows pushes to `develop` automatically. Production requires a manual release from `main`. Both use [the hosted Compose entry point](../compose.coolify.yaml). Check VPS capacity before enabling automatic builds. See [the release workflow](BRANCH_STRATEGY.md) for branch mapping, approval and verification.
 
 ## 3. Module boundaries
 

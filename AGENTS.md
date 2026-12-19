@@ -4,7 +4,7 @@ Read [BRANCH_STRATEGY.md](docs/BRANCH_STRATEGY.md) before changes. Check the cur
 
 Read `docs/OPERATIONS.md`, `docs/PROJECT_CONTEXT.md`, `docs/ARCHITECTURE.md` and `docs/REQUIREMENTS.md` before planning or changing code. Keep these project rules outside the generated Next.js blocks.
 
-Use manual self-hosted Coolify deployments for both sites. Dev builds from `develop` and Production rebuilds from `main`. Keep auto-deploy off. A merge grants no deployment permission. Preserve host Nginx and require explicit authorization for VPS changes.
+Read [the Coolify runbook](docs/deployment.md#hosted-coolify-configuration) before release work. A push or merge to `develop` can trigger an automatic GitHub webhook deployment to https://dev.eduvion-global.com. Treat it as a deployment action requiring authorization. Production from `main` is manual only with explicit approval. Use `/compose.coolify.yaml` for both hosted sites. Preserve host Nginx and wildcard SSL, Coolify Custom (None) proxy mode and SSH-only dashboard access. Only the exact signed GitHub webhook endpoint may be exposed from Coolify. Require explicit authorization for VPS changes.
 
 ## Change history
 

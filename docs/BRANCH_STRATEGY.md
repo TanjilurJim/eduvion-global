@@ -4,7 +4,7 @@ Use two long-lived branches and two hosted sites. Local development stays on loc
 
 | Branch | Planned site | Release policy |
 | --- | --- | --- |
-| `develop` | `dev.eduvion-global.com` | Manually deploy in Coolify after checks pass |
+| `develop` | `dev.eduvion-global.com` | Automatically deploy via signed GitHub push webhook |
 | `main` | `www.eduvion-global.com` | Manually rebuild and deploy in Coolify after explicit production approval |
 
 These are conventions. Creating a branch does not provision a site, configure GitHub protections or authorize deployment.
@@ -17,12 +17,12 @@ These are conventions. Creating a branch does not provision a site, configure Gi
 4. Before pushing or opening a pull request, remind Jim of the source and target. Use pull requests into `develop`, then a release pull request from `develop` to `main`. Avoid direct work on either long-lived branch. Initial publication of an unchanged branch is a setup exception.
 5. Never infer permission to push, merge or deploy from this document. Before a production release, identify the tested version, approval, migration risks, backup and rollback plan.
 
-## Manual releases with self-hosted Coolify
+## Automatic Dev and manual Production
 
-Configure both applications for **Manual deployments only**. A push or merge updates GitHub without changing either live site. This workflow needs no GitHub Actions deployment jobs or external image registry.
+Follow the [Coolify runbook](deployment.md#hosted-coolify-configuration). Only Dev receives webhook deployments. Keep Production on **Manual deployments only**. A push or merge into `develop` can change the hosted Dev site. Obtain approval before triggering it.
 
-1. Merge the task pull request into `develop` after local checks. Confirm the intended commit is at the branch tip and click **Deploy** on the Dev application. Coolify builds from Git using the project Dockerfile. Record the deployed commit and verify health and affected workflows.
-2. Complete developer and client acceptance testing on Dev. Hold further Dev deployments during review. If the candidate changes, retest it before release.
+1. Complete local checks and review migration sequencing before merging into `develop`. Verify the signed push delivery and that Coolify built the intended revision through `/compose.coolify.yaml`. Record the deployed commit and verify health and affected workflows.
+2. Complete developer and client acceptance testing on Dev. Hold further merges into `develop` during review. If the candidate changes, retest it before release.
 3. Open a release pull request from `develop` to `main`. Compare the proposed source tree with the tested commit. For a merge commit, the commit ID can differ. Stop if the source differs and test the revised candidate.
 4. After review and merge, verify the `main` tip, explicit production approval, backup, migration and rollback plan. Click **Deploy** on Production. Coolify rebuilds from `main` with production settings. Use locked dependencies and pinned base images because this is a separate build.
 5. Verify the deployed revision, health endpoint, public pages and admin access. Record the release and retain the previous working image. If checks fail, follow the rollback plan and assess database compatibility before reverting the app.
@@ -31,4 +31,4 @@ Configure both applications for **Manual deployments only**. A push or merge upd
 
 - Run lint, type checks, tests and a production build for application changes.
 - Restrict Dev access. Use separate Compose projects, ports, networks, credentials, databases, volumes and uploads. Test with synthetic data. Apply reviewed migrations separately and preserve production content.
-- For urgent production fixes, branch from `main` as `hotfix/<summary>`. With approval, temporarily select the hotfix branch for Dev and manually test the isolated fix there before releasing through a pull request to `main`. Bring the fix back into `develop` and restore Dev to `develop` and manually redeploy.
+- For urgent production fixes, branch from `main` as `hotfix/<summary>`. Test the isolated fix locally and obtain approval for a separate hosted test if needed before releasing through a pull request to `main`. Bring the fix back into `develop` via a reviewed PR and verify the resulting webhook deployment.

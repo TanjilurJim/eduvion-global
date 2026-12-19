@@ -49,7 +49,7 @@ Build an original, production-ready Eduvion Global web application using Next.js
 | Docker Compose | Installed and verified, v5.8.1 (CLI plugin: docker compose) |
 | Docker runtime / build tools | containerd.io 2.4.3 and Buildx 0.39.1 installed, as shown in APT output |
 | Docker smoke test | Verified: docker run --rm hello-world successfully pulled the amd64 image and printed Hello from Docker! on 18 December 2026 |
-| Portainer / Coolify | Neither installed at this checkpoint. Coolify selected subsequently for manual deployments |
+| Portainer / Coolify | Neither installed at the original checkpoint. Jim reported Coolify v4.7.13 installed on 20 December 2026. |
 | PostgreSQL / pgAdmin | Planned, not verified installed |
 | Redis | Optional, only when justified; not verified installed |
 | Uptime Kuma / Beszel / Restic | Planned, not verified installed |
@@ -91,7 +91,7 @@ Private Docker network --> PostgreSQL service :5432 (persistent volume)
 - Existing Nginx site config observed at /etc/nginx/sites-available/eduvion-global.com, enabled via symlink. Inspect effective config with nginx -T before any change. Preserve Coming Soon page until authorized cutover.
 - Later, configure proxy headers (Host, X-Real-IP, X-Forwarded-For, X-Forwarded-Proto), streaming behavior and appropriate request limits. Trust forwarded headers only from controlled proxies. Run nginx -t before any reload.
 - Text chat over WebSocket/WSS or Socket.IO can use existing HTTPS 443 with proper proxy upgrade configuration; no extra public chat port by default. Consider Redis only for genuine queue/cache/presence or multi-instance requirements.
-- Follow BRANCH_STRATEGY.md for manual Coolify builds and releases. Verify compatibility with existing host Nginx before installation and do not start its default proxy on occupied ports. Do not assume its dashboard, extra ports or SSH configuration already exist.
+- Follow [the hosted deployment guide](deployment.md#hosted-coolify-configuration) for automatic Dev and manual Production. Keep Custom (None) proxy mode, host Nginx, wildcard TLS and SSH-tunnel dashboard access. Only the exact signed webhook endpoint may be public.
 - Prefer SSH tunnels/VPN or restricted authenticated access for management dashboards. Do not expose the Docker API, sockets, database, Redis or administrative web UI publicly by default. Hostinger firewall is not a replacement for restrictive Docker port bindings and application authorization.
 
 ## 4. Local-first Docker deliverables
@@ -187,7 +187,7 @@ ss -tulnp
 Docker is already working on the VPS as of the checkpoint. Do not reinstall it or downgrade it just to match a tutorial. Verify again before deploying. If a different host lacks Docker, follow the official Docker Debian 13 repository installation guide. Check for conflicting packages and existing containers before replacing anything. Do not install or remove packages blindly.
 
 - Verify public site and SSH from a separate client after firewall or Nginx changes. Current firewall only permits inbound 22/80/443; no extra inbound ports needed for the normal app architecture.
-- Before deploying, verify authorized Coolify access to TanjilurJim/eduvion-global, check the branch and manual deployment setting for each environment, provision environment values and document image tags and rollback.
+- Before deploying, verify authorized Coolify access to TanjilurJim/eduvion-global, verify the signed push webhook for develop and manual-only mode for main, provision environment values and document image tags and rollback.
 - Run Compose production build/start with validated config, ensure DB healthy, run reviewed migrations, test app directly on loopback, then switch Nginx route from Coming Soon to app only with permission. Verify HTTPS, redirect, app routes and health. Keep prior Nginx config and app image/backup for rollback.
 - Prefer private PostgreSQL and pgAdmin access (e.g. SSH tunnel). For staging/dev routes, require authentication or private access. Keep wildcard DNS without indiscriminately exposing service dashboards.
 - Confirm certificate renewal strategy: existing manual DNS challenge will not renew unattended without suitable automation; operate an approved DNS integration/hooks or renew manually well ahead of expiry and reload Nginx after renewal. Do not assume Certbot timer alone solves it.
