@@ -1,0 +1,15 @@
+{
+  "name": "Eduvion Global",
+  "dockerComposeFile": ["../compose.yaml", "../compose.dev.yaml"],
+  "service": "app",
+  "workspaceFolder": "/app",
+  "remoteUser": "node",
+  "overrideCommand": false,
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint", "bradlc.vscode-tailwindcss"],
+      "settings": { "remote.autoForwardPorts": false }
+    }
+  }
+}

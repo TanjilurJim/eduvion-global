@@ -29,6 +29,12 @@ Private Compose network -> PostgreSQL:5432
 
 Local development uses Compose with a local app port and dev credentials. PostgreSQL is reachable by the app using the Compose service hostname, not localhost. No public DB, Redis or Docker API. Nginx remains on the VPS host, not part of this Compose stack. See AGENTS.md for operational constraints, wildcard TLS, certificate renewal, firewall and tested server versions.
 
+### VS Code development environment
+
+Use `.devcontainer/devcontainer.json` to attach VS Code to the local Compose `app` service. Reuse `compose.yaml`, `compose.dev.yaml` and the Dockerfile development stage so the editor and terminal share one stack. Mount the workspace at `/app`, preserve the Ubuntu user's file ownership and isolate container dependencies and build output from host files. Keep PostgreSQL in the separate `db` service with persistent storage.
+
+Keep Git, ESLint and Tailwind CSS IntelliSense available for development. Keep editor setup independent of hosted Dev and Production builds.
+
 ### Hosted environments and deployment
 
 Plan one self-hosted Coolify project on the existing VPS with two isolated environments. Dev serves developer testing and client acceptance at `dev.eduvion-global.com`. Production serves `www.eduvion-global.com`. The topology above describes Production. Give Dev a separate loopback port and restrict access. Each site owns a PostgreSQL 18 instance, private network, credentials, persistent data and uploads.
