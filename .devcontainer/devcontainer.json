@@ -2,6 +2,7 @@
   "name": "Eduvion Global",
   "dockerComposeFile": ["../compose.yaml", "../compose.dev.yaml"],
   "service": "app",
+  "runServices": ["app", "db", "pgadmin"],
   "workspaceFolder": "/app",
   "remoteUser": "node",
   "overrideCommand": false,

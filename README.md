@@ -15,6 +15,14 @@ Set a unique local `POSTGRES_PASSWORD` (generate one with `openssl rand -hex 32`
 DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
 ```
 
+### Local pgAdmin
+
+Before starting Compose, set `PGADMIN_DEFAULT_EMAIL` in `.env` (for example `admin@example.com`) and generate a separate `PGADMIN_DEFAULT_PASSWORD` with `openssl rand -hex 32`. Leave `PGADMIN_PORT=5050` unless that port is occupied.
+
+Open [pgAdmin](http://localhost:5050) and sign in with those pgAdmin credentials. Expand **Servers → Eduvion Local** and enter `POSTGRES_PASSWORD` when prompted. The connection uses the internal host `db` on port 5432. Never use production credentials here.
+
+The named volume `pgadmin_data` preserves account settings and server registrations. Defaults are applied on first initialization. Change an existing login in pgAdmin. The development stack starts pgAdmin independently of the Next.js process.
+
 ### VS Code
 
 Open the project folder, press Ctrl+Shift+P and select **Dev Containers: Reopen in Container**. VS Code attaches to the Compose app in `/app`. Compose starts PostgreSQL and keeps the workspace running. In the integrated terminal, run `npm run dev` to start Next.js. Open [localhost:3000](http://localhost:3000). Save a change to `src/app/page.tsx` to test hot reload. Press Ctrl+C in that terminal to stop Next.js while keeping PostgreSQL and the workspace running.
