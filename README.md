@@ -4,6 +4,8 @@
 
 ## Production Docker
 
+For hosted Dev and Production select [compose.coolify.yaml](compose.coolify.yaml) and review [Coolify setup and limitations](docs/deployment.md#hosted-coolify-configuration). Local commands below are unchanged.
+
 Use the [isolated production rehearsal](docs/deployment.md) for builds, migrations, readiness and recovery checks. Use a separate project and environment file to protect local development data.
 
 ## Local development

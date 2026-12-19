@@ -1,0 +1,13 @@
+# Coolify adds a shared env_file to each service. Nonempty literals take
+# precedence. v4.7.13 can refill empty strings from saved resource values.
+# Compose still interpolates the role-specific DATABASE_URL from the project environment.
+x-mask-db-inputs: &mask-db-inputs
+  POSTGRES_PASSWORD: "unused-in-this-service"
+  APP_DB_PASSWORD: "unused-in-this-service"
+  MIGRATION_DB_PASSWORD: "unused-in-this-service"
+
+services:
+  app:
+    environment: *mask-db-inputs
+  migrate:
+    environment: *mask-db-inputs

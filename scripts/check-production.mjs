@@ -5,7 +5,7 @@ import { Client } from "pg";
 
 assert.notEqual(process.getuid(), 0);
 for (const name of ["POSTGRES_PASSWORD", "APP_DB_PASSWORD", "MIGRATION_DB_PASSWORD"]) {
-  assert.ok(!process.env[name], `Unexpected environment variable: ${name}`);
+  assert.ok(!process.env[name] || process.env[name] === "unused-in-this-service", `Unexpected environment variable: ${name}`);
 }
 for (const file of [".env", ".env.production", "drizzle.config.ts", "node_modules/drizzle-kit"]) {
   assert.ok(!existsSync(file), `Unexpected runtime file: ${file}`);
