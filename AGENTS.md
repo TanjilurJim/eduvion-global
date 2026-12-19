@@ -1,14 +1,18 @@
 # Eduvion Global project rules
 
-Read [BRANCH_STRATEGY.md](BRANCH_STRATEGY.md) before changes. Check the current branch, remind Jim of the intended merge target and flag any mismatch before editing, committing, pushing or releasing.
+Read [BRANCH_STRATEGY.md](docs/BRANCH_STRATEGY.md) before changes. Check the current branch, remind Jim of the intended merge target and flag any mismatch before editing, committing, pushing or releasing.
 
-Read `AGENTS (2).md`, `PROJECT_CONTEXT.md`, `ARCHITECTURE.md` and `REQUIREMENTS.md` before planning or changing code. Keep these project rules outside the generated Next.js blocks.
+Read `docs/OPERATIONS.md`, `docs/PROJECT_CONTEXT.md`, `docs/ARCHITECTURE.md` and `docs/REQUIREMENTS.md` before planning or changing code. Keep these project rules outside the generated Next.js blocks.
 
 Use manual self-hosted Coolify deployments for both sites. Dev builds from `develop` and Production rebuilds from `main`. Keep auto-deploy off. A merge grants no deployment permission. Preserve host Nginx and require explicit authorization for VPS changes.
 
+## Change history
+
+Before editing, read the relevant [dated notes](docs/changes/) and current [guides](docs/README.md). Include one new `docs/changes/YYYY-MM-DD-topic.md` in every authored commit using [the template](docs/CHANGE_NOTES.md). Record the branch, prior behavior, purpose, implementation, scope, trade-offs, verification and recovery. Review the staged diff and note together. Merge commits inherit the original notes.
+
 ## Local development
 
-Jim prefers the VS Code **Dev Containers: Reopen in Container** workflow used in Yepnext. Check the setup status in PROJECT_CONTEXT.md first. Label commands for the Ubuntu host or the container terminal. Run Node.js, npm and project tooling in Docker and keep host Node.js optional. Keep Next.js startup manual in local development. Jim uses `npm run dev` and Ctrl+C in the attached terminal. Record verified setup and troubleshooting steps in README.md.
+Jim prefers the VS Code **Dev Containers: Reopen in Container** workflow used in Yepnext. Check the setup status in docs/PROJECT_CONTEXT.md first. Label commands for the Ubuntu host or the container terminal. Run Node.js, npm and project tooling in Docker and keep host Node.js optional. Keep Next.js startup manual in local development. Jim uses `npm run dev` and Ctrl+C in the attached terminal. Record verified setup and troubleshooting steps in README.md.
 
 ## Production decisions
 

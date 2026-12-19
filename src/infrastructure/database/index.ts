@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import "server-only";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
@@ -23,4 +24,9 @@ const runtime = globalThis as typeof globalThis & {
 
 export function getDatabase() {
   return (runtime.eduvionDatabase ??= createDatabase());
+}
+
+export async function checkDatabase() {
+  const { rows } = await getDatabase().execute(sql`select 1 as ok`);
+  if (rows[0]?.ok !== 1) throw new Error("Unexpected database check result");
 }

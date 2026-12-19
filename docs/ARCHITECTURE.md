@@ -27,13 +27,17 @@ Private Compose network -> PostgreSQL:5432
                            persistent named volume
 ```
 
-Local development uses Compose with a local app port and dev credentials. PostgreSQL is reachable by the app using the Compose service hostname, not localhost. No public DB, Redis or Docker API. Nginx remains on the VPS host, not part of this Compose stack. See AGENTS.md for operational constraints, wildcard TLS, certificate renewal, firewall and tested server versions.
+Local development uses Compose with a local app port and dev credentials. PostgreSQL is reachable by the app using the Compose service hostname, not localhost. No public DB, Redis or Docker API. Nginx remains on the VPS host, not part of this Compose stack. See [operations](OPERATIONS.md) for operational constraints, wildcard TLS, certificate renewal, firewall and tested server versions.
 
 ### VS Code development environment
 
 Use `.devcontainer/devcontainer.json` to attach VS Code to the local Compose `app` service. Reuse `compose.yaml`, `compose.dev.yaml` and the Dockerfile development stage so the editor and terminal share one stack. Mount the workspace at `/app`, preserve the Ubuntu user's file ownership and isolate container dependencies and build output from host files. Keep PostgreSQL in the separate `db` service with persistent storage.
 
 Keep Git, ESLint and Tailwind CSS IntelliSense available for development. Keep editor setup independent of hosted Dev and Production builds.
+
+### Readiness probe
+
+`GET /api/health` uses the shared server-only Drizzle pool to execute `SELECT 1` at request time. The uncached status reports database readiness. It does not verify migrations or CMS behavior. Avoid using a database outage alone to trigger repeated application restarts.
 
 ### Hosted environments and deployment
 
@@ -62,8 +66,7 @@ Modules share a DB instance, not unrestricted table access. Only the owning modu
 ```text
 eduvion-global/
   AGENTS.md
-  ARCHITECTURE.md
-  REQUIREMENTS.md
+  docs/                         # project guides and dated change notes
   README.md
   Dockerfile
   .dockerignore

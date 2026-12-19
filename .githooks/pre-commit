@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+
+# Merge commits carry the original commits' notes.
+if git rev-parse -q --verify MERGE_HEAD >/dev/null; then
+  exit 0
+fi
+
+notes=$(git diff --cached --name-only --diff-filter=A -- docs/changes |
+  grep -E '^docs/changes/[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+\.md$' || true)
+if [ -z "$notes" ]; then
+  echo "Stage a new docs/changes/YYYY-MM-DD-topic.md with this commit. See docs/CHANGE_NOTES.md." >&2
+  exit 1
+fi
+for note in $notes; do
+  if ! git show ":$note" | grep -q '[^[:space:]]'; then
+    echo "Write a change note in $note before committing." >&2
+    exit 1
+  fi
+done
