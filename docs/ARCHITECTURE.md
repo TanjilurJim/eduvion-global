@@ -39,7 +39,13 @@ Keep Git, ESLint and Tailwind CSS IntelliSense available for development. Keep e
 
 `GET /api/health` uses the shared server-only Drizzle pool to execute `SELECT 1` at request time. The uncached status reports database readiness. It does not verify migrations or CMS behavior. Avoid using a database outage alone to trigger repeated application restarts.
 
+### Optional local database inspection
+
+The [pgAdmin helper](../scripts/pgadmin-rehearsal.sh) connects only local pgAdmin and rehearsal PostgreSQL through a dedicated internal Docker network. The `rehearsal-db` alias keeps the development `db` name unambiguous. No PostgreSQL host port is required. This network is local only.
+
 ### Hosted environments and deployment
+
+The [production Compose stack](deployment.md) uses a standalone Next.js runner and a separate one-shot Drizzle migration job. Both use non-root processes and distinct database roles. PostgreSQL persists in a project-scoped volume. Use the same build process for hosted Dev and Production.
 
 Plan one self-hosted Coolify project on the existing VPS with two isolated environments. Dev serves developer testing and client acceptance at `dev.eduvion-global.com`. Production serves `www.eduvion-global.com`. The topology above describes Production. Give Dev a separate loopback port and restrict access. Each site owns a PostgreSQL 18 instance, private network, credentials, persistent data and uploads.
 

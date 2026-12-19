@@ -8,6 +8,7 @@ Start with the [local setup](../README.md) or the [current project handoff](PROJ
 | Where does code belong? | [Architecture](ARCHITECTURE.md) |
 | How do we run and protect the server? | [Operations and historical infrastructure inventory](OPERATIONS.md) |
 | Which branch and release process should I use? | [Branch strategy](BRANCH_STRATEGY.md) |
+| How do I test the production stack locally? | [Docker rehearsal and release gates](deployment.md) |
 | What should I record before committing? | [Change note guide and template](CHANGE_NOTES.md) |
 | Why did a particular behavior change? | [Dated change notes](changes/) |
 | What should coding agents read? | [Agent instructions](../AGENTS.md) |
