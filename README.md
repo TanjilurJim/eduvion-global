@@ -44,3 +44,13 @@ docker compose -f compose.yaml -f compose.dev.yaml down
 The app binds to loopback. PostgreSQL is available inside Compose at `db:5432`. Keep the same project name to reuse local data. Adding `-v` to `down` deletes the database volume.
 
 See [branch and release conventions](BRANCH_STRATEGY.md) for the separate hosted environments.
+
+## Drizzle and PostgreSQL
+
+Run these commands inside the app container. If the dependency volume predates this branch, stop Next.js and run `npm ci` first. Compose supplies `DATABASE_URL` using host `db`. Import `getDatabase` from `@/infrastructure/database` only in server-side Node.js code.
+
+1. Run `npm run db:check` for a read-only connection test.
+2. Re-export approved module tables from `src/infrastructure/database/schema.ts`. Run `npm run db:generate` to generate SQL and metadata under `drizzle/`. An empty schema produces no SQL.
+3. Review the SQL, confirm the local target, then run `npm run db:migrate` to apply pending migrations. Commit schema changes, SQL and metadata together.
+
+Production migrations require a separate reviewed release step and a tested backup. Never run migrations automatically on app startup.

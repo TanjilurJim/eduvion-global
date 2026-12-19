@@ -42,3 +42,7 @@ After successfully validating the foundation, review Figma and final Phase 1 req
 Suggested first Codex prompt:
 
 > Read AGENTS.md, PROJECT_CONTEXT.md, ARCHITECTURE.md and REQUIREMENTS.md. Inspect this directory and my local environment. Explain your plan and any prerequisites, then create only the initial local Dockerized Next.js + TypeScript + PostgreSQL + Drizzle foundation. Follow the loosely coupled modular architecture. Verify the app and DB locally, document exact commands, list decisions and any untested items. Do not implement the CMS, future modules or deploy to the VPS yet.
+
+## Local Drizzle milestone
+
+On `chore/drizzle-setup` targeting `develop`, the server-only Drizzle connection passed a read-only PostgreSQL check. Drizzle Kit generated an empty journal. Migration initialization passed on a temporary database with no business tables. Lint, type checks and the Next.js build passed. npm audit reported four moderate development tooling findings in the Drizzle Kit dependency chain and zero production findings. Reassess tooling updates before release. See README.md for commands.
