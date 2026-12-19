@@ -2,6 +2,10 @@
 
 [Documentation index](docs/README.md) · [Change history](docs/changes/) · [Before committing](docs/CHANGE_NOTES.md)
 
+## Production Docker
+
+Use the [isolated production rehearsal](docs/deployment.md) for builds, migrations, readiness and recovery checks. Use a separate project and environment file to protect local development data.
+
 ## Local development
 
 Install Docker Engine with Compose and the VS Code Dev Containers extension. Run the following from the project root in Ubuntu. If you already have a configured `.env`, skip the copy.
@@ -25,11 +29,32 @@ Open [pgAdmin](http://localhost:5050) and sign in with those pgAdmin credentials
 
 The named volume `pgadmin_data` preserves account settings and server registrations. Defaults are applied on first initialization. Change an existing login in pgAdmin. The development stack starts pgAdmin independently of the Next.js process.
 
+### Optional local production simulation in pgAdmin
+
+With local pgAdmin and the [rehearsal database](docs/deployment.md) running, use the Ubuntu terminal at the repository root. This assumes the default project names and database name.
+
+```bash
+./scripts/pgadmin-rehearsal.sh on
+```
+
+Refresh **Servers** in [pgAdmin](http://localhost:5050). Keep using your existing pgAdmin login.
+
+| Server | Host | Role | Password source |
+| --- | --- | --- | --- |
+| Eduvion Local | `db` | `eduvion_admin` | `POSTGRES_PASSWORD` in the local `.env` |
+| Eduvion Production Simulation | `rehearsal-db` | `eduvion_app` | `APP_DB_PASSWORD` in `~/.config/eduvion/rehearsal.env` |
+
+Both databases are named `eduvion`. Check the server label before editing data. The rehearsal role can modify application data but cannot administer the cluster or view the private migration journal. The helper never imports a password.
+
+Run `./scripts/pgadmin-rehearsal.sh off` to disconnect the optional network. This keeps the saved server entry. Finish any open transactions first. Run `on` again after either container is recreated. Neither stack requires the other to start.
+
 ### VS Code
 
 Open the project folder, press Ctrl+Shift+P and select **Dev Containers: Reopen in Container**. VS Code attaches to the Compose app in `/app`. Compose starts PostgreSQL and keeps the workspace running. In the integrated terminal, run `npm run dev` to start Next.js. Open [localhost:3000](http://localhost:3000). Save a change to `src/app/page.tsx` to test hot reload. Press Ctrl+C in that terminal to stop Next.js while keeping PostgreSQL and the workspace running.
 
 Run `npm run lint` or `git status` in the attached terminal. Use **Dev Containers: Rebuild Container** after changing the Dockerfile. Dependencies and Next.js caches have separate volumes. If the lockfile changes, run `npm ci` in the container and restart Next.js with `npm run dev`. Closing the Dev Container stops the stack.
+
+On a fresh container, run `npx --no-install next typegen && npx --no-install tsc --noEmit` before checking types. Next.js generates route types such as `LayoutProps` during type generation, dev startup or a build.
 
 ### Ubuntu terminal alternative
 

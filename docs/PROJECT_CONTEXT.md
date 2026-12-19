@@ -4,7 +4,7 @@ Checkpoint: 18 December 2026 (Bangladesh time).
 
 ## Current handoff — 19 December 2026
 
-The local stack includes pgAdmin, manual Next.js startup, Drizzle and the [readiness endpoint](../README.md#readiness). Production Docker configuration and deployment remain pending. Read [change notes](changes/) for decisions and [the note guide](CHANGE_NOTES.md) before committing. Earlier checkpoints below describe the state on their recorded dates.
+The local stack includes pgAdmin, manual Next.js startup, Drizzle and the [readiness endpoint](../README.md#readiness). The production Docker stack passed local rehearsal. VPS verification, Coolify integration and deployment remain pending. Read [change notes](changes/) for decisions and [the note guide](CHANGE_NOTES.md) before committing. Earlier checkpoints below describe the state on their recorded dates.
 
 ## Why this file exists
 
@@ -37,7 +37,7 @@ Self-hosted Coolify is selected for manual Git builds. Dev follows `develop` and
 
 On `chore/docker-dev` targeting `develop`, Compose and VS Code now share the development stack. See README.md for startup. On 19 December the Docker build, Compose validation, Dev Containers CLI attachment, Git and npm access, lint, TypeScript, HTTP 200 and live source recompilation passed. The app ran as UID 1000 and reached db:5432. PostgreSQL 18 retained its cluster identifier across container recreation. No database host port was published.
 
-Pending checks include interactive VS Code reopening and browser Fast Refresh, production builds and authenticated application queries with Drizzle.
+Interactive VS Code reopening and browser Fast Refresh remain unverified. Later milestones verified production builds and Drizzle connectivity.
 
 Continue the existing scaffold. Verify local Docker development and production builds before feature work. Include a reproducible dev and prod Docker configuration, PostgreSQL persistence, Drizzle connection/tooling, safe env templates, README, health check and smoke tests. Do not design the final business schema, install unrelated services or build future modules. Leave DNS/VPS unchanged.
 
@@ -46,3 +46,9 @@ After successfully validating the foundation, review Figma and final Phase 1 req
 ## Local Drizzle milestone
 
 On `chore/drizzle-setup` targeting `develop`, the server-only Drizzle connection passed a read-only PostgreSQL check. Drizzle Kit generated an empty journal. Migration initialization passed on a temporary database with no business tables. Lint, type checks and the Next.js build passed. npm audit reported four moderate development tooling findings in the Drizzle Kit dependency chain and zero production findings. Reassess tooling updates before release. See README.md for commands.
+
+## Local production rehearsal — 19 December 2026
+
+Branch `chore/docker-production` targets `develop`. See [the results](changes/2026-12-19-production-docker.md) and [runbook](deployment.md). After review and merge, return to VPS verification and SSH review with Jim, then plan Coolify for restricted Dev. No server access, deployment or production credentials were used.
+
+The optional [pgAdmin rehearsal connection](../README.md#optional-local-production-simulation-in-pgadmin) was verified locally with both databases and with rehearsal access disabled. Reattach after container recreation. Hosted Dev and Production still require independent PostgreSQL provisioning.

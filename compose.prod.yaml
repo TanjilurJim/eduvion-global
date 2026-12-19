@@ -1,0 +1,57 @@
+x-logs: &logs
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  app:
+    build:
+      target: runner
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    logging: *logs
+    environment:
+      APP_URL: ${APP_URL:?Set the public application URL}
+      DATABASE_URL: postgresql://eduvion_app:${APP_DB_PASSWORD:?Set app password}@db:5432/${POSTGRES_DB}
+    ports:
+      - "127.0.0.1:${APP_PORT:?Set loopback port}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.status === 200 ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 8s
+      retries: 3
+      start_period: 15s
+
+  db:
+    image: postgres:18@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
+    restart: unless-stopped
+    stop_grace_period: 60s
+    logging: *logs
+    environment:
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set app password}
+      MIGRATION_DB_PASSWORD: ${MIGRATION_DB_PASSWORD:?Set migration password}
+    configs:
+      - source: init_roles
+        target: /docker-entrypoint-initdb.d/01-roles.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+
+  migrate:
+    profiles: ["tools"]
+    build:
+      context: .
+      target: migrate
+    environment:
+      DATABASE_URL: postgresql://eduvion_migrator:${MIGRATION_DB_PASSWORD:?Set migration password}@db:5432/${POSTGRES_DB}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [eduvion-network]
+    restart: "no"
+    logging: *logs
+
+configs:
+  init_roles:
+    file: ./docker/01-roles.sql

@@ -34,3 +34,9 @@ coverage
 
 # Documentation
 *.md
+**/.env*
+**/*.pem
+**/*.key
+.githooks
+.devcontainer
+docs
