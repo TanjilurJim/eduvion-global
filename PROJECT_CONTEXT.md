@@ -23,9 +23,15 @@ Phase 1: public website and authorized administrative backpanel. Client staff mu
 
 Hostinger Debian 13 amd64 VPS, 4 vCPU, approximately 16 GB RAM, approximately 200 GB plan storage. GoDaddy apex and wildcard DNS, canonical www redirect and wildcard Certbot certificate are configured. Static Coming Soon page served over HTTPS. Nginx, Git, Fail2Ban, automatic security updates and Hostinger firewall are configured. Docker CE 29.10.2 and Compose 5.8.1 verified via successful hello-world run. PostgreSQL/application containers are not deployed. Portainer, Coolify, Redis, monitoring and off-site backups remain optional or pending. Wildcard certificate renewal is manual and must be addressed before expiry; root SSH password access remains a known deferred risk. See dated inventory and constraints in AGENTS.md for details; recheck before deployment.
 
+## Update — 19 December 2026
+
+GitHub repository `TanjilurJim/eduvion-global` and the local Next.js scaffold exist. PostgreSQL 18 is the baseline. Use Laravel and phpMyAdmin comparisons when guiding Jim.
+
+Self-hosted Coolify is selected for manual Git builds. Dev follows `develop` and doubles as client acceptance. Production rebuilds from `main` after approval. Keep automatic deployments disabled. Read [BRANCH_STRATEGY.md](BRANCH_STRATEGY.md) before changes. Coolify installation, routing and hosted deployments remain pending and require authorization.
+
 ## Next task: local foundation
 
-As of this checkpoint, no source repository or local application implementation has been verified. Start in the project directory with these four Markdown files. Inspect the environment, explain the proposed initial stack and then scaffold only the foundation when asked. Include a reproducible dev and prod Docker configuration, PostgreSQL persistence, Drizzle connection/tooling, safe env templates, README, health check and smoke tests. Do not design the final business schema, install unrelated services or build future modules. Leave DNS/VPS unchanged.
+Continue the existing scaffold. Verify local Docker development and production builds before feature work. Include a reproducible dev and prod Docker configuration, PostgreSQL persistence, Drizzle connection/tooling, safe env templates, README, health check and smoke tests. Do not design the final business schema, install unrelated services or build future modules. Leave DNS/VPS unchanged.
 
 After successfully validating the foundation, review Figma and final Phase 1 requirements with Jim before implementing the CMS. As milestones are completed, update this context with actual files, test results and pending decisions; do not promote assumptions into verified facts.
 
