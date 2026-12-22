@@ -10,7 +10,7 @@ Use the [isolated production rehearsal](docs/deployment.md) for builds, migratio
 
 ## Local development
 
-Start Docker Desktop (Linux containers) or Docker Engine with Compose. No local `.env` is required. In VS Code with Dev Containers installed, choose **Dev Containers: Reopen in Container**. In the attached terminal run `npm run db:check` and then `npm run dev`. Open [Eduvion](http://localhost:3001). Port 3000 stays free for YepNext. The app still listens on 3000 inside Docker.
+Start Docker Desktop (Linux containers) or Docker Engine with Compose. No local `.env` is required. In VS Code with Dev Containers installed, choose **Dev Containers: Reopen in Container**. In the attached terminal run `npm run db:check` and then `npm run dev`. Open [Eduvion](http://localhost:3000). Stop any other container publishing port 3000 before starting Eduvion.
 
 Use these public defaults only with disposable local data. The web ports bind to loopback and PostgreSQL stays inside Docker. Hosted deployments and production rehearsals require separate credentials.
 
@@ -43,7 +43,7 @@ Run `./scripts/pgadmin-rehearsal.sh off` to disconnect the optional network. Thi
 
 ### VS Code
 
-Open the project folder, press Ctrl+Shift+P and select **Dev Containers: Reopen in Container**. VS Code attaches to the Compose app in `/app`. Compose starts PostgreSQL and keeps the workspace running. In the integrated terminal, run `npm run dev` to start Next.js. Open [localhost:3001](http://localhost:3001). Save a change to `src/app/page.tsx` to test hot reload. Press Ctrl+C in that terminal to stop Next.js while keeping PostgreSQL and the workspace running.
+Open the project folder, press Ctrl+Shift+P and select **Dev Containers: Reopen in Container**. VS Code attaches to the Compose app in `/app`. Compose starts PostgreSQL and keeps the workspace running. In the integrated terminal, run `npm run dev` to start Next.js. Open [localhost:3000](http://localhost:3000). Save a change to `src/app/page.tsx` to test hot reload. Press Ctrl+C in that terminal to stop Next.js while keeping PostgreSQL and the workspace running.
 
 Run `npm run lint` or `git status` in the attached terminal. Use **Dev Containers: Rebuild Container** after changing the Dockerfile. Dependencies and Next.js caches have separate volumes. If the lockfile changes, run `npm ci` in the container and restart Next.js with `npm run dev`. Closing the Dev Container stops the stack.
 
@@ -77,6 +77,6 @@ Production migrations require a separate reviewed release step and a tested back
 
 ## Readiness
 
-With `npm run dev` running, open [GET /api/health](http://localhost:3001/api/health) or run `node scripts/check-health.mjs` in a second container terminal. Expect HTTP 200 and `{"status":"healthy"}`. The endpoint runs a read-only PostgreSQL query on every request. HTTP 503 and `{"status":"unhealthy"}` mean the check failed. Check the database service and run `npm run db:check` inside the app. A connection refusal from localhost may mean Next.js itself is stopped.
+With `npm run dev` running, open [GET /api/health](http://localhost:3000/api/health) or run `node scripts/check-health.mjs` in a second container terminal. Expect HTTP 200 and `{"status":"healthy"}`. The endpoint runs a read-only PostgreSQL query on every request. HTTP 503 and `{"status":"unhealthy"}` mean the check failed. Check the database service and run `npm run db:check` inside the app. A connection refusal from localhost may mean Next.js itself is stopped.
 
 For a failure test, start a separate process inside the container with `DATABASE_URL=postgresql://127.0.0.1:1/test npm run start -- -H 127.0.0.1 -p 3212` after `npm run build`. Run `node scripts/check-health.mjs http://127.0.0.1:3212 unhealthy` in another terminal, then stop the test server with Ctrl+C. This leaves the running database and local credentials unchanged.
