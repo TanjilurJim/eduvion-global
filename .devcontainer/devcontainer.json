@@ -5,6 +5,7 @@
   "runServices": ["app", "db", "pgadmin"],
   "workspaceFolder": "/app",
   "remoteUser": "node",
+  "postStartCommand": ["node", "/app/.devcontainer/setup-git.mjs"],
   "overrideCommand": false,
   "shutdownAction": "stopCompose",
   "customizations": {
