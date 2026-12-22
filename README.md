@@ -49,6 +49,10 @@ Run `npm run lint` or `git status` in the attached terminal. Use **Dev Container
 
 On a fresh container, run `npx --no-install next typegen && npx --no-install tsc --noEmit` before checking types. Next.js generates route types such as `LayoutProps` during type generation, dev startup or a build.
 
+On Windows, Dev Containers runs `.devcontainer/setup-git.mjs` on start. For a trusted checkout mounted through Docker's Windows drive sharing (`drvfs`), the helper trusts only `/app` if ownership differs. If the tracked container configuration uses LF in Git and CRLF on disk, it enables `core.autocrlf=true` unless Git already specifies a line-ending preference. These settings belong to the container user. Native Ubuntu mounts skip this setup.
+
+If Git reports dubious ownership or unexpected file changes, run `git status -sb` and `git ls-files --eol .devcontainer/devcontainer.json` in the container terminal. Compare with the host before discarding any changes. For an existing Windows Dev Container, run `node /app/.devcontainer/setup-git.mjs` once to apply the setup immediately.
+
 ### PowerShell or Ubuntu terminal alternative
 
 Use the same stack without the editor. Run each command as needed.
