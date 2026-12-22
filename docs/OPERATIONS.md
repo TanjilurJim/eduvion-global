@@ -156,11 +156,12 @@ docker compose -f compose.yaml -f compose.dev.yaml config --quiet
 docker compose -f compose.yaml -f compose.dev.yaml up -d --build
 docker compose -f compose.yaml -f compose.dev.yaml ps
 docker compose -f compose.yaml -f compose.dev.yaml logs -f app
+# In another terminal run docker compose -f compose.yaml -f compose.dev.yaml exec app npm run dev
 curl -f http://localhost:3000/
 docker compose -f compose.yaml -f compose.dev.yaml down
 ```
 
-These commands assume service name app and host port 3000; adapt to the generated files. On Windows, use curl.exe if needed. The down command should preserve named volumes.
+The local app defaults to host port 3000 with no .env required. On Windows, use curl.exe if needed. The down command should preserve named volumes.
 
 Before reporting completion:
 1. Confirm Next.js build, lint and type checks/tests as present in repository.

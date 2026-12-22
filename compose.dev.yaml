@@ -1,3 +1,5 @@
+name: eduvion-dev
+
 services:
   app:
     build:
@@ -6,8 +8,8 @@ services:
     # Keep the workspace alive when Ctrl+C stops Next.js.
     command: ["sleep", "infinity"]
     environment:
-      APP_URL: ${APP_URL:-http://localhost:3000}
-      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env for the db service}
+      APP_URL: ${APP_URL:-http://localhost:${APP_PORT:-3000}}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://${POSTGRES_USER:-eduvion_admin}:${POSTGRES_PASSWORD:-local-eduvion-db}@db:5432/${POSTGRES_DB:-eduvion}}
       NEXT_TELEMETRY_DISABLED: "1"
     ports:
       - "127.0.0.1:${APP_PORT:-3000}:3000"
@@ -16,14 +18,21 @@ services:
       - node_modules:/app/node_modules
       - next_cache:/app/.next
 
+  # Disposable local credentials only. Hosted deployments use compose.prod.yaml.
+  db:
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-eduvion}
+      POSTGRES_USER: ${POSTGRES_USER:-eduvion_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-eduvion-db}
+
   pgadmin:
     image: dpage/pgadmin4:9.20.0
     depends_on:
       db:
         condition: service_healthy
     environment:
-      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:?Set PGADMIN_DEFAULT_EMAIL in .env}
-      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:?Set PGADMIN_DEFAULT_PASSWORD in .env}
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-admin@example.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-local-eduvion-pgadmin}
     ports:
       - "127.0.0.1:${PGADMIN_PORT:-5050}:80"
     networks:
@@ -44,8 +53,8 @@ configs:
             "Group": "Servers",
             "Host": "db",
             "Port": 5432,
-            "MaintenanceDB": "${POSTGRES_DB}",
-            "Username": "${POSTGRES_USER}",
+            "MaintenanceDB": "${POSTGRES_DB:-eduvion}",
+            "Username": "${POSTGRES_USER:-eduvion_admin}",
             "SSLMode": "prefer"
           }
         }
