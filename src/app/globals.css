@@ -72,7 +72,8 @@ nav {
 nav a {
   position: relative;
 }
-nav a::after {
+nav a::after,
+.countryList button::after {
   content: "";
   position: absolute;
   inset: auto 0 -5px;
@@ -82,7 +83,8 @@ nav a::after {
   transform-origin: left;
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-nav a:is(:hover, :focus-visible)::after {
+nav a:is(:hover, :focus-visible)::after,
+.countryList button:is(:hover, :focus-visible, [aria-pressed="true"])::after {
   transform: scaleX(1);
 }
 .details a:hover {
@@ -115,8 +117,28 @@ header .cta {
   font-size: 14px;
   padding: 13px 20px;
 }
-header .cta:hover {
+/* A curved leading edge rises from below the label, leaving the icon readable. */
+:is(header, .funding) .cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+:is(header, .funding) .cta::before {
+  content: "";
+  position: absolute;
+  inset: -25% -25% -10%;
+  border-radius: 50% 50% 0 0;
   background: var(--orange);
+  transform: translateY(105%);
+  z-index: -1;
+}
+:is(header, .funding) .cta:is(:hover, :focus-visible)::before {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(header, .funding) .cta::before {
+    transition: transform 0.58s cubic-bezier(0.22, 0.75, 0.22, 1);
+  }
 }
 .menu {
   display: none;
@@ -576,6 +598,7 @@ address {
   }
   *,
   nav a::after,
+  .countryList button::after,
   .view img {
     animation: none;
     transition: none;
@@ -708,7 +731,6 @@ html.lenis {
   --slide: -6%;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .regionCopy,
   .view img {
     animation: slide-in 0.72s cubic-bezier(0.2, 0.75, 0.2, 1) both;
   }
@@ -810,8 +832,9 @@ html.lenis {
   margin-bottom: 0;
   letter-spacing: -0.02em;
 }
+/* Repeat the orange emphasis used by the other study headings. */
 .reachIntro em {
-  color: var(--blue);
+  color: var(--orange);
 }
 .reach dl {
   width: 55%;
@@ -886,15 +909,7 @@ html.lenis {
 .atlas:active {
   cursor: grabbing;
 }
-.atlas svg {
-  position: absolute;
-  width: 55%;
-  right: -7%;
-  color: #789bd1;
-  opacity: 0.56;
-  transform: rotate(-12deg);
-  pointer-events: none;
-}
+
 .regionCopy {
   position: relative;
   width: 71%;
@@ -947,11 +962,7 @@ html.lenis {
     min-height: 265px;
     padding: 28px 6%;
   }
-  .atlas svg {
-    width: 75%;
-    right: -24%;
-    opacity: 0.35;
-  }
+
   .regionCopy {
     width: 100%;
   }
@@ -991,13 +1002,7 @@ header .cta svg {
 .places span {
   flex: none;
 }
-.atlas svg {
-  opacity: 1;
-  color: #506b96;
-}
-.atlas svg > ellipse {
-  opacity: 0.65;
-}
+
 /* Keep the circular shortcut fixed outside the parallax layer. */
 .toTop {
   position: fixed;
@@ -1108,6 +1113,426 @@ header.floating + .toTop {
     to {
       transform: scale(2.6);
       opacity: 0;
+    }
+  }
+}
+
+/* Pair the brief's three commitments with a single concise introduction. */
+.reasons,
+.funding .wrap {
+  display: grid;
+  grid-template-columns: 0.93fr 1.07fr;
+  align-items: center;
+  gap: 9%;
+  padding-block: clamp(70px, 8vw, 120px);
+}
+.reasons {
+  border-top: 1px solid #e2e8f2;
+}
+.reasons h2,
+.funding h2,
+.courses h2 {
+  letter-spacing: -0.025em;
+  margin-bottom: 28px;
+}
+.reasons p:not(.label),
+.funding p:not(.label) {
+  font-size: 18px;
+  line-height: 1.65;
+  max-width: 46ch;
+}
+.reasons li {
+  display: flex;
+  gap: 25px;
+  padding: 26px 0;
+  border-bottom: 1px solid #d8e0ee;
+}
+.reasons li:last-child {
+  border: 0;
+}
+.reasons li small {
+  color: #a94d05;
+  margin-top: 6px;
+}
+.reasons h3 {
+  font-size: clamp(23px, 2vw, 32px);
+  font-weight: 480;
+  letter-spacing: -0.015em;
+  margin: 0 0 10px;
+}
+.reasons li p:not(.label) {
+  font-size: 16px;
+  color: #40536e;
+}
+
+/* Keep the country key alongside the projection and stack it above on small screens. */
+.atlas {
+  gap: 2%;
+  padding-right: 3%;
+}
+.atlas svg {
+  overflow: hidden;
+  border-radius: 16px;
+  width: 56%;
+  pointer-events: none;
+}
+.regionCopy {
+  width: 42%;
+}
+.regionCopy h3 {
+  font-size: clamp(32px, 3.3vw, 54px);
+  letter-spacing: -0.02em;
+}
+.countryList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 16px;
+}
+/* Sweep the orange text and underline together without duplicating country labels. */
+.countryList button {
+  position: relative;
+  font-size: 17px;
+  padding: 5px 0;
+  color: white;
+}
+.countryList button::after {
+  bottom: 0;
+}
+.countryList button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  color: #ffae65;
+}
+@supports (background-clip: text) {
+  .countryList button,
+  .countryList button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+    color: transparent;
+    background-image: linear-gradient(90deg, #ffae65 50%, white 50%);
+    background-size: 200% 100%;
+    background-position: 100% 0;
+    background-clip: text;
+  }
+  .countryList button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+    background-position: 0 0;
+  }
+}
+@media (forced-colors: active) {
+  .countryList button {
+    color: ButtonText !important;
+    background: none !important;
+  }
+}
+
+/* Keep subject previews inside the summary so taps open a persistent enquiry link. */
+.courses {
+  padding-block: clamp(68px, 7vw, 110px);
+}
+.subjects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 50px;
+}
+.subjects details {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    155deg,
+    white 28%,
+    color-mix(in srgb, var(--accent) 40%, white)
+  );
+  border: 1px solid #dae2ed;
+  border-radius: 24px;
+  overflow: hidden;
+  min-height: 410px;
+}
+.subjects summary {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: clamp(20px, 2.3vw, 38px);
+  font-weight: 420;
+  font-size: 17px;
+}
+.subjects summary:focus-visible {
+  outline-offset: -5px;
+  border-radius: 24px;
+}
+.subjects summary:after {
+  position: absolute;
+  right: 22px;
+  top: 22px;
+  width: 36px;
+  height: 36px;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  line-height: 34px;
+}
+.subjects strong {
+  display: block;
+  font-weight: 450;
+  font-size: clamp(28px, 2.6vw, 42px);
+  letter-spacing: -0.03em;
+  margin: 24px 0 6px;
+}
+.subjects svg {
+  position: absolute;
+  inset: auto 0 -7%;
+  width: 100%;
+  height: 61%;
+  color: color-mix(in srgb, var(--accent) 78%, var(--blue));
+  z-index: -1;
+}
+.examples {
+  display: grid;
+  gap: 6px;
+  margin-top: 22px;
+  opacity: 0;
+  transform: translateY(18px);
+  font-size: 16px;
+}
+.examples span:before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  margin: 0 12px 3px 0;
+}
+.subjects details:is([open], :focus-within) .examples {
+  opacity: 1;
+  transform: none;
+}
+.subjects details:is([open], :focus-within) svg {
+  transform: translateY(40%);
+  opacity: 0.35;
+}
+.subjects a {
+  position: absolute;
+  bottom: 26px;
+  left: clamp(20px, 2.3vw, 38px);
+  padding: 10px 18px;
+  border-radius: 32px;
+  color: white;
+  background: var(--navy);
+  font-weight: 500;
+}
+@media (hover: hover) {
+  .subjects details:hover .examples {
+    opacity: 1;
+    transform: none;
+  }
+  .subjects details:hover svg {
+    transform: translateY(40%);
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .examples,
+  .subjects svg {
+    transition:
+      transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.38s ease;
+  }
+}
+
+/* A paper checklist connects the funding CTA with the application documents. */
+.funding {
+  color: white;
+  background: var(--navy);
+  overflow: hidden;
+}
+.funding .cta {
+  margin-top: 28px;
+}
+.letter {
+  justify-self: center;
+  width: min(100%, 460px);
+  background: white;
+  color: var(--navy);
+  border-radius: 16px;
+  padding: clamp(24px, 3vw, 48px);
+  box-shadow:
+    12px 14px 0 #4268a6,
+    24px 28px 0 #234782;
+  transform: rotate(-3deg);
+}
+.letter li {
+  border-top: 1px solid #dde3ec;
+  margin-top: 18px;
+  padding-top: 18px;
+  display: flex;
+  gap: 16px;
+  font-size: 17px;
+}
+.letter li:before {
+  content: "✓";
+  color: #b65100;
+  font-weight: 700;
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  nav {
+    gap: 12px;
+    font-size: 13px;
+  }
+  header {
+    padding-inline: 3%;
+  }
+  header img {
+    width: 114px;
+  }
+  header .cta {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 900px) {
+  .reasons,
+  .funding .wrap {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .atlas {
+    flex-direction: column;
+    min-height: 410px;
+    justify-content: start;
+    padding: 28px 6%;
+  }
+  .regionCopy {
+    width: 100%;
+    min-height: 170px;
+  }
+  .atlas svg {
+    width: min(100%, 490px);
+  }
+  .subjects {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .subjects details {
+    min-height: 365px;
+  }
+  .subjects summary {
+    padding: 26px;
+  }
+  .subjects svg {
+    width: 85%;
+    left: auto;
+  }
+  .subjects strong {
+    margin-top: 16px;
+  }
+  .funding .wrap {
+    padding-bottom: 95px;
+  }
+  .letter {
+    width: 93%;
+  }
+}
+
+/* Keep the map frame still while the selected country comes into view. */
+@media (prefers-reduced-motion: no-preference) {
+  .projection {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Keep every reason expanded without JS or when motion is reduced. */
+.reasons li > div {
+  flex: 1;
+}
+.reasons li p {
+  overflow: hidden;
+}
+.reasons i {
+  display: block;
+  height: 2px;
+  margin-top: 18px;
+  background: var(--orange);
+  transform-origin: left;
+}
+@media (min-width: 901px) and (min-height: 730px) and (prefers-reduced-motion: no-preference) {
+  .reasonTrack.sequenced {
+    height: calc(198svh - 95px);
+  }
+  .reasonTrack.sequenced .reasons {
+    position: sticky;
+    top: 95px;
+    min-height: calc(100svh - 95px);
+    padding-block: 36px;
+  }
+  .reasons li {
+    padding-block: 16px;
+    border: none;
+  }
+  .reasons li > div {
+    background: linear-gradient(#dae2ed, #dae2ed) bottom / 100% 2px no-repeat;
+  }
+}
+/* Match the consultation fill while reversing the scholarship button colours. */
+.funding .cta::before {
+  background: white;
+}
+.funding .cta:hover {
+  background: var(--orange);
+}
+.contact .cta {
+  background: #25d366;
+  color: #082b24;
+}
+.contact .cta:hover {
+  background: #54e78e;
+}
+.line {
+  position: relative;
+  display: block;
+}
+.line > span:first-child {
+  opacity: 0;
+}
+.cipher {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.campusTitle {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 18px 0 44px;
+}
+.campusTitle h2 {
+  margin: 0;
+}
+.campus {
+  width: clamp(62px, 6vw, 96px);
+  flex: none;
+  color: var(--blue);
+}
+@media (max-width: 600px) {
+  .campusTitle {
+    flex-direction: column-reverse;
+    align-items: start;
+    gap: 14px;
+  }
+}
+/* Keyboard navigation receives the same colour easing and disclosure feedback. */
+@media (prefers-reduced-motion: no-preference) {
+  .countryList button {
+    transition:
+      background-position 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 320ms ease;
+  }
+  .questions details[open] p {
+    animation: answer 0.48s ease-out both;
+  }
+  @keyframes answer {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+      filter: blur(4px);
     }
   }
 }

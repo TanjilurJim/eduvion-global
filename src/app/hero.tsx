@@ -1,4 +1,12 @@
 "use client";
+import {
+  progressReasons,
+  revealRows,
+  decodeChecklist,
+  drawCampus,
+  replay,
+  revealStickyHeading,
+} from "./landing-motion";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { useSwipe } from "./use-swipe";
@@ -26,8 +34,10 @@ const routes = [
 const links = [
   ["Home", "home"],
   ["Destinations", "destinations"],
-  ["Our services", "services"],
-  ["About us", "about"],
+  ["Why Eduvion", "about"],
+  ["Courses", "courses"],
+  ["Scholarships", "scholarships"],
+  ["Services", "services"],
   ["Contact", "contact"],
 ];
 
@@ -40,13 +50,44 @@ export default function Hero() {
   // Use native scrolling and skip decorative movement for reduced motion.
   useGSAP(
     () => {
-      ScrollTrigger.create({
-        start: 8,
-        end: "max",
-        toggleClass: { targets: "header", className: "floating" },
-      });
+      // A finite scroll trigger stops at the bottom. Keep contrast until the hero returns.
+      const header = root.current?.querySelector("header");
+      const syncHeader = () =>
+        header?.classList.toggle("floating", window.scrollY > 8);
+      syncHeader();
+      window.addEventListener("scroll", syncHeader, { passive: true });
       const media = gsap.matchMedia();
+      // Desktop has room to hold the introduction while each benefit opens.
+      media.add(
+        "(min-width:901px) and (min-height:730px) and (prefers-reduced-motion:no-preference)",
+        progressReasons,
+      );
+      media.add(
+        "(max-width:900px) and (prefers-reduced-motion:no-preference), (max-height:729px) and (prefers-reduced-motion:no-preference)",
+        () => revealRows(".reasons li"),
+      );
       media.add("(prefers-reduced-motion: no-preference)", () => {
+        // The sticky heading moves independently of its track, so observe its actual position.
+        const stopHeading = revealStickyHeading();
+        document
+          .querySelectorAll(
+            "main section:not(.schools,.reasonTrack) h2, footer h2",
+          )
+          .forEach((heading) => {
+            gsap.from(heading, {
+              y: 32,
+              opacity: 0,
+              filter: "blur(10px)",
+              duration: 0.88,
+              ease: "power3.out",
+              clearProps: "filter,opacity,transform",
+              scrollTrigger: replay(heading),
+            });
+          });
+        // Tie each reveal to its own viewport crossing, including on phones.
+        revealRows(".subjects details,.questions details");
+        drawCampus();
+        const restoreChecklist = decodeChecklist();
         gsap.to(".view", {
           yPercent: 14,
           ease: "none",
@@ -57,6 +98,10 @@ export default function Hero() {
             scrub: true,
           },
         });
+        return () => {
+          stopHeading?.();
+          restoreChecklist?.();
+        };
       });
       // Smooth wheel input on the native document so sticky cards, focus and touch stay intact.
       media.add(
@@ -72,7 +117,10 @@ export default function Hero() {
           };
         },
       );
-      return () => media.revert();
+      return () => {
+        window.removeEventListener("scroll", syncHeader);
+        media.revert();
+      };
     },
     { scope: root },
   );
