@@ -1,70 +1,147 @@
 import Image from "next/image";
+import Reach from "./reach";
+import Graduation from "./graduation";
+import Hero from "./hero";
+import Universities from "./universities";
 
+// Keep editorial data separate from the sticky layout for later CMS integration.
+const steps = [
+  [
+    "Find your direction",
+    "Bring your academic results, budget and career goals to a counselling session. Together we’ll narrow down destinations and subjects.",
+    "day",
+  ],
+  [
+    "Shortlist courses",
+    "Compare entry requirements, tuition fees, scholarships and start dates. We’ll help you choose courses that fit your plans.",
+    "london",
+  ],
+  [
+    "Apply to university",
+    "Organise transcripts, references and personal statements. We’ll review your documents and help you track offers and deadlines.",
+    "toronto",
+  ],
+  [
+    "Review your offer",
+    "Check the conditions, deposit deadline and documents your university still needs before you accept a place.",
+    "day",
+  ],
+  [
+    "Prepare for your visa",
+    "We’ll walk through your document checklist and refer you to authorised professionals for individual migration advice.",
+    "auckland",
+  ],
+  [
+    "Get ready to leave",
+    "Plan accommodation, travel and your first week on campus with a pre-departure briefing.",
+    "sydney",
+  ],
+];
+
+// Render the journey and contact details on the server for immediate access.
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <h1>Tanjilur </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <main>
+        <Hero />
+        <Universities />
+        {/* Count the same steps students see below. */}
+        <Reach steps={steps.length} />
+        <section id="services" className="wrap journey">
+          <p className="label">Our services</p>
+          <h2>From first questions to campus.</h2>
+          {steps.map(([title, copy, image], i) => (
+            <article key={title} style={{ top: 100 + i * 18 }}>
+              <div>
+                <small>
+                  STEP 0{i + 1} / 0{steps.length}
+                </small>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </div>
+              <Image
+                src={"/landing/" + image + ".webp"}
+                alt=""
+                width={800}
+                height={480}
+                sizes="(max-width:760px) 90vw, 45vw"
+              />
+            </article>
+          ))}
+        </section>
+        <section id="about" className="wrap about">
+          <div>
+            <p className="label">About Eduvion Global</p>
+            <h2>Where global futures begin.</h2>
+          </div>
+          <p>
+            Based in Gulshan, Dhaka, we help students and their families weigh
+            the costs, requirements and opportunities of studying abroad. Our
+            counsellors explain each option so you can decide what fits your
+            goals.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        </section>
+        {/* Answer practical questions from the website brief before the consultation. */}
+        <section className="wrap questions">
+          <p className="label">Student questions</p>
+          <h2>Before you apply</h2>
+          <details>
+            <summary>
+              What should I bring to my first counselling session?
+            </summary>
+            <p>
+              Bring your latest academic results, English test scores if
+              available, a rough budget and any courses you’re considering. We
+              can start with your interests if you haven’t chosen a subject yet.
+            </p>
+          </details>
+          <details>
+            <summary>How can I compare scholarships?</summary>
+            <p>
+              Ask your counsellor to help you compare eligibility, deadlines and
+              renewal conditions. Check how much tuition remains after each
+              award and budget separately for accommodation, insurance and
+              travel.
+            </p>
+          </details>
+          <details>
+            <summary>What happens after I receive an offer?</summary>
+            <p>
+              We’ll go through the conditions and deadlines with you, then help
+              you plan your documents, accommodation and arrival. For individual
+              migration advice, we can refer you to an authorised professional.
+            </p>
+          </details>
+        </section>
       </main>
-    </div>
+      <footer id="contact">
+        <Graduation />
+        <div className="wrap">
+          <div className="contact">
+            <div>
+              <p className="label">Talk to a counsellor</p>
+              <h2>Where will you go?</h2>
+              <a className="cta" href="https://wa.me/8801886111080">
+                Chat on WhatsApp <span>↗</span>
+              </a>
+            </div>
+          </div>
+          <div className="details">
+            <address>
+              Crystal Palace, House SE (D) 22, Road 140
+              <br />
+              Gulshan South Avenue, Gulshan-1, Dhaka 1212
+            </address>
+            <div>
+              <a href="tel:+8801886111080">+880 1886 111 080</a>
+              <br />
+              <a href="mailto:info@eduvion-global.com">
+                info@eduvion-global.com
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </>
   );
 }
