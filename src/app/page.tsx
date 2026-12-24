@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { WhyEduvion, Courses, Scholarships } from "./study-options";
 import Reach from "./reach";
 import Graduation from "./graduation";
 import Hero from "./hero";
@@ -45,11 +46,40 @@ export default function Home() {
       <main>
         <Hero />
         <Universities />
+        {/* Explain the counselling approach before asking visitors to choose. */}
+        <WhyEduvion />
         {/* Count the same steps students see below. */}
         <Reach steps={steps.length} />
+        <Courses />
+        <Scholarships />
         <section id="services" className="wrap journey">
           <p className="label">Our services</p>
-          <h2>From first questions to campus.</h2>
+          {/* Draw the destination in the same two colours as the hero artwork. */}
+          <div className="campusTitle">
+            <h2>From first questions to campus.</h2>
+            <svg
+              className="campus"
+              aria-hidden="true"
+              viewBox="0 0 100 85"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinejoin="round"
+              strokeLinecap="round"
+            >
+              <path pathLength="1" d="M6 42 50 20 94 42H6Z" />
+              <path pathLength="1" d="M14 49V70H23V49Z" />
+              <path pathLength="1" d="M35 49V70H44V49Z" />
+              <path pathLength="1" d="M56 49V70H65V49Z" />
+              <path pathLength="1" d="M77 49V70H86V49Z" />
+              <path pathLength="1" d="M9 75H91M4 81H96" />
+              <path
+                pathLength="1"
+                stroke="var(--orange)"
+                d="M50 19V3L70 8 50 13"
+              />
+            </svg>
+          </div>
           {steps.map(([title, copy, image], i) => (
             <article key={title} style={{ top: 100 + i * 18 }}>
               <div>
@@ -69,18 +99,7 @@ export default function Home() {
             </article>
           ))}
         </section>
-        <section id="about" className="wrap about">
-          <div>
-            <p className="label">About Eduvion Global</p>
-            <h2>Where global futures begin.</h2>
-          </div>
-          <p>
-            Based in Gulshan, Dhaka, we help students and their families weigh
-            the costs, requirements and opportunities of studying abroad. Our
-            counsellors explain each option so you can decide what fits your
-            goals.
-          </p>
-        </section>
+
         {/* Answer practical questions from the website brief before the consultation. */}
         <section className="wrap questions">
           <p className="label">Student questions</p>
@@ -122,7 +141,13 @@ export default function Home() {
               <p className="label">Talk to a counsellor</p>
               <h2>Where will you go?</h2>
               <a className="cta" href="https://wa.me/8801886111080">
-                Chat on WhatsApp <span>↗</span>
+                <Image
+                  src="/landing/whatsapp.svg"
+                  width={23}
+                  height={23}
+                  alt=""
+                />
+                Chat on WhatsApp
               </a>
             </div>
           </div>
