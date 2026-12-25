@@ -104,6 +104,45 @@ export function revealRows(selector: string) {
   });
 }
 
+// Stagger the service cards in clean waves without interfering with hover transitions.
+export function revealServiceCards() {
+  const cards = document.querySelectorAll(".serviceLinks .serviceCard");
+  if (!cards.length) return;
+  ScrollTrigger.batch(cards, {
+    start: "top 92%",
+    onEnter: (batch) =>
+      gsap.fromTo(
+        batch,
+        { y: 26, opacity: 0, scale: 0.97 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.65,
+          stagger: 0.06,
+          ease: "power3.out",
+          overwrite: true,
+          clearProps: "transform,opacity",
+        },
+      ),
+    onEnterBack: (batch) =>
+      gsap.fromTo(
+        batch,
+        { y: -18, opacity: 0, scale: 0.98 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.55,
+          stagger: 0.05,
+          ease: "power2.out",
+          overwrite: true,
+          clearProps: "transform,opacity",
+        },
+      ),
+  });
+}
+
 // Decode only a visual duplicate. The original text preserves layout and screen-reader output.
 export function decodeChecklist() {
   const sheet = document.querySelector(".letter");

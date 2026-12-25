@@ -2,16 +2,18 @@
 import {
   progressReasons,
   revealRows,
+  revealServiceCards,
   decodeChecklist,
   drawCampus,
   replay,
   revealStickyHeading,
 } from "./landing-motion";
+import SiteNav from "./site-nav";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { useSwipe } from "./use-swipe";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -31,31 +33,15 @@ const routes = [
   "M20 211 C145 229 97 70 183 110 S229 232 282 177 Q375 82 446 52",
   "M20 211 C151 130 243 199 209 113 C170 21 83 193 274 142 Q371 119 446 52",
 ];
-const links = [
-  ["Home", "home"],
-  ["Destinations", "destinations"],
-  ["Why Eduvion", "about"],
-  ["Courses", "courses"],
-  ["Scholarships", "scholarships"],
-  ["Services", "services"],
-  ["Contact", "contact"],
-];
 
 // Keep the visual destination and the consultation topic in sync.
 export default function Hero() {
   const { active, select, swipe, direction } = useSwipe(places.length);
-  const [open, toggle] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const [country, city] = places[active];
   // Use native scrolling and skip decorative movement for reduced motion.
   useGSAP(
     () => {
-      // A finite scroll trigger stops at the bottom. Keep contrast until the hero returns.
-      const header = root.current?.querySelector("header");
-      const syncHeader = () =>
-        header?.classList.toggle("floating", window.scrollY > 8);
-      syncHeader();
-      window.addEventListener("scroll", syncHeader, { passive: true });
       const media = gsap.matchMedia();
       // Desktop has room to hold the introduction while each benefit opens.
       media.add(
@@ -86,6 +72,7 @@ export default function Hero() {
           });
         // Tie each reveal to its own viewport crossing, including on phones.
         revealRows(".subjects details,.questions details");
+        revealServiceCards();
         drawCampus();
         const restoreChecklist = decodeChecklist();
         gsap.to(".view", {
@@ -118,7 +105,6 @@ export default function Hero() {
         },
       );
       return () => {
-        window.removeEventListener("scroll", syncHeader);
         media.revert();
       };
     },
@@ -126,71 +112,7 @@ export default function Hero() {
   );
   return (
     <div ref={root} id="home">
-      <header
-        onKeyDown={(e) => {
-          if (e.key === "Escape") toggle(false);
-        }}
-      >
-        <a href="#home" onClick={() => toggle(false)}>
-          <Image
-            src="/landing/wordmark.svg"
-            alt="Eduvion Global"
-            width={146}
-            height={56}
-            preload
-          />
-        </a>
-        <nav id="navigation" className={open ? "expanded" : ""}>
-          {links.map(([label, id]) => (
-            <a key={id} href={"#" + id} onClick={() => toggle(false)}>
-              {label}
-            </a>
-          ))}
-        </nav>
-        <a className="cta" href="#contact" onClick={() => toggle(false)}>
-          Book a consultation{" "}
-          <span>
-            <svg
-              aria-hidden="true"
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M5 19 19 5M6 5h13v13" />
-            </svg>
-          </span>
-        </a>
-        <button
-          className="menu"
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          aria-controls="navigation"
-          onClick={() => toggle(!open)}
-        >
-          {open ? "×" : "☰"}
-        </button>
-      </header>
-      {/* Reuse the floating header state so this shortcut needs no extra scroll listener. */}
-      <a href="#home" className="toTop" aria-label="Back to top">
-        <svg
-          aria-hidden="true"
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.7"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M12 20V4m-7 7 7-7 7 7" />
-        </svg>
-      </a>
+      <SiteNav activeRoute="home" />
       <section className="hero" {...swipe} data-direction={direction}>
         {/* Account for the full-height crop on narrow screens. */}
         <div className="view">

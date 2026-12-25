@@ -17,6 +17,12 @@ COPY --chown=node:node package.json package-lock.json ./
 
 RUN npm ci && mkdir -p .next
 
+# Install Chromium only in development and CI. Keep the browser owned by the test user.
+USER root
+RUN ./node_modules/.bin/playwright install-deps chromium && rm -rf /var/lib/apt/lists/*
+USER node
+RUN ./node_modules/.bin/playwright install chromium --only-shell
+
 COPY --chown=node:node . .
 
 EXPOSE 3000
