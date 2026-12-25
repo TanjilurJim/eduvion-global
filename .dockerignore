@@ -40,3 +40,7 @@ coverage
 .githooks
 .devcontainer
 docs
+# Keep local verification artifacts out of image builds.
+test-results
+playwright-report
+.verification

@@ -14,6 +14,14 @@ Before editing, read the relevant [dated notes](docs/changes/) and current [guid
 
 Jim prefers the VS Code **Dev Containers: Reopen in Container** workflow used in Yepnext. Check the setup status in docs/PROJECT_CONTEXT.md first. Label commands for the Ubuntu host or the container terminal. Run Node.js, npm and project tooling in Docker and keep host Node.js optional. Keep Next.js startup manual in local development. Jim uses `npm run dev` and Ctrl+C in the attached terminal. Record verified setup and troubleshooting steps in README.md.
 
+## Feature verification
+
+- For every feature or behaviour change, write or update relevant automated tests in the same change. Reproduce bug fixes with regression tests. See [TESTING.md](docs/TESTING.md).
+- Run focused tests in the Dev Container while editing. At feature completion run `npm run verify` on the final code. This includes lint, type checks, Vitest, the production build and Playwright. Resolve regressions and rerun until green. Report concrete blockers and skipped checks if verification is incomplete.
+- Keep token use low. Read targeted files, run the narrowest relevant test while iterating, and inspect only the failing assertion and relevant log excerpt. Report totals and remaining risks. Avoid pasting passing logs, traces or screenshots unless requested or necessary. Reuse a passing full run for unchanged code.
+- Never weaken assertions, suppress failures or automatically accept changed screenshots. Review visual differences and obtain Jim's approval before replacing existing baselines. Use synthetic fixtures, isolated databases and local browser servers. Do not send messages or trigger deployments from tests.
+- Record tests and results in the dated note. Verification does not authorise a push, merge or release.
+
 ## Production decisions
 
 - Build incrementally to production standards from the first milestone. A cached Docker image or a convenient local setup alone never justifies a technology or version choice.

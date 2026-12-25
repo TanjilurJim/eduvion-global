@@ -1,0 +1,170 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+
+const aboutLinks = [
+  ["Who we are", "/about#who-we-are"],
+  ["Mission & vision", "/about#mission-vision"],
+  ["Our goals", "/about#goals"],
+  ["Why choose Eduvion", "/about#why-choose"],
+];
+
+const mainLinks = [
+  ["Destinations", "/#destinations"],
+  ["Services", "/services"],
+  ["Courses", "/#courses"],
+  ["Scholarships", "/#scholarships"],
+  ["Contact", "#contact"],
+];
+
+// Shared floating navigation used on the homepage, About us, and Services routes.
+export default function SiteNav({
+  activeRoute,
+}: {
+  activeRoute?: "home" | "about" | "services";
+}) {
+  const [open, setOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const [floating, setFloating] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const syncHeader = () => setFloating(window.scrollY > 8);
+    syncHeader();
+    window.addEventListener("scroll", syncHeader, { passive: true });
+    return () => window.removeEventListener("scroll", syncHeader);
+  }, []);
+
+  const closeAll = () => {
+    setOpen(false);
+    setAboutOpen(false);
+  };
+
+  return (
+    <>
+      <header
+        ref={headerRef}
+        className={floating ? "floating" : undefined}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") closeAll();
+        }}
+      >
+        <Link
+          href={activeRoute === "home" ? "#home" : "/"}
+          onClick={closeAll}
+          aria-label="Eduvion Global home"
+        >
+          <Image
+            src="/landing/wordmark.svg"
+            alt="Eduvion Global"
+            width={146}
+            height={56}
+            preload={activeRoute === "home"}
+          />
+        </Link>
+
+        <nav id="navigation" className={open ? "expanded" : ""}>
+          <div
+            className="navDropdown"
+            onMouseEnter={() => setAboutOpen(true)}
+            onMouseLeave={() => setAboutOpen(false)}
+          >
+            <Link
+              href="/about"
+              aria-current={activeRoute === "about" ? "page" : undefined}
+              onClick={closeAll}
+            >
+              About us
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </Link>
+            <div className={aboutOpen ? "navMenu isOpen" : "navMenu"}>
+              {aboutLinks.map(([label, href]) => (
+                <Link key={href} href={href} onClick={closeAll}>
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {mainLinks.map(([label, href]) => {
+            const isCurrent =
+              (href === "/services" && activeRoute === "services");
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={isCurrent ? "page" : undefined}
+                onClick={closeAll}
+              >
+                {label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <a className="cta" href="#contact" onClick={closeAll}>
+          Book a consultation{" "}
+          <span>
+            <svg
+              aria-hidden="true"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M5 19 19 5M6 5h13v13" />
+            </svg>
+          </span>
+        </a>
+
+        <button
+          className="menu"
+          aria-label="Toggle menu"
+          aria-expanded={open}
+          aria-controls="navigation"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "×" : "☰"}
+        </button>
+      </header>
+
+      <a
+        href={activeRoute === "home" ? "#home" : "#top"}
+        className="toTop"
+        aria-label="Back to top"
+      >
+        <svg
+          aria-hidden="true"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M12 20V4m-7 7 7-7 7 7" />
+        </svg>
+      </a>
+    </>
+  );
+}

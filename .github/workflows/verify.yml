@@ -1,0 +1,23 @@
+name: Verify
+on:
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+# Only verify the newest revision of each PR.
+concurrency:
+  group: verify-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  application:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      # Use the same locked toolchain as the Dev Container without hosted credentials.
+      - run: docker build --target development -t eduvion-check .
+      - run: docker run --rm --init --shm-size=1g -e CI=true eduvion-check npm run verify
+

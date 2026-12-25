@@ -2,6 +2,10 @@
 
 [Documentation index](docs/README.md) · [Change history](docs/changes/) · [Before committing](docs/CHANGE_NOTES.md)
 
+## Automated checks
+
+Rebuild the VS Code Dev Container after the testing image change. In the **Dev Container terminal**, run `npm ci` if the existing dependency volume is stale. Use `npm run verify:quick` while editing and `npm run verify` at feature completion. The browser suite starts and stops a local production server on port 3197. Keep normal development startup manual. See [testing and troubleshooting](docs/TESTING.md).
+
 ## Production Docker
 
 For hosted Dev and Production select [compose.coolify.yaml](compose.coolify.yaml) and review [Coolify setup and limitations](docs/deployment.md#hosted-coolify-configuration).

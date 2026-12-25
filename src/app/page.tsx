@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { WhyEduvion, Courses, Scholarships } from "./study-options";
 import Reach from "./reach";
-import Graduation from "./graduation";
+import Footer from "./footer";
+import { ServiceOverview } from "./services/catalog";
 import Hero from "./hero";
 import Universities from "./universities";
 
@@ -52,8 +53,9 @@ export default function Home() {
         <Reach steps={steps.length} />
         <Courses />
         <Scholarships />
-        <section id="services" className="wrap journey">
-          <p className="label">Our services</p>
+        <ServiceOverview />
+        <section id="process" className="wrap journey">
+          <p className="label">Our process</p>
           {/* Draw the destination in the same two colours as the hero artwork. */}
           <div className="campusTitle">
             <h2>From first questions to campus.</h2>
@@ -101,7 +103,7 @@ export default function Home() {
         </section>
 
         {/* Answer practical questions from the website brief before the consultation. */}
-        <section className="wrap questions">
+        <section id="faq" className="wrap questions">
           <p className="label">Student questions</p>
           <h2>Before you apply</h2>
           <details>
@@ -133,40 +135,7 @@ export default function Home() {
           </details>
         </section>
       </main>
-      <footer id="contact">
-        <Graduation />
-        <div className="wrap">
-          <div className="contact">
-            <div>
-              <p className="label">Talk to a counsellor</p>
-              <h2>Where will you go?</h2>
-              <a className="cta" href="https://wa.me/8801886111080">
-                <Image
-                  src="/landing/whatsapp.svg"
-                  width={23}
-                  height={23}
-                  alt=""
-                />
-                Chat on WhatsApp
-              </a>
-            </div>
-          </div>
-          <div className="details">
-            <address>
-              Crystal Palace, House SE (D) 22, Road 140
-              <br />
-              Gulshan South Avenue, Gulshan-1, Dhaka 1212
-            </address>
-            <div>
-              <a href="tel:+8801886111080">+880 1886 111 080</a>
-              <br />
-              <a href="mailto:info@eduvion-global.com">
-                info@eduvion-global.com
-              </a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

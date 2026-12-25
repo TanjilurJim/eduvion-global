@@ -1,0 +1,263 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+// Use a real production route with a deliberately unreachable, isolated database.
+test("unavailable database returns a sanitised non-cacheable response", async ({
+  request,
+}) => {
+  const response = await request.get("/api/health");
+  expect(response.status()).toBe(503);
+  expect(response.headers()["cache-control"]).toContain("no-store");
+  expect(await response.json()).toEqual({ status: "unhealthy" });
+});
+
+// Verify each destination updates both the actual image and the outgoing draft.
+test("destination choices update skyline and WhatsApp", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Ambition",
+  );
+  for (const [name, city] of [
+    ["Canada", "Toronto"],
+    ["United Kingdom", "London"],
+    ["New Zealand", "Auckland"],
+    ["Australia", "Sydney"],
+  ]) {
+    const option = page
+      .locator("#destinations")
+      .getByRole("button", { name, exact: true });
+    await option.click();
+    await expect(option).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".status")).toContainText(city);
+    const photo = page.locator(".view img");
+    await expect(photo).toHaveAttribute(
+      "src",
+      new RegExp(city.toLowerCase() + ".webp"),
+    );
+    await photo.evaluate((img) => (img as HTMLImageElement).decode());
+    const url = new URL(
+      (await page
+        .getByRole("link", { name: "Start your journey" })
+        .getAttribute("href"))!,
+    );
+    expect(url.pathname).toBe("/8801886111080");
+    expect(url.host).toBe("wa.me");
+    expect(url.searchParams.get("text")).toContain(name);
+  }
+  expect(errors).toEqual([]);
+});
+
+// Cover the previous city/logo collision and broken or inaccessible assets.
+test("all eleven institution logos load with unique names", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const marks = page.locator(".belt > div").first().locator("img");
+  await expect(marks).toHaveCount(11);
+  const names = await marks.evaluateAll(async (imgs) =>
+    Promise.all(
+      imgs.map(async (node) => {
+        const img = node as HTMLImageElement;
+        img.loading = "eager";
+        await img.decode();
+        return img.alt;
+      }),
+    ),
+  );
+  expect(new Set(names.filter(Boolean)).size).toBe(11);
+  await expect(
+    page.getByRole("img", { name: "University of Toronto" }),
+  ).toHaveAttribute("src", /utoronto.webp/);
+});
+
+// Country buttons and map markers should always agree on the active region.
+test("regional map highlights and resets a selected destination", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator(".reach b")).toHaveText(["13", "4", "6"]);
+  for (const [name, count] of Object.entries({
+    Oceania: 2,
+    "North America": 2,
+    Europe: 6,
+    Asia: 3,
+  })) {
+    await page.getByRole("button", { name, exact: true }).click();
+    await expect(page.locator(".countryList button")).toHaveCount(count);
+    await expect(page.locator(".projection .pulse")).toHaveCount(count);
+  }
+  const japan = page.getByRole("button", { name: "Japan" });
+  await japan.click();
+  await expect(page.locator(".projection .pulse")).toHaveCount(1);
+  await japan.click();
+  await expect(page.locator(".projection .pulse")).toHaveCount(3);
+});
+
+// Keyboard users must reach disclosure contents without relying on hover.
+test("courses, scholarship and FAQ disclosures", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".subjects summary").nth(1).press("Enter");
+  await expect(
+    page.getByRole("link", { name: "Ask about Computing" }),
+  ).toBeVisible();
+  await expect(page.locator(".letter li")).toHaveCount(3);
+  const faq = page.locator(".questions details").nth(1);
+  await faq.locator("summary").press("Enter");
+  await expect(faq.locator("p")).toBeVisible();
+  await faq.locator("summary").press("Enter");
+  await expect(faq.locator("p")).toBeHidden();
+});
+
+// Exercise client navigation and verify email drafts without contacting external services.
+test("service deep links, navigation and shared contact routes", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const links = await page
+    .locator(".serviceLinks a")
+    .evaluateAll((nodes) => nodes.map((a) => (a as HTMLAnchorElement).hash));
+  await page.getByRole("link", { name: "Visa support", exact: true }).click();
+  await expect(page).toHaveURL(/services#visa$/);
+  await expect(page.locator("#visa")).toBeInViewport();
+  expect(links).toHaveLength(9);
+  for (const hash of links) await expect(page.locator(hash)).toHaveCount(1);
+  for (const href of [
+    "tel:+8801886111080",
+    "mailto:info@eduvion-global.com",
+    "https://www.facebook.com/eduvionglobal",
+    "https://www.instagram.com/eduvion.global/",
+    "https://www.eduvion-global.com/",
+  ]) {
+    await expect(page.locator('footer:visible a[href="' + href + '"]')).toHaveCount(1);
+  }
+  const newsletter = page.locator(".newsletter");
+  await newsletter.getByLabel("Email address").fill("student@example.com");
+  await newsletter.getByRole("button", { name: "Subscribe" }).click();
+  await expect(newsletter.getByRole("status")).toContainText(
+    "isn’t connected yet",
+  );
+  await page.locator("footer").getByRole("link", { name: "Home" }).click();
+  await page.getByRole("navigation").getByText("Services").click();
+  await expect(page).toHaveURL(/\/services$/);
+});
+
+// The previous scroll trigger lost its navy background exactly at the bottom.
+test("footer keeps the floating navigation and back-to-top shortcut", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await expect(page.locator("header")).toHaveClass(/floating/);
+  await expect(page.locator("header")).not.toHaveCSS(
+    "background-color",
+    "rgba(0, 0, 0, 0)",
+  );
+  await page.getByRole("link", { name: "Back to top" }).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page.locator("header")).not.toHaveClass(/floating/);
+});
+
+// Check real motion separately so visual snapshots remain deterministic.
+test("scrolling reverses the three reasons and resolves the checklist", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const track = page.locator(".reasonTrack.sequenced");
+  await expect(track).toBeAttached();
+  for (const index of [0, 1, 2, 1]) {
+    await track.evaluate(
+      (el, i) =>
+        window.scrollBy({
+          top:
+            el.getBoundingClientRect().top -
+            95 +
+            ((i + 0.45) / 3) * (el.clientHeight - innerHeight + 95),
+          behavior: "instant",
+        }),
+      index,
+    );
+    await expect(page.locator(".reasons li p").nth(index)).toHaveCSS(
+      "opacity",
+      "1",
+    );
+  }
+  await page.locator(".funding").scrollIntoViewIfNeeded();
+  await expect(page.locator(".cipher").last()).toHaveCSS("opacity", "1", {
+    timeout: 8000,
+  });
+  await expect
+    .poll(() =>
+      page
+        .locator(".cipher")
+        .evaluateAll((nodes) =>
+          nodes.every(
+            (n) => n.textContent === n.previousElementSibling?.textContent,
+          ),
+        ),
+    )
+    .toBe(true);
+});
+
+// Protect common widths and check the narrow navigation in reduced motion.
+for (const width of [320, 390, 768, 1440]) {
+  test("layout at " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto("/");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    // Check the rendered link positions across desktop and mobile.
+    const links = await page.locator(".exploreLinks a").evaluateAll((items) =>
+      items.map((item) => {
+        const { x, y } = item.getBoundingClientRect();
+        return { x, y };
+      }),
+    );
+    expect(links).toHaveLength(8);
+    expect(new Set(links.map(({ x }) => x)).size).toBe(2);
+    expect(new Set(links.map(({ y }) => y)).size).toBe(4);
+    await expect(page.locator(".belt")).toHaveCSS("animation-name", "none");
+    if (width < 900) {
+      const menu = page.getByRole("button", { name: "Toggle menu" });
+      await menu.click();
+      await expect(page.getByRole("navigation")).toBeVisible();
+      await menu.press("Escape");
+      await expect(page.getByRole("navigation")).toBeHidden();
+    }
+  });
+}
+
+// Restrict automated checks to WCAG A/AA rules and return small, actionable failures.
+for (const path of ["/", "/services"]) {
+  test("@a11y WCAG " + path, async ({ page }) => {
+    await page.goto(path);
+    const result = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(
+      result.violations.map((v) => [
+        v.id,
+        v.nodes.slice(0, 3).map((n) => [n.target, n.failureSummary]),
+      ]),
+    ).toEqual([]);
+  });
+}
+
+// Capture the first viewport only after the web font and hero photo are ready.
+for (const width of [390, 1440]) {
+  test("@visual hero " + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    await page
+      .locator(".view img")
+      .evaluate((img) => (img as HTMLImageElement).decode());
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page).toHaveScreenshot("hero-" + width + ".png", {
+      animations: "disabled",
+      maxDiffPixelRatio: 0.002,
+    });
+  });
+}
