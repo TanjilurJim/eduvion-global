@@ -58,9 +58,9 @@ export default function SiteNav({
         >
           <Image
             src="/landing/wordmark.svg"
-            alt="Eduvion Global"
-            width={146}
-            height={56}
+            alt="Eduvion Global — Education &amp; Migration Pathways"
+            width={164}
+            height={76}
             preload={activeRoute === "home"}
           />
         </Link>

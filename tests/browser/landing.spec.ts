@@ -206,6 +206,10 @@ for (const width of [320, 390, 768, 1440]) {
   test("layout at " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 850 });
     await page.goto("/");
+    const logo = page.locator("header img");
+    await logo.evaluate((img: HTMLImageElement) => img.decode());
+    await expect(logo).toHaveAttribute("alt", /Education & Migration Pathways/);
+    expect((await logo.boundingBox())?.width).toBeGreaterThanOrEqual(138);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);
