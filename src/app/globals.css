@@ -53,6 +53,14 @@ header {
   transition: 0.32s;
 }
 
+header img {
+  display: block;
+  height: auto;
+  filter: drop-shadow(0 1px 2px #102a58);
+}
+header.floating img {
+  width: 144px;
+}
 header.floating {
   background: rgb(10 33 73 / 80%);
   backdrop-filter: blur(18px);
@@ -380,8 +388,9 @@ address {
   header.floating {
     height: 68px;
   }
-  header img {
-    width: 110px;
+  header img,
+  header.floating img {
+    width: 138px;
   }
   header .cta {
     margin-left: auto;
@@ -498,13 +507,21 @@ address {
     font-size: 14px;
   }
 }
-@media (max-width: 390px) {
-  header img {
-    width: 88px;
+@media (max-width: 420px) {
+  header.floating {
+    inset-inline: 2%;
+    border-radius: 16px;
+  }
+  header .cta {
+    max-width: 100px;
+    text-align: center;
+    padding: 6px 10px;
   }
   header .cta span {
     display: none;
   }
+}
+@media (max-width: 390px) {
   .status strong {
     max-width: 90px;
   }
@@ -1388,8 +1405,9 @@ header.floating + .toTop {
   header {
     padding-inline: 3%;
   }
-  header img {
-    width: 114px;
+  header img,
+  header.floating img {
+    width: 144px;
   }
   header .cta {
     gap: 6px;
