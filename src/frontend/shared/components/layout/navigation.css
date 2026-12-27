@@ -1,0 +1,59 @@
+header {
+  height: 86px;
+  padding: 0 max(7%, (100% - 1240px)/2);
+  position: fixed;
+  inset: 0 0 auto;
+  /* Keep the top transparent. A shaded sky protects white links. */
+  background: transparent;
+  color: white;
+  z-index: 10;
+  transition: 0.32s;
+}
+
+header img {
+  display: block;
+  height: auto;
+  filter: drop-shadow(0 1px 2px #102a58);
+}
+header.floating img {
+  width: 144px;
+}
+header.floating {
+  background: rgb(10 33 73 / 80%);
+  backdrop-filter: blur(18px);
+  top: 12px;
+  inset-inline: 5%;
+  border-radius: 60px;
+  height: 72px;
+  padding: 0 2.5%;
+  box-shadow: 0 5px 40px #102a5826;
+}
+nav {
+  gap: clamp(18px, 2.5vw, 45px);
+  font-size: 15px;
+  font-weight: 440;
+}
+/* Grow the underline without moving neighbouring links. */
+nav a {
+  position: relative;
+}
+nav a::after,
+.countryList button::after,
+.details a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+nav a:is(:hover, :focus-visible)::after,
+.countryList button:is(:hover, :focus-visible, [aria-pressed="true"])::after,
+.details a:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+.menu {
+  display: none;
+}

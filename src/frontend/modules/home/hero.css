@@ -1,0 +1,81 @@
+/* Shade the reading area while leaving the harbour lights visible. */
+.hero {
+  margin-top: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--navy);
+  color: white;
+}
+.view,
+.hero:after {
+  position: absolute;
+  inset: 0;
+}
+.view img {
+  object-fit: cover;
+}
+.hero:after {
+  content: "";
+  background:
+    linear-gradient(#061d42dd, transparent 30%),
+    linear-gradient(90deg, #041b40df, #041b4099 36%, transparent 78%),
+    linear-gradient(0deg, #041631ed, transparent 48%);
+}
+.stage {
+  position: relative;
+  z-index: 1;
+  min-height: clamp(640px, 94svh, 1006px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(86px + clamp(50px, 8vh, 120px)) 0 38px;
+  gap: 64px;
+}
+.summary {
+  max-width: 490px;
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.55;
+  margin-bottom: 30px;
+}
+.status {
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+.status span {
+  gap: 7px;
+}
+.status svg {
+  color: var(--orange);
+}
+.places {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+.places button {
+  justify-content: start;
+  gap: 14px;
+  padding: 12px 18px 12px 12px;
+  background: #ffffff16;
+  backdrop-filter: blur(16px);
+  border: 1px solid #ffffff57;
+  border-radius: 15px;
+  font-weight: 450;
+  transition: 0.25s;
+}
+.places button:hover {
+  background: #ffffff40;
+}
+.places button[aria-pressed="true"] {
+  background: white;
+  color: var(--navy);
+}
+.places span {
+  margin-left: auto;
+}
+.places img {
+  width: 60px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+}

@@ -1,0 +1,28 @@
+/* Share Eduvion colours and keep anchor targets clear of the floating header. */
+:root {
+  --blue: #183b80;
+  --orange: #f58220;
+  --navy: #102a58;
+  --paper: #f7f9fc;
+  --text: #24364b;
+  --muted: #657588;
+  scroll-padding-top: 100px;
+  scroll-behavior: smooth;
+}
+body {
+  /* Keep paragraph strokes readable over photography. */
+  font-family: "Urbanist Variable", Arial, sans-serif;
+  font-weight: 420;
+  color: var(--navy);
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #ffaf55;
+  outline-offset: 4px;
+}
+.wrap {
+  width: min(86%, 1240px);
+  margin: auto;
+}

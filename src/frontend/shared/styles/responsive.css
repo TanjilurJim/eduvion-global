@@ -1,0 +1,168 @@
+@media (max-width: 1050px) {
+  header {
+    padding: 0 4%;
+  }
+  nav {
+    font-size: 14px;
+    gap: 15px;
+  }
+  .places span svg {
+    width: 16px;
+  }
+  .places button {
+    font-size: 14px;
+    gap: 8px;
+    padding: 9px;
+  }
+  .places img {
+    width: 42px;
+    height: 38px;
+  }
+  .wrap {
+    width: 90%;
+  }
+}
+@media (max-width: 900px) {
+  /* Only size the header here so its transparent state survives on phones. */
+  header,
+  header.floating {
+    height: 68px;
+  }
+  header img,
+  header.floating img {
+    width: 138px;
+  }
+  header .cta {
+    margin-left: auto;
+    padding: 10px 14px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .menu {
+    display: block;
+    font-size: 23px;
+    width: 40px;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    inset: 72px 4% auto;
+    background: white;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 12px 40px #102a5838;
+  }
+  nav.expanded {
+    color: var(--navy);
+    display: flex;
+    flex-direction: column;
+  }
+  .hero {
+    margin-top: 0;
+  }
+  .places {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+
+  .details {
+    align-items: start;
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+@media (max-width: 760px) {
+  .stage {
+    padding: 114px 0 26px;
+    min-height: 100svh;
+    gap: 130px;
+  }
+  h1 {
+    font-size: 10.1vw;
+    margin: 20px 0;
+  }
+  .label,
+  small {
+    font-size: 10px;
+  }
+  .summary {
+    font-size: 16px;
+    max-width: 380px;
+    text-shadow: 0 1px 4px #102a58;
+  }
+  .hero:after {
+    background: linear-gradient(
+      #041b40ed,
+      #041b4088 48%,
+      #041b4022 64%,
+      #041631ee
+    );
+  }
+  .more {
+    display: none;
+  }
+  .status {
+    font-size: 12px;
+  }
+  .places button {
+    font-size: 12px;
+    text-align: left;
+  }
+  .places img {
+    width: 34px;
+    height: 34px;
+  }
+
+  article {
+    grid-template-columns: 1fr;
+    border-radius: 18px;
+  }
+  article div {
+    padding: 28px;
+  }
+  article img {
+    height: 22svh;
+  }
+  article p,
+  .about > p {
+    font-size: 16px;
+  }
+  h3 {
+    margin: 18px 0;
+    font-size: 32px;
+  }
+  .journey,
+  .about {
+    padding: 44px 0;
+  }
+  .about,
+  .contact {
+    display: block;
+  }
+  .about > p {
+    margin-top: 24px;
+  }
+  .details {
+    margin: 0;
+    font-size: 14px;
+  }
+}
+@media (max-width: 420px) {
+  header.floating {
+    inset-inline: 2%;
+    border-radius: 16px;
+  }
+  header .cta {
+    max-width: 100px;
+    text-align: center;
+    padding: 6px 10px;
+  }
+  header .cta span {
+    display: none;
+  }
+}
+@media (max-width: 390px) {
+  .status strong {
+    max-width: 90px;
+  }
+}

@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/react";
-import { Courses, Scholarships, WhyEduvion } from "@/app/study-options";
-import { services, ServiceOverview } from "@/app/services/catalog";
-import NewsletterForm from "@/app/newsletter-form";
+import { Courses, Scholarships, WhyEduvion } from "@/frontend/modules/home/components/study-options";
+import { services } from "@/frontend/modules/services/content/catalog";
+import { ServiceOverview } from "@/frontend/modules/services/components/service-overview";
+import NewsletterForm from "@/frontend/shared/components/layout/footer/newsletter-form";
 afterEach(cleanup);
 
 // Verify the promise behind the progress sequence without depending on its timing.

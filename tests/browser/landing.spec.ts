@@ -139,6 +139,9 @@ test("service deep links, navigation and shared contact routes", async ({
     "isn’t connected yet",
   );
   await page.locator("footer").getByRole("link", { name: "Home" }).click();
+  // Wait for the new header before Playwright can select the outgoing Services link.
+  await expect(page).toHaveURL("/");
+  await expect(page.locator("#home")).toBeVisible();
   await page.getByRole("navigation").getByText("Services").click();
   await expect(page).toHaveURL(/\/services$/);
 });
@@ -265,3 +268,25 @@ for (const width of [390, 1440]) {
     });
   });
 }
+
+test("shared banner links keep the curved hover animation", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  for (const route of ["/about", "/services"]) {
+    await page.goto(route);
+    const action = page.getByRole("link", { name: "Talk to a counsellor", exact: true });
+    await expect(action).toHaveAttribute("href", "#contact");
+    const wave = () => action.evaluate((element) => {
+      const style = getComputedStyle(element, "::before");
+      return {
+        offset: new DOMMatrix(style.transform).m42,
+        duration: style.transitionDuration,
+      };
+    });
+    expect((await wave()).duration).toBe("0.58s");
+    expect((await wave()).offset).toBeGreaterThan(0);
+    await action.hover();
+    await expect.poll(async () => (await wave()).offset).toBe(0);
+    await page.mouse.move(0, 0);
+    await expect.poll(async () => (await wave()).offset).toBeGreaterThan(0);
+  }
+});

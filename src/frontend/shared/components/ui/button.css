@@ -1,0 +1,79 @@
+.cta {
+  display: inline-flex;
+  gap: 22px;
+  padding: 15px 24px;
+  background: var(--orange);
+  color: #081e42;
+  font-size: 16px;
+  font-weight: 520;
+  border-radius: 40px;
+  transition: 0.25s;
+}
+.cta:hover {
+  transform: translateY(-3px);
+  background: #ffa44e;
+}
+.cta span,
+.places span {
+  font-size: 21px;
+  line-height: 1;
+}
+header .cta {
+  background: white;
+  color: var(--navy);
+  font-size: 14px;
+  padding: 13px 20px;
+}
+/* A curved leading edge rises from below the label, leaving the icon readable. */
+.waveBtn,
+:is(header, .funding) .cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.waveBtn::before,
+:is(header, .funding) .cta::before {
+  content: "";
+  position: absolute;
+  inset: -25% -25% -10%;
+  border-radius: 50% 50% 0 0;
+  background: var(--orange);
+  transform: translateY(105%);
+  z-index: -1;
+}
+.waveBtn:is(:hover, :focus-visible)::before,
+:is(header, .funding) .cta:is(:hover, :focus-visible)::before {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .waveBtn::before,
+  :is(header, .funding) .cta::before {
+    transition: transform 0.58s cubic-bezier(0.22, 0.75, 0.22, 1);
+  }
+}
+.more {
+  margin-left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border: 1px solid transparent;
+  border-radius: 40px;
+  vertical-align: middle;
+  font-weight: 480;
+}
+.waveBtn {
+  background: white;
+  color: var(--navy);
+}
+.waveBtn:is(:hover, :focus-visible) {
+  background: white;
+  color: #081e42;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .waveBtn {
+    transition:
+      color 0.38s ease,
+      transform 0.25s ease;
+  }
+}

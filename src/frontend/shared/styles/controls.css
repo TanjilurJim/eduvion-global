@@ -1,0 +1,77 @@
+/* Give the journey and service actions matching baselines and clear focus states. */
+.intro .cta {
+  vertical-align: middle;
+}
+.more:is(:hover, :focus-visible) {
+  border-color: white;
+  background: #ffffff0e;
+}
+header .cta svg {
+  width: 18px;
+}
+.places span {
+  flex: none;
+}
+
+/* Keep the circular shortcut fixed outside the parallax layer. */
+.toTop {
+  position: fixed;
+  z-index: 9;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  right: clamp(12px, 2vw, 36px);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  background: var(--orange);
+  color: var(--navy);
+  box-shadow: 0 4px 20px #081e4233;
+  visibility: hidden;
+  opacity: 0;
+}
+header.floating + .toTop {
+  visibility: visible;
+  opacity: 1;
+}
+.toTop:hover {
+  background: #ffab61;
+}
+@media (max-width: 760px) {
+  .toTop {
+    width: 42px;
+    height: 42px;
+    bottom: 16px;
+  }
+  .intro .cta,
+  .intro .more {
+    padding: 12px 10px;
+    gap: 5px;
+    font-size: 14px;
+  }
+  .intro .more {
+    display: inline-flex;
+    margin-left: 2px;
+  }
+  .intro a svg {
+    width: 18px;
+  }
+  .places button {
+    gap: 5px;
+    padding: 8px 6px;
+  }
+}
+@media (max-width: 365px) {
+  .intro .cta,
+  .intro .more {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .places img {
+    width: 24px;
+    height: 28px;
+  }
+  .places span svg {
+    width: 14px;
+  }
+}

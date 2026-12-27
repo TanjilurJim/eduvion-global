@@ -14,6 +14,10 @@ Before editing, read the relevant [dated notes](docs/changes/) and current [guid
 
 Jim prefers the VS Code **Dev Containers: Reopen in Container** workflow used in Yepnext. Check the setup status in docs/PROJECT_CONTEXT.md first. Label commands for the Ubuntu host or the container terminal. Run Node.js, npm and project tooling in Docker and keep host Node.js optional. Keep Next.js startup manual in local development. Jim uses `npm run dev` and Ctrl+C in the attached terminal. Record verified setup and troubleshooting steps in README.md.
 
+## Website components
+
+Keep public routes in `src/app/(website)` and feature content and components in `src/frontend/modules`. Check `src/frontend/shared/components` and shadcn/ui before introducing a new primitive. Add only needed components, review changes to dependencies and styles, and preserve Eduvion branding, accessibility and motion. See [architecture](docs/ARCHITECTURE.md).
+
 ## Feature verification
 
 - For every feature or behaviour change, write or update relevant automated tests in the same change. Reproduce bug fixes with regression tests. See [TESTING.md](docs/TESTING.md).

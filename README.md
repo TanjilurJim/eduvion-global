@@ -2,6 +2,22 @@
 
 [Documentation index](docs/README.md) · [Change history](docs/changes/) · [Before committing](docs/CHANGE_NOTES.md)
 
+## Website UI
+
+The public routes in `src/app/(website)` re-export pages from `src/frontend/modules/home`, `about` and `services`. Shared navigation and footer live in `src/frontend/shared/components/layout`. Reusable banners live in `common`. Use the [local shadcn Button](src/frontend/shared/components/ui/button.tsx) for actions and compose a single link with `asChild` for navigation.
+
+```tsx
+import { Button } from "@/frontend/shared/components/ui/button";
+
+<Button asChild variant="wave">
+  <a href="#contact">Talk to a counsellor</a>
+</Button>
+```
+
+Use the default variant for orange CTAs, `secondary` for companion links and `unstyled` for controls whose styling belongs to the surrounding component. Set the button type explicitly in forms. Edit brand values in `src/frontend/shared/styles/theme.css` and button styles in `src/frontend/shared/components/ui/button.css`. The imports in `src/frontend/globals.css` control cascade order. The aliases in `components.json` point to local source. Review new shadcn components for required theme tokens and conflicting utility classes before adopting them. Do not overwrite customized primitives.
+
+In the **Dev Container terminal**, run `npm ci` after switching to this dependency lockfile. If generated types reference old page paths after a route move, run `npx --no-install next typegen` before verification.
+
 ## Automated checks
 
 Rebuild the VS Code Dev Container after the testing image change. In the **Dev Container terminal**, run `npm ci` if the existing dependency volume is stale. Use `npm run verify:quick` while editing and `npm run verify` at feature completion. The browser suite starts and stops a local production server on port 3197. Keep normal development startup manual. See [testing and troubleshooting](docs/TESTING.md).
@@ -47,7 +63,7 @@ Run `./scripts/pgadmin-rehearsal.sh off` to disconnect the optional network. Thi
 
 ### VS Code
 
-Open the project folder, press Ctrl+Shift+P and select **Dev Containers: Reopen in Container**. VS Code attaches to the Compose app in `/app`. Compose starts PostgreSQL and keeps the workspace running. In the integrated terminal, run `npm run dev` to start Next.js. Open [localhost:3000](http://localhost:3000). Save a change to `src/app/page.tsx` to test hot reload. Press Ctrl+C in that terminal to stop Next.js while keeping PostgreSQL and the workspace running.
+Open the project folder, press Ctrl+Shift+P and select **Dev Containers: Reopen in Container**. VS Code attaches to the Compose app in `/app`. Compose starts PostgreSQL and keeps the workspace running. In the integrated terminal, run `npm run dev` to start Next.js. Open [localhost:3000](http://localhost:3000). Save a change to `src/frontend/modules/home/home-page.tsx` to test hot reload. Press Ctrl+C in that terminal to stop Next.js while keeping PostgreSQL and the workspace running.
 
 Run `npm run lint` or `git status` in the attached terminal. Use **Dev Containers: Rebuild Container** after changing the Dockerfile. Dependencies and Next.js caches have separate volumes. If the lockfile changes, run `npm ci` in the container and restart Next.js with `npm run dev`. Closing the Dev Container stops the stack.
 
