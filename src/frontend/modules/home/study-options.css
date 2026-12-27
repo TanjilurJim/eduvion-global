@@ -53,7 +53,7 @@
   gap: 2%;
   padding-right: 3%;
 }
-.atlas svg {
+.destinationMap {
   overflow: hidden;
   border-radius: 16px;
   width: 56%;
@@ -296,7 +296,7 @@
     width: 100%;
     min-height: 170px;
   }
-  .atlas svg {
+  .destinationMap {
     width: min(100%, 490px);
   }
   .subjects {
