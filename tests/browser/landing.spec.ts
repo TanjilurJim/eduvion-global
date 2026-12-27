@@ -170,6 +170,13 @@ test("scrolling reverses the three reasons and resolves the checklist", async ({
   await page.goto("/");
   const track = page.locator(".reasonTrack.sequenced");
   await expect(track).toBeAttached();
+  const travel = await track.evaluate(
+    (el) =>
+      (el.getBoundingClientRect().height -
+        el.querySelector(".reasons")!.getBoundingClientRect().height) /
+      innerHeight,
+  );
+  expect(travel).toBeCloseTo(0.98, 2);
   for (const index of [0, 1, 2, 1]) {
     await track.evaluate(
       (el, i) =>
@@ -177,11 +184,15 @@ test("scrolling reverses the three reasons and resolves the checklist", async ({
           top:
             el.getBoundingClientRect().top -
             95 +
-            ((i + 0.45) / 3) * (el.clientHeight - innerHeight + 95),
+            ((i + 0.45) / 3) * innerHeight * 0.98,
           behavior: "instant",
         }),
       index,
     );
+    const pinnedTop = await page.locator(".reasons").evaluate(
+      (element) => element.getBoundingClientRect().top,
+    );
+    expect(pinnedTop).toBe(95);
     await expect(page.locator(".reasons li p").nth(index)).toHaveCSS(
       "opacity",
       "1",
@@ -289,4 +300,99 @@ test("shared banner links keep the curved hover animation", async ({ page }) => 
     await page.mouse.move(0, 0);
     await expect.poll(async () => (await wave()).offset).toBeGreaterThan(0);
   }
+});
+
+for (const [width, height] of [[375, 667], [768, 874], [1440, 900], [1755, 965]]) {
+  test(`Why Eduvion spacing at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const section = page.locator(".reasons");
+    if (width > 900) {
+      await expect(section).toHaveCSS("position", "sticky");
+      await expect(section).toHaveCSS("top", "95px");
+    } else {
+      await expect(section).toHaveCSS("position", "static");
+    }
+    const gap = await section.evaluate((el) =>
+      el.querySelector(".label")!.getBoundingClientRect().top -
+      el.getBoundingClientRect().top,
+    );
+    expect(gap).toBeGreaterThanOrEqual(80);
+    expect(gap).toBeLessThanOrEqual(100);
+  });
+}
+
+test("Why Eduvion releases with a compact gap before Reach", async ({ page }) => {
+  await page.setViewportSize({ width: 1755, height: 965 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const track = page.locator(".reasonTrack.sequenced");
+  await expect(track).toBeAttached();
+  await page.evaluate(() => document.fonts.ready);
+  await track.evaluate((el) => window.scrollBy({
+    top: el.getBoundingClientRect().top - 95 + innerHeight * 0.98 + 40,
+    behavior: "instant",
+  }));
+  await expect(track.locator("li p").last()).toHaveCSS("opacity", "1");
+  const { gap, top } = await track.evaluate((el) => {
+    const contentEnd = Math.max(...Array.from(el.querySelectorAll(".reasons > *"),
+      (child) => child.getBoundingClientRect().bottom));
+    return {
+      gap: document.querySelector(".reach")!.getBoundingClientRect().top - contentEnd,
+      top: el.querySelector(".reasons")!.getBoundingClientRect().top,
+    };
+  });
+  expect(Math.abs(top - 55)).toBeLessThan(2);
+  expect(gap).toBeGreaterThanOrEqual(80);
+  expect(gap).toBeLessThanOrEqual(100);
+});
+
+test.describe("mobile navigation", () => {
+  test.use({ hasTouch: true, viewport: { width: 375, height: 874 } });
+
+  test("About toggles independently and resets when the menu closes", async ({ page }) => {
+    await page.goto("/");
+    const menu = page.getByRole("button", { name: "Toggle menu" });
+    const about = page.getByRole("button", { name: "About us" });
+    const submenu = page.locator(".navMenu");
+    await menu.tap();
+    await expect(submenu).toBeHidden();
+    await expect(about).toHaveAttribute("aria-expanded", "false");
+    await about.tap();
+    await expect(about).toHaveAttribute("aria-expanded", "true");
+    await expect(submenu.getByRole("link", { name: "Who we are" })).toBeVisible();
+    await expect(submenu.locator('a[href="/about"]')).toBeVisible();
+    await about.tap();
+    await expect(submenu).toBeHidden();
+    await about.tap();
+    await menu.tap();
+    await menu.tap();
+    await expect(submenu).toBeHidden();
+    await about.press("Enter");
+    await expect(submenu).toBeVisible();
+    await about.press("Escape");
+    await expect(page.getByRole("navigation")).toBeHidden();
+    await menu.tap();
+    await about.tap();
+    await submenu.getByRole("link", { name: "Our goals" }).tap();
+    await expect(page).toHaveURL(/about#goals$/);
+    await expect(page.getByRole("navigation")).toBeHidden();
+  });
+});
+
+test("desktop About remains a link with hover and keyboard access", async ({ page }) => {
+  await page.goto("/");
+  const about = page.getByRole("link", { name: "About us", exact: true });
+  const first = page.getByRole("link", { name: "Who we are" });
+  await expect(about).toHaveAttribute("href", "/about");
+  await expect(first).toBeHidden();
+  await about.hover();
+  await expect(first).toBeVisible();
+  await page.mouse.move(0, 0);
+  await expect(first).toBeHidden();
+  await about.focus();
+  await page.keyboard.press("Tab");
+  await expect(first).toBeFocused();
 });

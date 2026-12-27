@@ -19,6 +19,24 @@ const mainLinks = [
   ["Contact", "#contact"],
 ];
 
+function Chevron() {
+  return (
+    <svg
+      width="13"
+      height="13"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
 // Shared floating navigation used on the homepage, About us, and Services routes.
 export default function SiteNav({
   activeRoute,
@@ -66,32 +84,30 @@ export default function SiteNav({
         </Link>
 
         <nav id="navigation" className={open ? "expanded" : ""}>
-          <div
-            className="navDropdown"
-            onMouseEnter={() => setAboutOpen(true)}
-            onMouseLeave={() => setAboutOpen(false)}
-          >
+          <div className="navDropdown">
             <Link
               href="/about"
               aria-current={activeRoute === "about" ? "page" : undefined}
               onClick={closeAll}
             >
               About us
-              <svg
-                width="13"
-                height="13"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
+              <Chevron />
             </Link>
-            <div className={aboutOpen ? "navMenu isOpen" : "navMenu"}>
+            <Button
+              variant="unstyled"
+              type="button"
+              className="navDisclosure"
+              aria-expanded={aboutOpen}
+              aria-controls="about-links"
+              onClick={() => setAboutOpen((expanded) => !expanded)}
+            >
+              About us
+              <Chevron />
+            </Button>
+            <div id="about-links" className="navMenu">
+              <Link className="navOverview" href="/about" onClick={closeAll}>
+                About us overview
+              </Link>
               {aboutLinks.map(([label, href]) => (
                 <Link key={href} href={href} onClick={closeAll}>
                   {label}
@@ -143,7 +159,7 @@ export default function SiteNav({
           aria-label="Toggle menu"
           aria-expanded={open}
           aria-controls="navigation"
-          onClick={() => setOpen(!open)}
+          onClick={() => (open ? closeAll() : setOpen(true))}
         >
           {open ? "×" : "☰"}
         </Button>
