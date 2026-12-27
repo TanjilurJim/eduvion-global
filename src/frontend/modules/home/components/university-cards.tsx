@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
 import { Button } from "@/frontend/shared/components/ui/button";
+import { studyEnquiry } from "./study-enquiry";
 import type { City, University } from "../content/universities";
 
 type CardsProps = {
@@ -49,6 +50,14 @@ export function UniversityCards({
       '.cityMarker[data-active="true"] .cityDot',
     )!;
     const path = line.current!;
+    // Reveal the chosen campus inside the list without moving the page.
+    if (list.scrollHeight > list.clientHeight && !preview) {
+      const bounds = list.getBoundingClientRect();
+      const item = card.getBoundingClientRect();
+      if (item.top < bounds.top) list.scrollTop += item.top - bounds.top;
+      else if (item.bottom > bounds.bottom)
+        list.scrollTop += item.bottom - bounds.bottom;
+    }
     const update = () => {
       const bounds = frame.getBoundingClientRect();
       const from = card.getBoundingClientRect();
@@ -56,6 +65,11 @@ export function UniversityCards({
       const start = from.right - bounds.left;
       const end = to.left + to.width / 2 - bounds.left;
       const y = from.top + from.height / 2 - bounds.top;
+      const viewport = list.getBoundingClientRect();
+      path.style.display =
+        y + bounds.top < viewport.top || y + bounds.top > viewport.bottom
+          ? "none"
+          : "";
       const target = to.top + to.height / 2 - bounds.top;
       const mid = (start + end) / 2;
       path.setAttribute(
@@ -66,8 +80,12 @@ export function UniversityCards({
     const observer = new ResizeObserver(update);
     observer.observe(frame);
     observer.observe(card);
+    list.addEventListener("scroll", update);
     update();
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      list.removeEventListener("scroll", update);
+    };
   }, [selected, preview]);
 
   return (
@@ -95,6 +113,7 @@ export function UniversityCards({
       </svg>
       <div
         className="universityRail"
+        data-lenis-prevent-wheel=""
         ref={rail}
         style={{ "--card-offset": -100 * selected + "%" } as CSSProperties}
         onPointerDown={(event) => {
@@ -122,34 +141,56 @@ export function UniversityCards({
           if (swiped.current && event.detail) event.preventDefault();
         }}
       >
-        {schools.map(({ file, name, city, url }, i) => (
-          <Button key={file} variant="unstyled" asChild>
-            <a
-              className="campusCard"
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-current={selected === i}
-              data-active={preview ? preview === city : selected === i}
-              style={
-                { "--entry-delay": `${0.22 + i * 0.12}s` } as CSSProperties
-              }
-              onPointerEnter={(event) => {
-                if (event.pointerType === "mouse") onSelect(i);
-              }}
-              onFocus={() => onSelect(i)}
-            >
-              <span className="campusLogo">
+        {schools.map(({ file, shortName, name, city, country, url }, i) => (
+          <div
+            key={name}
+            className="campusCard"
+            data-current={selected === i}
+            data-active={preview ? preview === city : selected === i}
+            style={{ "--entry-delay": `${0.22 + i * 0.12}s` } as CSSProperties}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") onSelect(i);
+            }}
+            onFocus={() => onSelect(i)}
+          >
+            <span className="campusLogo" aria-hidden="true">
+              {file ? (
                 <Image src={"/landing/" + file} width={72} height={44} alt="" />
-              </span>
-              <span>
+              ) : (
+                shortName
+              )}
+            </span>
+            <div>
+              <a
+                className="campusWebsite"
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${name} website (opens in a new tab)`}
+              >
                 {name}
-                <span className="campusCity">{city}</span>
-              </span>
-              <span aria-hidden="true">↗</span>
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </Button>
+                <span aria-hidden="true"> ↗</span>
+              </a>
+              <span className="campusCity">{city}</span>
+              <Button variant="unstyled" asChild>
+                <a
+                  className="campusEnquiry"
+                  href={studyEnquiry(country, name)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Enquire on WhatsApp about ${name}`}
+                >
+                  <Image
+                    src="/landing/whatsapp.svg"
+                    width={16}
+                    height={16}
+                    alt=""
+                  />
+                  Enquire on WhatsApp
+                </a>
+              </Button>
+            </div>
+          </div>
         ))}
       </div>
       <span role="status" className="sr-only">
@@ -166,9 +207,9 @@ export function UniversityCards({
         >
           ←
         </Button>
-        {schools.map(({ file, name }, i) => (
+        {schools.map(({ name }, i) => (
           <Button
-            key={file}
+            key={name}
             variant="unstyled"
             aria-label={`Show ${name}`}
             aria-pressed={i === selected}

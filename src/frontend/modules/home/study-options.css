@@ -271,8 +271,8 @@
   header {
     padding-inline: 3%;
   }
-  header img,
-  header.floating img {
+  header .siteBrand,
+  header.floating .siteBrand {
     width: 144px;
   }
   header .cta {

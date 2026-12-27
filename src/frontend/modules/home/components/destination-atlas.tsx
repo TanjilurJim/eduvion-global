@@ -8,6 +8,7 @@ import {
   schools,
   type City,
 } from "../content/universities";
+import { CountryEnquiry } from "./study-enquiry";
 import { UniversityCards } from "./university-cards";
 import { UniversityMarker } from "./university-marker";
 
@@ -47,7 +48,7 @@ export function DestinationAtlas({ active }: { active: number }) {
   useLayoutEffect(() => {
     const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => cancelAnimationFrame(frame);
-  }, [destination]);
+  }, [highlight]);
 
   function choose(country: string | null) {
     if (schools.some((school) => school.country === country))
@@ -71,7 +72,16 @@ export function DestinationAtlas({ active }: { active: number }) {
   const dy = offset(360, 180 - (destination?.lat ?? lat) * 2);
 
   return (
-    <div ref={atlas} className={destination ? "atlas exploring" : "atlas"}>
+    <div
+      ref={atlas}
+      className={
+        destination
+          ? "atlas exploring"
+          : highlight
+            ? "atlas countrySelected"
+            : "atlas"
+      }
+    >
       {destination && (
         <div className="countryHeading">
           <Button
@@ -168,7 +178,7 @@ export function DestinationAtlas({ active }: { active: number }) {
           );
         })}
         {caption && (
-          <div key={caption.file} className="mapTooltip" aria-hidden="true">
+          <div key={caption.name} className="mapTooltip" aria-hidden="true">
             <span className="mapCaption">{caption.name}</span>
             <span>{caption.city}</span>
           </div>
@@ -182,6 +192,7 @@ export function DestinationAtlas({ active }: { active: number }) {
           onSelect={setSelected}
         />
       )}
+      {highlight && <CountryEnquiry country={highlight} />}
     </div>
   );
 }

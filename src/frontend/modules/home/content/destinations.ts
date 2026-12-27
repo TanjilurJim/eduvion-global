@@ -20,6 +20,7 @@ export const coordinates = [
     [102, 4],
     [138, 36],
     [128, 36],
+    [103.82, 1.35],
   ],
 ];
 export const regions = [
@@ -36,5 +37,5 @@ export const regions = [
       "Cyprus",
     ],
   },
-  { name: "Asia", countries: ["Malaysia", "Japan", "South Korea"] },
+  { name: "Asia", countries: ["Malaysia", "Japan", "South Korea", "Singapore"] },
 ];

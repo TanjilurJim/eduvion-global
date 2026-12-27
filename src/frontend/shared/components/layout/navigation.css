@@ -10,12 +10,18 @@ header {
   transition: 0.32s;
 }
 
-header img {
+/* Cleaned transparent vector from the supplied SVG, light text for the dark navbar. */
+.siteBrand {
   display: block;
-  height: auto;
-  filter: drop-shadow(0 1px 2px #102a58);
+  flex: none;
+  width: 164px;
 }
-header.floating img {
+.siteBrand img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+header.floating .siteBrand {
   width: 144px;
 }
 header.floating {

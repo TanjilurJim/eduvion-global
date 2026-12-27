@@ -1,4 +1,4 @@
-.contact .cta {
+:is(.contact, .countryEnquiry) .cta {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -6,7 +6,7 @@
   color: #52e88a;
   border: 1.5px solid #25d366;
 }
-.contact .cta::before {
+:is(.contact, .countryEnquiry) .cta::before {
   content: "";
   position: absolute;
   inset: -25% -25% -10%;
@@ -15,32 +15,32 @@
   transform: translateY(105%);
   z-index: -1;
 }
-.contact .cta img {
+:is(.contact, .countryEnquiry) .cta img {
   filter: brightness(0) saturate(100%) invert(70%) sepia(56%) saturate(669%)
     hue-rotate(89deg) brightness(96%) contrast(88%);
 }
-.contact .cta:is(:hover, :focus-visible) {
+:is(.contact, .countryEnquiry) .cta:is(:hover, :focus-visible) {
   background: transparent;
   color: #082b24;
   border-color: #25d366;
 }
-.contact .cta:is(:hover, :focus-visible)::before {
+:is(.contact, .countryEnquiry) .cta:is(:hover, :focus-visible)::before {
   transform: translateY(0);
 }
-.contact .cta:is(:hover, :focus-visible) img {
+:is(.contact, .countryEnquiry) .cta:is(:hover, :focus-visible) img {
   filter: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .contact .cta::before {
+  :is(.contact, .countryEnquiry) .cta::before {
     transition: transform 0.58s cubic-bezier(0.22, 0.75, 0.22, 1);
   }
-  .contact .cta {
+  :is(.contact, .countryEnquiry) .cta {
     transition:
       transform 0.25s ease,
       color 0.38s ease,
       border-color 0.25s ease;
   }
-  .contact .cta img {
+  :is(.contact, .countryEnquiry) .cta img {
     transition: filter 0.38s ease;
   }
 }

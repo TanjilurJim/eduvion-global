@@ -10,7 +10,7 @@ test("Australian city markers connect to cards and preserve keyboard navigation"
   const back = page.getByRole("button", { name: "Back to Oceania" });
   await expect(back).toBeFocused();
   const cards = page.locator(".campusCard");
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(9);
   const sydney = page.getByRole("button", { name: "Sydney, 3 universities" });
   const melbourne = page.getByRole("button", {
     name: "Melbourne, 2 universities",
@@ -33,7 +33,7 @@ test("Australian city markers connect to cards and preserve keyboard navigation"
     "d",
     /^M.+C/,
   );
-  await expect(cards.first()).toHaveAttribute(
+  await expect(cards.first().locator(".campusWebsite")).toHaveAttribute(
     "href",
     "https://www.sydney.edu.au/",
   );
@@ -65,11 +65,11 @@ test("city markers animate after zoom and reset between regions", async ({
     "animation-name",
     "campus-blip",
   );
-  await expect(page.locator(".campusCard")).toHaveCount(3);
+  await expect(page.locator(".campusCard")).toHaveCount(5);
   await page.locator(".regionTabs").getByText("North America").click();
   await expect(page.locator(".campusCard")).toHaveCount(0);
   await page.locator(".countryList").getByText("Canada").click();
-  await expect(page.locator(".cityLabel")).toHaveCount(3);
+  await expect(page.locator(".cityLabel")).toHaveCount(6);
   await page.locator(".cityLabel").getByText("Montréal").click();
   await expect(page.locator(".mapCaption")).toHaveText("McGill University");
   await page.locator(".regionTabs").getByText("Oceania").click();
@@ -117,6 +117,12 @@ for (const width of [320, 375, 768, 1024]) {
       await expect(
         page.locator('.cityLabel[aria-pressed="true"]'),
       ).toContainText("Palmerston North");
+      await expect(
+        page.locator(".campusCard").filter({ hasText: "Massey University" }),
+      ).toBeInViewport({ ratio: 0.95 });
+      await page
+        .getByRole("button", { name: "Show University of Otago" })
+        .tap();
       await expect(page.locator(".campusCard").last()).toBeInViewport({
         ratio: 0.95,
       });
@@ -131,7 +137,7 @@ for (const width of [320, 375, 768, 1024]) {
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBe(width);
-      await expect(page.locator(".cityDot")).toHaveCount(3);
+      await expect(page.locator(".cityDot")).toHaveCount(5);
       expect(
         await page.locator(".cityDot").evaluateAll((dots) =>
           dots.every((dot) => {
@@ -143,5 +149,80 @@ for (const width of [320, 375, 768, 1024]) {
         ),
       ).toBe(true);
     });
+  });
+}
+
+function whatsappMessage(href: string) {
+  const link = new URL(href);
+  expect(link.origin + link.pathname).toBe("https://wa.me/8801886111080");
+  return link.searchParams.get("text");
+}
+
+for (const width of [320, 768, 1440]) {
+  test(`city coverage and both WhatsApp drafts at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 940 });
+    await page.goto("/");
+    const countries = [
+      ["Oceania", "Australia", 9, 6],
+      ["Oceania", "New Zealand", 5, 5],
+      ["North America", "Canada", 6, 6],
+      ["Asia", "Malaysia", 4, 4],
+      ["Asia", "Singapore", 4, 1],
+    ] as const;
+    for (const [region, country, count, cities] of countries) {
+      await page.locator(".regionTabs").getByText(region).click();
+      await page.locator(".countryList").getByText(country).click();
+      const atlas = page.locator(".atlas");
+      await expect(atlas.locator(".campusCard")).toHaveCount(count);
+      await expect(atlas.locator(".cityLabel")).toHaveCount(cities);
+      const general = await atlas
+        .getByRole("link", { name: "Chat on WhatsApp" })
+        .getAttribute("href");
+      expect(whatsappMessage(general!)).toContain("studying in " + country);
+      const links = await atlas.locator(".campusCard").evaluateAll((cards) =>
+        cards.map((card) => ({
+          name: card.querySelector(".campusWebsite")!.firstChild!.textContent!,
+          website: card.querySelector(".campusWebsite")!.getAttribute("href")!,
+          enquiry: card.querySelector(".campusEnquiry")!.getAttribute("href")!,
+        })),
+      );
+      for (const { name, website, enquiry } of links) {
+        expect(website).toMatch(/^https:\/\//);
+        expect(whatsappMessage(enquiry)).toContain(
+          `applying to ${name.trim()} in ${country}`,
+        );
+      }
+      const overlaps = await atlas.evaluate((el) => {
+        const labels = Array.from(el.querySelectorAll(".cityLabel")).map(
+          (node) => node.getBoundingClientRect(),
+        );
+        const dots = Array.from(el.querySelectorAll(".cityDot")).map((node) =>
+          node.getBoundingClientRect(),
+        );
+        return labels.some((a, i) =>
+          [...labels.slice(i + 1), ...dots].some(
+            (b) =>
+              a.left < b.right &&
+              b.left < a.right &&
+              a.top < b.bottom &&
+              b.top < a.bottom,
+          ),
+        );
+      });
+      expect(overlaps, country).toBe(false);
+      await page.getByRole("button", { name: "Back to " + region }).click();
+      await expect(atlas.locator(".countryEnquiry")).toHaveCount(0);
+    }
+    await page.locator(".regionTabs").getByText("Europe").click();
+    await page.locator(".countryList").getByText("Ireland").click();
+    const general = page.locator(".countryEnquiry a");
+    expect(whatsappMessage((await general.getAttribute("href"))!)).toContain(
+      "studying in Ireland",
+    );
+    await expect(page.locator(".campusCard")).toHaveCount(0);
+    await page.locator(".countryList").getByText("Ireland").click();
+    await expect(general).toHaveCount(0);
   });
 }

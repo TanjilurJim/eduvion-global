@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { schools } from "../content/universities";
+import { ribbonSchools } from "../content/universities";
 
 // Two identical groups make the loop seamless. Only the first is read aloud.
 export default function Universities() {
@@ -12,7 +12,7 @@ export default function Universities() {
         <div className="belt">
           {[0, 1].map((copy) => (
             <div key={copy} aria-hidden={copy === 1}>
-              {schools.map(({ file, name }) => (
+              {ribbonSchools.map(({ file, name }) => (
                 <Image
                   key={file}
                   src={"/landing/" + file}
