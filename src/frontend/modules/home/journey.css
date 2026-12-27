@@ -3,7 +3,7 @@
 .about {
   padding: 80px 0;
 }
-article {
+.journey article {
   position: sticky;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -13,22 +13,22 @@ article {
   margin-top: 34px;
   box-shadow: 0 -5px 28px #102a5812;
 }
-article:nth-of-type(even) {
+.journey article:nth-of-type(even) {
   background: var(--blue);
   color: white;
 }
-article div {
+.journey article div {
   padding: 12%;
 }
 /* Prevent portrait photos from increasing the height of a step. */
-article img {
+.journey article img {
   aspect-ratio: 3 / 2;
   min-height: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-article p,
+.journey article p,
 .about > p {
   font-size: 18px;
   line-height: 1.65;
