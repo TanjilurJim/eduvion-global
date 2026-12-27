@@ -72,13 +72,15 @@ export default function SiteNav({
         <Link
           href={activeRoute === "home" ? "#home" : "/"}
           onClick={closeAll}
+          className="siteBrand"
           aria-label="Eduvion Global home"
         >
           <Image
-            src="/landing/wordmark.svg"
+            src="/landing/eduvion-global-light.svg"
             alt="Eduvion Global — Education &amp; Migration Pathways"
-            width={164}
-            height={76}
+            width={4042}
+            height={1760}
+            unoptimized
             preload={activeRoute === "home"}
           />
         </Link>

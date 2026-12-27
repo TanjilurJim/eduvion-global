@@ -28,8 +28,8 @@
   header.floating {
     height: 68px;
   }
-  header img,
-  header.floating img {
+  header .siteBrand,
+  header.floating .siteBrand {
     width: 138px;
   }
   header .cta {

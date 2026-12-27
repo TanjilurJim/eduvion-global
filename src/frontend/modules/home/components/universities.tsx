@@ -1,18 +1,5 @@
 import Image from "next/image";
-// Interleave countries and logo proportions to balance the moving strip.
-const schools = [
-  ["sydney.svg", "University of Sydney"],
-  ["waikato.webp", "University of Waikato"],
-  ["utoronto.webp", "University of Toronto"],
-  ["unsw.png", "UNSW Sydney"],
-  ["canterbury.webp", "University of Canterbury"],
-  ["victoria.webp", "University of Victoria"],
-  ["swinburne.svg", "Swinburne University of Technology"],
-  ["massey.webp", "Massey University"],
-  ["mcgill.webp", "McGill University"],
-  ["rmit.webp", "RMIT University"],
-  ["uts.svg", "University of Technology Sydney"],
-];
+import { ribbonSchools } from "../content/universities";
 
 // Two identical groups make the loop seamless. Only the first is read aloud.
 export default function Universities() {
@@ -25,7 +12,7 @@ export default function Universities() {
         <div className="belt">
           {[0, 1].map((copy) => (
             <div key={copy} aria-hidden={copy === 1}>
-              {schools.map(([file, name]) => (
+              {ribbonSchools.map(({ file, name }) => (
                 <Image
                   key={file}
                   src={"/landing/" + file}

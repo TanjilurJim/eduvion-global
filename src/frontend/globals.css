@@ -20,6 +20,7 @@
 @import "./shared/styles/controls.css";
 @import "./modules/home/reveals.css";
 @import "./modules/home/study-options.css";
+@import "./modules/home/university-explorer.css";
 @import "./modules/services/service-cards.css";
 @import "./shared/styles/guide-and-contact.css";
 @import "./shared/components/layout/footer/footer.css";

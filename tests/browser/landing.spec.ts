@@ -77,12 +77,12 @@ test("regional map highlights and resets a selected destination", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.locator(".reach b")).toHaveText(["13", "4", "6"]);
+  await expect(page.locator(".reach b")).toHaveText(["14", "4", "6"]);
   for (const [name, count] of Object.entries({
     Oceania: 2,
     "North America": 2,
     Europe: 6,
-    Asia: 3,
+    Asia: 4,
   })) {
     await page.getByRole("button", { name, exact: true }).click();
     await expect(page.locator(".countryList button")).toHaveCount(count);
@@ -92,7 +92,7 @@ test("regional map highlights and resets a selected destination", async ({
   await japan.click();
   await expect(page.locator(".projection .pulse")).toHaveCount(1);
   await japan.click();
-  await expect(page.locator(".projection .pulse")).toHaveCount(3);
+  await expect(page.locator(".projection .pulse")).toHaveCount(4);
 });
 
 // Keyboard users must reach disclosure contents without relying on hover.
@@ -223,6 +223,9 @@ for (const width of [320, 390, 768, 1440]) {
     const logo = page.locator("header img");
     await logo.evaluate((img: HTMLImageElement) => img.decode());
     await expect(logo).toHaveAttribute("alt", /Education & Migration Pathways/);
+    await expect(logo).toHaveAttribute("src", /eduvion-global-light\.svg/);
+    await expect(page.locator(".siteBrand")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    expect((await page.locator(".siteBrand").boundingBox())?.width).toBeGreaterThanOrEqual(138);
     expect((await logo.boundingBox())?.width).toBeGreaterThanOrEqual(138);
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
