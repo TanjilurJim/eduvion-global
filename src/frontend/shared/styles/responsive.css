@@ -113,17 +113,17 @@
     height: 34px;
   }
 
-  article {
+  .journey article {
     grid-template-columns: 1fr;
     border-radius: 18px;
   }
-  article div {
+  .journey article div {
     padding: 28px;
   }
-  article img {
+  .journey article img {
     height: 22svh;
   }
-  article p,
+  .journey article p,
   .about > p {
     font-size: 16px;
   }

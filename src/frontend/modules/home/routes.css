@@ -74,7 +74,7 @@
   }
 }
 @media (max-height: 690px), (prefers-reduced-motion: reduce) {
-  article {
+  .journey article {
     position: relative;
     top: auto !important;
   }
