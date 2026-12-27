@@ -8,6 +8,8 @@
   padding-block: clamp(70px, 8vw, 120px);
 }
 .reasons {
+  align-items: start;
+  padding-block: 80px 70px;
   border-top: 1px solid #e2e8f2;
 }
 .reasons h2,
@@ -344,14 +346,16 @@
   transform-origin: left;
 }
 @media (min-width: 901px) and (min-height: 730px) and (prefers-reduced-motion: no-preference) {
-  .reasonTrack.sequenced {
-    height: calc(198svh - 95px);
+  /* Reserve only the reveal distance after the natural-height sticky panel. */
+  .reasonTrack.sequenced::after {
+    content: "";
+    display: block;
+    height: 98svh;
   }
   .reasonTrack.sequenced .reasons {
     position: sticky;
     top: 95px;
-    min-height: calc(100svh - 95px);
-    padding-block: 36px;
+    padding-block-end: 80px;
   }
   .reasons li {
     padding-block: 16px;

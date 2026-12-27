@@ -2,15 +2,21 @@
 .navDropdown {
   position: relative;
 }
+.navDisclosure,
+.navOverview {
+  display: none;
+}
 .navDropdown > a {
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
-.navDropdown > a svg {
+.navDropdown > a svg,
+.navDisclosure svg {
   transition: transform 240ms ease;
 }
-.navDropdown:is(:hover, :focus-within) > a svg {
+.navDropdown:is(:hover, :focus-within) > a svg,
+.navDisclosure[aria-expanded="true"] svg {
   transform: rotate(180deg);
 }
 .navMenu {
@@ -41,11 +47,14 @@
   inset: -16px 0 auto;
   height: 16px;
 }
-.navDropdown:is(:hover, :focus-within) .navMenu,
-.navMenu.isOpen {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
+@media (width > 900px) {
+  .navDropdown:is(:hover, :focus-within) .navMenu {
+    /* Make links tabbable immediately, including before the first animation frame. */
+    transition-property: opacity, transform;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
 }
 .navMenu a {
   padding: 9px 12px;
@@ -70,6 +79,25 @@ nav a[aria-current="page"]::after {
     display: flex;
     flex-direction: column;
     align-items: center;
+  }
+  nav.expanded {
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+  }
+  .navDropdown > a,
+  .navDisclosure[aria-expanded="false"] + .navMenu {
+    display: none;
+  }
+  .navDisclosure {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    min-height: 44px;
+  }
+  .navOverview {
+    display: block;
   }
   .navMenu {
     position: static;

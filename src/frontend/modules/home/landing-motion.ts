@@ -41,7 +41,8 @@ export function revealStickyHeading() {
 // Use scroll distance for the three horizontal fills so scrolling back retraces each step.
 export function progressReasons() {
   const track = document.querySelector(".reasonTrack");
-  if (!track) return;
+  const panel = track?.querySelector(".reasons");
+  if (!track || !panel) return;
   // Reserve the track before ScrollTrigger measures downstream sections.
   track.classList.add("sequenced");
   const rows = track.querySelectorAll("li");
@@ -49,7 +50,9 @@ export function progressReasons() {
     scrollTrigger: {
       trigger: track,
       start: "top 95px",
-      end: "bottom bottom",
+      // Match native sticky travel even when the columns wrap on resize.
+      end: () =>
+        "+=" + (track.getBoundingClientRect().height - panel.getBoundingClientRect().height),
       scrub: 0.35,
     },
   });
