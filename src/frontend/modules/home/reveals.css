@@ -1,0 +1,51 @@
+/* Motion is optional. The icons and region markers stay visible without it. */
+@media (prefers-reduced-motion: no-preference) {
+  header .cta,
+  .more,
+  .toTop {
+    transition:
+      background-color 0.42s ease,
+      color 0.42s ease,
+      border-color 0.38s ease,
+      transform 0.32s ease,
+      opacity 0.3s ease;
+  }
+  .intro .cta:is(:hover, :focus-visible) .journeyCap {
+    animation: cap-hop 0.75s ease-in-out;
+  }
+  @keyframes cap-hop {
+    30% {
+      transform: translateY(-8px) rotate(-18deg);
+    }
+    65% {
+      transform: translateY(1px) rotate(10deg);
+    }
+  }
+  .places svg,
+  .more svg,
+  .toTop svg {
+    transition: transform 0.35s ease;
+  }
+  .places button:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .more:hover svg {
+    transform: translateY(3px);
+  }
+  .toTop:hover svg {
+    transform: translateY(-3px);
+  }
+  .pulse {
+    animation: beacon 2.2s ease-out infinite;
+  }
+  @keyframes beacon {
+    from {
+      transform: scale(0.8);
+      opacity: 1;
+    }
+    to {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+}

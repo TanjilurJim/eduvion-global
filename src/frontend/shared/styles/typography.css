@@ -1,0 +1,49 @@
+.label,
+.schools h2,
+small {
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+.label:before {
+  content: "";
+  display: inline-block;
+  width: 34px;
+  height: 3px;
+  vertical-align: middle;
+  margin-right: 14px;
+  background: var(--orange);
+}
+h1,
+h2,
+h3 {
+  /* Use a light display weight and leave ample space between strokes. */
+  font-weight: 250;
+  letter-spacing: -0.04em;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+/* Use the thinnest cut at display sizes only. */
+h1 {
+  font-weight: 100;
+  letter-spacing: 0.012em;
+  line-height: 1.14;
+  word-spacing: 0.04em;
+  font-size: clamp(64px, 6.7vw, 104px);
+  margin: 23px 0;
+}
+em {
+  font-style: italic;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+  color: #ff963e;
+}
+h2 {
+  font-size: clamp(40px, 4.5vw, 72px);
+  margin: 18px 0 44px;
+}
+h3 {
+  font-size: clamp(36px, 3.6vw, 62px);
+  margin: 35px 0 20px;
+}

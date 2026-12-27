@@ -1,0 +1,23 @@
+/* Avoid applying browser easing on top of Lenis wheel interpolation. */
+html.lenis {
+  scroll-behavior: auto;
+}
+.hero,
+.regions {
+  touch-action: pan-y pinch-zoom;
+  --slide: 6%;
+}
+[data-direction="-1"] {
+  --slide: -6%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .view img {
+    animation: slide-in 0.72s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  }
+  @keyframes slide-in {
+    from {
+      opacity: 0.3;
+      transform: translateX(var(--slide)) scale(1.1);
+    }
+  }
+}

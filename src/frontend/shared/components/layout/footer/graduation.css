@@ -1,0 +1,77 @@
+/* Crop the edges of the panorama on phones to keep the graduates large. */
+.panorama {
+  position: relative;
+}
+.panorama svg {
+  display: block;
+  width: 100%;
+  height: max(27.78vw, 290px);
+}
+
+.contact {
+  padding-top: 45px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hat,
+  .arm {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: throw-cap 5s infinite;
+  }
+  .arm {
+    transform-origin: bottom left;
+    animation-name: raise-arm;
+  }
+  .birds {
+    animation: glide 14s ease-in-out infinite alternate;
+  }
+}
+
+/* Synchronise the arm swing with release, apex, catch and rest. */
+@keyframes throw-cap {
+  0%,
+  12%,
+  78%,
+  100% {
+    transform: translate(30px, 36px) rotate(42deg);
+  }
+  20%,
+  70% {
+    transform: translate(0, 0);
+  }
+  21% {
+    animation-timing-function: ease-out;
+  }
+  45% {
+    transform: translate(-25px, -120px) rotate(-360deg);
+    animation-timing-function: ease-in;
+  }
+  69% {
+    transform: translate(0, 0) rotate(-720deg);
+  }
+  70% {
+    transform: rotate(-720deg);
+  }
+  78%,
+  100% {
+    transform: translate(30px, 36px) rotate(-678deg);
+  }
+}
+@keyframes raise-arm {
+  0%,
+  12%,
+  78%,
+  100% {
+    transform: rotate(42deg);
+  }
+  20%,
+  70% {
+    transform: rotate(0);
+  }
+}
+@keyframes glide {
+  to {
+    transform: translate(145px, -20px);
+  }
+}

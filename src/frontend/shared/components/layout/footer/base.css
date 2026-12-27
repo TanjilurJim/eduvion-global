@@ -1,0 +1,17 @@
+footer {
+  background: var(--navy);
+  color: white;
+  padding: 0 0 52px;
+}
+.contact {
+  align-items: end;
+}
+.details {
+  border-top: 1px solid #ffffff4a;
+  padding-top: 40px;
+  margin-top: 40px;
+  line-height: 1.8;
+}
+address {
+  font-style: normal;
+}

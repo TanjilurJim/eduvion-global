@@ -1,0 +1,14 @@
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  nav a::after,
+  .countryList button::after,
+  .details a::after,
+  .serviceCard::after,
+  .view img {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,58 @@
+/* Sub-page editorial hero banner (About us and Services). */
+.subPage {
+  background: white;
+}
+.pageBanner {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy);
+  color: white;
+  padding: calc(86px + clamp(54px, 8vh, 108px)) 0 clamp(56px, 7vw, 92px);
+}
+.pageBannerNavy {
+  background:
+    radial-gradient(640px circle at 88% 20%, #f5822026, transparent 62%),
+    linear-gradient(140deg, #081a38 0%, #102a58 55%, #183b80 100%);
+}
+.pageBannerPhoto .pageBannerBg {
+  position: absolute;
+  inset: 0;
+}
+.pageBannerPhoto .pageBannerBg img {
+  object-fit: cover;
+  object-position: center;
+}
+.pageBannerPhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #061d42d8, transparent 34%),
+    linear-gradient(90deg, #041b40eb 0%, #041b40b8 48%, #041b4052 100%),
+    linear-gradient(0deg, #041631c8, transparent 42%);
+}
+.pageBannerBody {
+  position: relative;
+  z-index: 1;
+}
+.pageBanner h1 {
+  font-size: clamp(46px, 6.4vw, 88px);
+  margin: 18px 0 20px;
+}
+.pageBannerLead {
+  max-width: 56ch;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.58;
+  color: #edf3ff;
+}
+.pageBannerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+.pageBannerActions .more {
+  margin-left: 0;
+  color: white;
+}

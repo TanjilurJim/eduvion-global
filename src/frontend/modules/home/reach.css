@@ -1,0 +1,179 @@
+/* Bring the totals onto the page and give the swipe panel a separate navy backdrop. */
+.reach {
+  padding: 76px 0;
+  background: var(--paper);
+}
+.reachIntro,
+.reach dl,
+.regions,
+.atlas,
+.regionTabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.reachIntro {
+  gap: 4%;
+}
+.reachIntro > div {
+  flex: 1;
+}
+.reachIntro h2 {
+  margin-bottom: 0;
+  letter-spacing: -0.02em;
+}
+/* Repeat the orange emphasis used by the other study headings. */
+.reachIntro em {
+  color: var(--orange);
+}
+.reach dl {
+  width: 55%;
+  text-align: center;
+}
+.reach dl > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+}
+.reach dl > div + div {
+  border-left: 1px solid #ccd6e7;
+}
+.reach dd {
+  font-size: clamp(50px, 6.4vw, 96px);
+  line-height: 1.12;
+  overflow: hidden;
+  color: var(--blue);
+}
+.reach b {
+  display: inline-block;
+  font-weight: 350;
+  font-variant-numeric: tabular-nums;
+}
+.reach dt {
+  font-weight: 500;
+  margin-top: 10px;
+}
+.regions {
+  background: var(--navy);
+  color: white;
+  border-radius: 30px;
+  overflow: hidden;
+  margin-top: 54px;
+  position: relative;
+}
+.regionTabs {
+  flex-direction: column;
+  width: 27%;
+  padding: 28px 0 28px 5%;
+  align-items: start;
+  z-index: 1;
+}
+.regionTabs button {
+  padding: 16px 0;
+  width: 100%;
+  border-bottom: 1px solid #ffffff36;
+  text-align: left;
+  transition: color 0.25s;
+  font-size: 18px;
+}
+.regionTabs button[aria-pressed="true"] {
+  color: #ffae65;
+}
+.regionTabs button[aria-pressed="true"]:before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  background: var(--orange);
+  vertical-align: middle;
+  margin-right: 12px;
+}
+.atlas {
+  width: 68%;
+  padding: 40px 0;
+  min-height: 345px;
+  position: relative;
+  cursor: grab;
+  user-select: none;
+}
+.atlas:active {
+  cursor: grabbing;
+}
+
+.regionCopy {
+  position: relative;
+  width: 71%;
+  text-shadow: 0 2px 8px var(--navy);
+}
+.regionCopy small {
+  color: #ffae65;
+}
+.regionCopy h3 {
+  font-size: clamp(36px, 5vw, 76px);
+  margin: 8px 0 16px;
+  letter-spacing: -0.015em;
+}
+.regionCopy p {
+  font-size: clamp(17px, 1.45vw, 22px);
+  line-height: 1.6;
+}
+@media (max-width: 900px) {
+  .reachIntro {
+    display: block;
+  }
+  .reach dl {
+    width: 100%;
+    margin-top: 30px;
+  }
+  .reach dt {
+    font-size: 14px;
+  }
+  .regions {
+    flex-direction: column;
+    margin-top: 34px;
+  }
+  .regionTabs {
+    width: 100%;
+    padding: 20px 6% 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+  }
+  .regionTabs button {
+    font-size: 15px;
+    padding: 11px 0;
+  }
+  .regionTabs button[aria-pressed="true"]:before {
+    width: 8px;
+    margin-right: 5px;
+  }
+  .atlas {
+    width: 100%;
+    min-height: 265px;
+    padding: 28px 6%;
+  }
+
+  .regionCopy {
+    width: 100%;
+  }
+  .reach {
+    padding: 48px 0;
+  }
+  .schools {
+    padding: 36px 0;
+  }
+  .belt {
+    width: 2040px;
+  }
+  .belt img {
+    height: 52px;
+  }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .belt {
+    width: 100%;
+  }
+  .belt img {
+    width: 75%;
+  }
+}

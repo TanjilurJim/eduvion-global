@@ -1,0 +1,13 @@
+header,
+nav,
+.cta,
+.status,
+.status span,
+.places button,
+.about,
+.contact,
+.details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

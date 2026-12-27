@@ -1,0 +1,93 @@
+/* Shared dropdown inside the floating pill header. */
+.navDropdown {
+  position: relative;
+}
+.navDropdown > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.navDropdown > a svg {
+  transition: transform 240ms ease;
+}
+.navDropdown:is(:hover, :focus-within) > a svg {
+  transform: rotate(180deg);
+}
+.navMenu {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -14px;
+  min-width: 210px;
+  padding: 10px;
+  border-radius: 18px;
+  background: rgb(10 33 73 / 95%);
+  backdrop-filter: blur(18px);
+  border: 1px solid #ffffff26;
+  box-shadow: 0 18px 40px #06163166;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition:
+    opacity 220ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 220ms;
+}
+.navMenu::before {
+  content: "";
+  position: absolute;
+  inset: -16px 0 auto;
+  height: 16px;
+}
+.navDropdown:is(:hover, :focus-within) .navMenu,
+.navMenu.isOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.navMenu a {
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #edf3ff;
+  white-space: nowrap;
+}
+.navMenu a::after {
+  display: none;
+}
+.navMenu a:is(:hover, :focus-visible) {
+  background: #ffffff14;
+  color: #ffae65;
+}
+nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+@media (max-width: 900px) {
+  .navDropdown {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .navMenu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    background: var(--paper);
+    border: 0;
+    box-shadow: none;
+    margin-top: 6px;
+    padding: 8px 14px;
+    width: 100%;
+    align-items: center;
+  }
+  .navMenu::before {
+    display: none;
+  }
+  .navMenu a {
+    color: var(--navy);
+  }
+}

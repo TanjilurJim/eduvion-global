@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it } from "vitest";
 import { cleanup, fireEvent, render } from "@testing-library/react";
-import { useSwipe } from "@/app/use-swipe";
+import { useSwipe } from "@/frontend/shared/hooks/use-swipe";
 afterEach(cleanup);
 
 // Exercise pointer handling through a DOM surface without loading GSAP.

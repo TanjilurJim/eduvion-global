@@ -1,0 +1,81 @@
+/* Draw above the skyline on desktop and in the gap below the mobile CTA. */
+.flight {
+  position: absolute;
+  width: 36%;
+  right: 0;
+  top: 17%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px #102a5866);
+}
+/* Place each route in open space around its own skyline. */
+@media (min-width: 901px) {
+  .flight.auckland {
+    top: 30%;
+    right: 4%;
+    width: 31%;
+    transform: scaleX(-1) rotate(-12deg);
+  }
+  .flight.london {
+    top: 14%;
+    right: 14%;
+    width: 27%;
+    transform: rotate(12deg);
+  }
+  .flight.toronto {
+    top: 41%;
+    right: 0;
+    width: 32%;
+    transform: rotate(-9deg);
+  }
+}
+@media (max-width: 900px) {
+  .flight.auckland {
+    left: 0;
+    transform: scaleX(-1);
+  }
+  .flight.london {
+    right: 20%;
+    transform: rotate(8deg);
+  }
+  .flight.toronto {
+    left: 6%;
+    transform: rotate(-6deg);
+  }
+  .flight {
+    top: auto;
+    bottom: 193px;
+    width: min(60%, 230px);
+  }
+  .stage {
+    gap: 130px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trail {
+    stroke-dasharray: 1;
+    animation: trace 1.35s ease-in-out both;
+  }
+  .plane {
+    animation: arrive 0.45s 1.1s ease-out both;
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translate(-20px, 14px);
+  }
+}
+@media (max-height: 690px), (prefers-reduced-motion: reduce) {
+  article {
+    position: relative;
+    top: auto !important;
+  }
+}

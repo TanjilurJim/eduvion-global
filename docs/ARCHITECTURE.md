@@ -6,7 +6,7 @@ Status: working architecture, 18 December 2026. Read alongside AGENTS.md and REQ
 
 Owner-approved: incremental development, loosely coupled modular monolith, Next.js, TypeScript, Docker/Compose, PostgreSQL, Drizzle ORM, existing host Nginx. First deliver the public website and its administrative content-management backpanel; later introduce CRM, integrations, student portal, applications, chat and reporting only when authorized.
 
-Recommended baseline: Next.js App Router, one repository, one application deployment, one PostgreSQL database with logical module ownership. Use supported stable dependency versions and a compatible active Node.js LTS, chosen during scaffolding. No separate backend, microservices, caching service, queue or event broker initially. No final decision on auth library, UI library, rich-text editor, media storage provider, exact schema or URL structure beyond the existing canonical website.
+Recommended baseline: Next.js App Router, one repository, one application deployment, one PostgreSQL database with logical module ownership. Use supported stable dependency versions and a compatible active Node.js LTS, chosen during scaffolding. No separate backend, microservices, caching service, queue or event broker initially. No final decision on auth library, rich-text editor, media storage provider, exact schema or URL structure beyond the existing canonical website.
 
 A modular monolith is a single deployable application with internally distinct business domains. It is not a single unstructured codebase, nor does every module need its own package or process.
 
@@ -87,15 +87,21 @@ eduvion-global/
       (website)/                # public route group
       (admin)/admin/            # protected backpanel
       api/                      # only when HTTP endpoints are needed
-    modules/
+    frontend/
+      modules/                  # website pages, sections and presentation content
+        home/
+        about/
+        services/
+      shared/                   # UI, styles, hooks and presentation helpers
+      globals.css
+    modules/                    # future business domains
       cms/
       navigation/
       media/
       site-settings/
       auth/
       users/
-    shared/
-      components/
+    shared/                     # future cross-domain contracts and utilities
       types/
       utils/
       errors/
@@ -110,6 +116,12 @@ eduvion-global/
 Route groups organize UI without changing URL segments; /admin is explicitly provided by its actual route segment. Route groups are not security boundaries. Only add directories that have real code.
 
 A substantial module may contain components/, services/, repositories/, schemas/, validators/, types/, and index.ts (public entry point). Use separate client-safe and server-only entry points where necessary; never re-export database or secret-bearing code into the browser. Keep feature-specific code in the feature. Shared utilities should be generic, not a dumping ground for business rules. Module-owned schemas may be aggregated in a server-only schema entry point for Drizzle Kit. Migrations are centrally ordered.
+
+### Website components (27 December 2026)
+
+Use shadcn/ui selectively with Tailwind and the existing Eduvion CSS. A copied, locally owned Radix-based Button shares variant handling and supports composing anchors without nested buttons. A themed suite would add a second visual language, while writing each interaction from scratch increases keyboard and focus testing work. Keep GSAP, Lenis and the existing artwork for custom motion. Review upstream changes, dependencies and keyboard behavior when adding components. The project uses no DaisyUI.
+
+Public routes in `src/app/(website)` retain Next.js metadata and re-export pages from `src/frontend/modules/{home,about,services}`. Keep business services and database infrastructure outside the presentation tree. The frontend directory includes server-rendered UI and interactive client components. The website template remounts the footer on navigation. Keep SiteNav within the homepage hero's animation scope. Put shared page compositions in `src/frontend/shared/components/common`, site chrome in `layout`, and primitives in `ui`. Keep server-renderable components free of client directives unless they require browser behavior. The global stylesheet orders the original selectors, including rules used by GSAP. Preserve that order when moving existing rules.
 
 ## 5. Dependency flow and coding rules
 

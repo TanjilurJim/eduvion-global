@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* Preserve cascade order across shared and page-specific rules. */
+@import "./shared/styles/theme.css";
+@import "./shared/styles/layout.css";
+@import "./shared/components/layout/navigation.css";
+@import "./shared/components/ui/button.css";
+@import "./shared/styles/typography.css";
+@import "./modules/home/hero.css";
+@import "./modules/home/journey.css";
+@import "./shared/components/layout/footer/base.css";
+@import "./shared/styles/responsive.css";
+@import "./modules/home/routes.css";
+@import "./shared/styles/reduced-motion.css";
+@import "./modules/home/faq.css";
+@import "./shared/components/layout/footer/graduation.css";
+@import "./shared/styles/animations.css";
+@import "./modules/home/universities.css";
+@import "./modules/home/reach.css";
+@import "./shared/styles/controls.css";
+@import "./modules/home/reveals.css";
+@import "./modules/home/study-options.css";
+@import "./modules/services/service-cards.css";
+@import "./shared/styles/guide-and-contact.css";
+@import "./shared/components/layout/footer/footer.css";
+@import "./shared/components/layout/dropdown.css";
+@import "./shared/components/common/page-banner.css";
+@import "./modules/services/service-guide.css";
+@import "./modules/about/about.css";
+@import "./shared/styles/sections.css";
