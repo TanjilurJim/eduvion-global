@@ -119,3 +119,120 @@ nav a[aria-current="page"]::after {
     color: var(--navy);
   }
 }
+
+.destinationPanel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-35%);
+  padding-top: 14px;
+}
+#destination-links {
+  width: 664px;
+  max-height: calc(100dvh - 110px);
+  overflow: auto;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 16px;
+  padding: 16px;
+  background: white;
+  color: var(--navy);
+  border-radius: 22px;
+  box-shadow: 0 16px 48px #06163140;
+}
+.destinationRows a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-weight: 650;
+}
+.destinationRows a::after {
+  display: none;
+}
+.destinationRows img {
+  width: 52px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.destinationRows svg {
+  margin-left: auto;
+  font-size: 18px;
+}
+.destinationRows a:last-child {
+  margin-top: 7px;
+  padding-block: 12px;
+  color: var(--blue);
+  border-top: 1px solid #dae1ee;
+  border-radius: 0;
+}
+.destinationRows a:is([data-preview="true"], :focus-visible, :hover) {
+  background: #eef3fb;
+}
+.destinationRows a[data-preview="true"] svg {
+  color: #bd5100;
+}
+.destinationPhoto {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  background: var(--navy);
+  color: white;
+}
+.destinationPhoto img {
+  object-fit: cover;
+}
+.destinationPhoto div {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 76px 22px 22px;
+  background: linear-gradient(transparent, #081e42f5);
+}
+.destinationPhoto strong {
+  display: block;
+  font-size: 26px;
+}
+@media (width > 900px) {
+  .destinationPanel[data-desktop="false"] {
+    display: none;
+  }
+  nav:has(#destination-links) .navMenu {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+@media (max-width: 900px) {
+  .destinationMenu {
+    width: 100%;
+  }
+  .destinationPanel[data-mobile="false"] {
+    display: none;
+  }
+  .destinationPanel {
+    position: static;
+    transform: none;
+    padding: 0;
+    width: 100%;
+  }
+  #destination-links {
+    width: 100%;
+    max-height: none;
+    padding: 4px;
+    display: block;
+    box-shadow: none;
+  }
+  .destinationRows a {
+    padding: 6px;
+    gap: 8px;
+  }
+  .destinationPhoto {
+    display: none;
+  }
+}
+@media (min-width: 901px) and (max-width: 960px) {
+  header.floating nav {
+    gap: 11px;
+  }
+}

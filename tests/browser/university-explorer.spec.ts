@@ -177,6 +177,21 @@ for (const width of [320, 768, 1440]) {
       const atlas = page.locator(".atlas");
       await expect(atlas.locator(".campusCard")).toHaveCount(count);
       await expect(atlas.locator(".cityLabel")).toHaveCount(cities);
+      const explore = atlas.getByRole("link", { name: "Explore " + country });
+      await expect(explore).toBeVisible();
+      await expect(explore).toHaveText("Explore");
+      await expect(explore).toHaveCSS("border-top", "1px solid rgb(255, 174, 101)");
+      const summary = await explore.evaluate((link) => {
+        const count = link.previousElementSibling!.getBoundingClientRect();
+        const action = link.getBoundingClientRect();
+        return {
+          width: action.width,
+          aligned: Math.abs(count.y + count.height / 2 - action.y - action.height / 2) < 1,
+        };
+      });
+      expect(summary.width).toBeLessThan(90);
+      expect(summary.aligned).toBe(true);
+      await expect(explore).toHaveAttribute("href", "/destinations/" + country.toLowerCase().replaceAll(" ", "-"));
       const general = await atlas
         .getByRole("link", { name: "Chat on WhatsApp" })
         .getAttribute("href");
@@ -217,6 +232,7 @@ for (const width of [320, 768, 1440]) {
     }
     await page.locator(".regionTabs").getByText("Europe").click();
     await page.locator(".countryList").getByText("Ireland").click();
+    await expect(page.locator(".atlas").getByRole("link", { name: "Explore Ireland" })).toHaveCount(0);
     const general = page.locator(".countryEnquiry a");
     expect(whatsappMessage((await general.getAttribute("href"))!)).toContain(
       "studying in Ireland",
@@ -226,3 +242,33 @@ for (const width of [320, 768, 1440]) {
     await expect(general).toHaveCount(0);
   });
 }
+
+test("Explore fills and drains on hover and keyboard focus", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.locator(".countryList").getByText("Australia").click();
+  const link = page.getByRole("link", { name: "Explore Australia" });
+  const wave = () => link.evaluate((element) => {
+    const style = getComputedStyle(element, "::before");
+    return {
+      offset: new DOMMatrix(style.transform).m42,
+      duration: style.transitionDuration,
+      fill: style.backgroundColor,
+    };
+  });
+  await expect(link).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  const rest = await wave();
+  expect(rest.offset).toBeGreaterThan(0);
+  expect(rest.duration).toBe("0.58s");
+  expect(rest.fill).toBe("rgb(245, 130, 32)");
+  await link.hover();
+  await expect.poll(async () => (await wave()).offset).toBe(0);
+  await expect(link).toHaveCSS("color", "rgb(8, 30, 66)");
+  await page.mouse.move(0, 0);
+  await expect.poll(async () => (await wave()).offset).toBe(rest.offset);
+  await page.locator(".backToRegion").press("Tab");
+  await expect(link).toBeFocused();
+  await expect.poll(async () => (await wave()).offset).toBe(0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(async () => (await wave()).duration).toBe("0s");
+});

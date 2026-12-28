@@ -1,4 +1,4 @@
-/* Services quick-jump pills and card-styled anchor sections. */
+/* The About page retains the original jump pills. */
 .serviceJumpBar {
   padding-block: 36px 8px;
 }
@@ -46,64 +46,310 @@
 .serviceJumpPills a:is(:hover, :focus-visible) small {
   color: #ffae65;
 }
-.serviceGuideList {
-  display: grid;
-  gap: 22px;
-  padding-block: 32px 84px;
+
+.servicesPage .pageBanner h1 {
+  font-weight: 260;
+  line-height: 1.04;
 }
-.guide .serviceGuideCard {
-  position: relative;
-  overflow: hidden;
+.servicesPage .pageBannerActions .more {
+  display: inline-flex;
+}
+.servicesPage .pageBannerLead {
+  max-width: 45ch;
+}
+.servicesPath, .serviceQuestions {
+  padding-block: clamp(52px, 6vw, 96px);
+}
+.servicesIntro h2 em, .serviceQuestions h2 em {
+  color: #bd5100;
+}
+.servicesIntro, .serviceQuestions .wrap {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: clamp(24px, 4vw, 56px);
+  grid-template-columns: 1.15fr 1fr;
+  gap: 6%;
+}
+.servicesIntro {
+  align-items: end;
+  margin-bottom: clamp(36px, 4vw, 64px);
+}
+.servicesIntro h2 {
+  margin-bottom: 0;
+}
+.servicesIntro > div:last-child p, .serviceQuestions details p, .servicePanelBody > p {
+  color: #405576;
+  font-size: clamp(17px, 1.3vw, 20px);
+  line-height: 1.6;
+}
+.servicesIntro > div:last-child p {
+  max-width: 46ch;
+}
+.servicesLayout {
+  display: grid;
   align-items: start;
-  padding: clamp(28px, 3.6vw, 48px);
-  border-radius: 24px;
-  border: 1px solid #dae2ed;
-  background: linear-gradient(
-    145deg,
-    white 35%,
-    color-mix(in srgb, var(--accent) 26%, white)
-  );
-  scroll-margin-top: 110px;
+  grid-template-columns: minmax(300px, 30%) minmax(0, 1fr);
+  gap: 6%;
 }
-.guide .serviceGuideCard::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 5px;
-  background: linear-gradient(
-    180deg,
-    var(--orange),
-    color-mix(in srgb, var(--accent) 85%, var(--blue))
-  );
+.serviceIndex {
+  position: sticky;
+  top: 110px;
+  z-index: 2;
 }
-.serviceGuideMeta small {
-  display: block;
-  color: #a94900;
-  margin-bottom: 10px;
+.serviceIndex select {
+  display: none;
+}
+.serviceStages {
+  display: grid;
+  gap: 16px;
+}
+.serviceStages p, .serviceStep span {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-weight: 650;
+  color: #526685;
+}
+.serviceStages p {
+  margin: 0 0 8px 14px;
+}
+.serviceStages a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 550;
+  border-radius: 12px;
+  padding: 11px 14px;
+  line-height: 1.4;
+}
+.serviceStages a span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
+  color: #a94900;
 }
-.guide .serviceGuideCard h2 {
-  font-size: clamp(28px, 2.8vw, 42px);
-  margin: 0;
-  letter-spacing: -0.025em;
+.serviceStages a:hover {
+  background: #eef3fb;
+}
+.serviceStages a[aria-current] {
+  background: var(--navy);
+  color: white;
+}
+.serviceStages a[aria-current] span {
+  color: #ffae65;
+}
+.servicePanels {
+  display: grid;
+  gap: 32px;
+}
+.servicePanel {
+  border: 1px solid #d6dfed;
+  border-radius: 28px;
+  overflow: hidden;
+  background: white;
+  scroll-margin-top: 18px;
+  --inset: clamp(24px, 3vw, 46px);
+}
+.servicePanelHead {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: calc(var(--inset) * 0.8) var(--inset);
+  background: linear-gradient(115deg, #f7f9fc, color-mix(in srgb, var(--accent) 45%, white));
+}
+.servicePanelHead .serviceArt {
+  z-index: -1;
+  inset: auto -8% -25% auto;
+  height: 135%;
+  width: 70%;
+  mask-image: linear-gradient(90deg, transparent 14%, black 88%);
+}
+.servicePanel h3 {
+  margin: 24px 0 0;
+  max-width: 82%;
+  font-size: clamp(34px, 3.4vw, 54px);
+  font-weight: 370;
+}
+.serviceStep {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.serviceStep > svg {
+  background: var(--navy);
+  color: white;
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+  border-radius: 15px;
+}
+.serviceStep span {
   color: var(--navy);
 }
-.serviceGuideBody p {
-  font-size: 17px;
-  line-height: 1.65;
-  color: var(--text);
-  margin: 0 0 24px;
+.servicePanelBody {
+  padding: calc(var(--inset) * 0.8) var(--inset);
 }
-.guide .serviceGuideCard .serviceGuideCta {
-  border: 1.5px solid var(--navy);
-  font-size: 14px;
-  padding: 11px 20px;
+.servicePanelBody dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-block: 26px;
+  border-top: 1px solid #dae2ed;
+  padding-top: 24px;
+}
+.servicePanelBody dt {
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+.servicePanelBody dd {
+  color: #405576;
+  line-height: 1.5;
+}
+.servicePanelBody .waveBtn {
+  border: 1px solid var(--orange);
+  padding: 12px 19px;
+  gap: 12px;
+  font-weight: 600;
+}
+.serviceQuestions {
+  background: var(--paper);
+}
+.migrationJump, .serviceQuestions a {
+  display: inline-flex;
+  align-items: center;
   gap: 10px;
+  font-weight: 600;
+  padding-block: 10px;
+  border-bottom: 2px solid var(--orange);
 }
-.guide .serviceGuideCard:target {
-  border-color: var(--orange);
-  box-shadow: 0 18px 36px -22px #f5822055;
+.serviceQuestions details {
+  border-bottom: 1px solid #ccd6e7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .serviceStages a {
+    transition: background-color 240ms, color 240ms;
+  }
+}
+@media (max-width: 960px), (max-height: 690px) {
+  .servicesLayout {
+    display: block;
+  }
+  .serviceIndex {
+    top: 90px;
+    padding-block: 10px;
+    background: white;
+  }
+  .serviceIndex select {
+    display: block;
+    width: 100%;
+    border-radius: 14px;
+    padding: 14px;
+    font-weight: 600;
+    background: var(--navy);
+    color: white;
+  }
+  .serviceStages, .serviceIndex .migrationJump {
+    display: none;
+  }
+  .servicePanel {
+    scroll-margin-top: 76px;
+  }
+}
+@media (max-width: 760px) {
+  .servicesPage .pageBannerBg img {
+    object-position: 68% center;
+  }
+  .servicesIntro, .serviceQuestions .wrap, .servicePanelBody dl {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .servicePanel {
+    --inset: 20px;
+    border-radius: 20px;
+  }
+  .servicePanel h3 {
+    font-size: 30px;
+    max-width: none;
+  }
+  .serviceStep > svg {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+  }
+  .servicePanelHead .serviceArt {
+    opacity: 0.36;
+  }
+  .serviceQuestions h2 {
+    margin-bottom: 10px;
+  }
+}
+
+.overviewActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  align-items: center;
+}
+.migrationJump {
+  color: var(--navy);
+  min-height: 44px;
+}
+.migrationJump:is(:hover, :focus-visible) {
+  color: #ac4800;
+}
+.servicesIntro .migrationJump, .serviceIndex .migrationJump {
+  margin-top: 12px;
+}
+.migrationServices {
+  color: white;
+  background: var(--navy);
+  padding-block: clamp(54px, 7vw, 98px);
+  overflow-x: clip;
+}
+.migrationServices .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  align-items: center;
+}
+.migrationServices h2 {
+  margin-bottom: 24px;
+}
+.migrationServices p:not(.label) {
+  color: #e0eaff;
+  line-height: 1.65;
+  font-size: 17px;
+  max-width: 48ch;
+}
+.migrationServices .cta {
+  margin-top: 28px;
+  gap: 12px;
+}
+.migrationSteps > div {
+  border-top: 1px solid #ffffff45;
+  padding-block: 26px;
+  display: flex;
+  gap: 20px;
+}
+.migrationSteps svg {
+  flex: none;
+  color: #ffae65;
+  width: 28px;
+  height: 28px;
+}
+.migrationSteps h3 {
+  font-size: clamp(23px, 2vw, 32px);
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+@media (max-width: 860px) {
+  .migrationServices .wrap {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  .migrationSteps > div {
+    gap: 14px;
+  }
 }

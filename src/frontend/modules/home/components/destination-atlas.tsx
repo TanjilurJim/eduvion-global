@@ -1,3 +1,7 @@
+"use client";
+import Link from "next/link";
+import { Send } from "lucide-react";
+import { destinationLinks } from "@/frontend/shared/components/layout/destination-links";
 import { useLayoutEffect, useRef, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Button } from "@/frontend/shared/components/ui/button";
@@ -7,17 +11,26 @@ import {
   destinations,
   schools,
   type City,
+  type University,
 } from "../content/universities";
 import { CountryEnquiry } from "./study-enquiry";
 import { UniversityCards } from "./university-cards";
 import { UniversityMarker } from "./university-marker";
 
-export function DestinationAtlas({ active }: { active: number }) {
-  const [highlight, setHighlight] = useState<string | null>(null);
+export function DestinationAtlas({
+  active, country, additional = [],
+}: {
+  active: number;
+  country?: string;
+  additional?: University[];
+}) {
+  const [selection, setHighlight] = useState<string | null>(null);
+  const highlight = country ?? selection;
+  const guide = !country && destinationLinks.find((item) => item.country === highlight);
   const [selected, setSelected] = useState(0);
   const [preview, setPreview] = useState<City | null>(null);
   const region = regions[active];
-  const featured = schools.filter((school) => school.country === highlight);
+  const featured = schools.concat(additional).filter((school) => school.country === highlight);
   // Keep each city's cards together without reordering the logo strip.
   const orderedCities = [...new Set(featured.map((school) => school.city))];
   featured.sort(
@@ -46,9 +59,10 @@ export function DestinationAtlas({ active }: { active: number }) {
 
   // Opening cards can move the scroll triggers for the sections below.
   useLayoutEffect(() => {
+    if (country) return;
     const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => cancelAnimationFrame(frame);
-  }, [highlight]);
+  }, [highlight, country]);
 
   function choose(country: string | null) {
     if (schools.some((school) => school.country === country))
@@ -84,15 +98,30 @@ export function DestinationAtlas({ active }: { active: number }) {
     >
       {destination && (
         <div className="countryHeading">
-          <Button
-            variant="unstyled"
-            className="backToRegion"
-            onClick={() => choose(null)}
-          >
-            <span aria-hidden="true">←</span> Back to {region.name}
-          </Button>
+          {country ? (
+            <Link className="backToRegion" href="/destinations">All destinations</Link>
+          ) : (
+            <Button
+              variant="unstyled"
+              className="backToRegion"
+              onClick={() => choose(null)}
+            >
+              <span aria-hidden="true">←</span> Back to {region.name}
+            </Button>
+          )}
           <h3>{highlight}</h3>
-          <p aria-live="polite">{featured.length} featured universities</p>
+          <div className="countrySummary">
+            <p aria-live="polite">{featured.length} featured universities</p>
+            {guide && (
+              <Link
+                className="exploreGuide waveBtn"
+                href={`/destinations/${guide.slug}`}
+                aria-label={`Explore ${guide.country}`}
+              >
+                Explore <Send size={14} aria-hidden="true" />
+              </Link>
+            )}
+          </div>
         </div>
       )}
       <div className="regionCopy" hidden={!!destination} aria-live="polite">

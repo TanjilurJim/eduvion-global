@@ -414,14 +414,4 @@
       background-position 320ms cubic-bezier(0.22, 1, 0.36, 1),
       color 320ms ease;
   }
-  .questions details[open] p {
-    animation: answer 0.48s ease-out both;
-  }
-  @keyframes answer {
-    from {
-      opacity: 0;
-      transform: translateY(-8px);
-      filter: blur(4px);
-    }
-  }
 }

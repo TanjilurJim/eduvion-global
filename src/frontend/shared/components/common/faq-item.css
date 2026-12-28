@@ -1,0 +1,21 @@
+/* Native details keeps keyboard activation and the expanded state in sync.
+   Delay hiding the answer until its closing transition has finished. */
+@media (prefers-reduced-motion: no-preference) {
+  .faqItem::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    block-size: 0;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      block-size 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 240ms ease,
+      transform 320ms ease,
+      content-visibility 360ms allow-discrete;
+  }
+  .faqItem[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+    transform: none;
+  }
+}
