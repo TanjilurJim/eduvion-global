@@ -1,35 +1,10 @@
-/* Keep service guide entries scannable and share the same contact grid on both routes. */
-.guide section,
 .details {
   display: grid;
   gap: 36px;
   grid-template-columns: 1fr 1.2fr;
   padding-block: 70px;
 }
-.guideHead {
-  padding: 70px 0;
-  background: var(--navy);
-  color: white;
-}
-.guideHead h1 {
-  font-size: clamp(48px, 8vw, 98px);
-}
-.guide section {
-  grid-template-columns: auto 1fr 1.2fr;
-  border-bottom: 1px solid #dae2ed;
-  align-items: start;
-}
-.guide h2 {
-  font-size: clamp(28px, 3vw, 46px);
-  margin: 0;
-  letter-spacing: -0.025em;
-}
-.guide p,
 .newsletter p {
   font-size: 18px;
   line-height: 1.6;
-}
-.guide section:target h2,
-.guide small {
-  color: #a94900;
 }

@@ -392,3 +392,32 @@
     gap: 3px;
   }
 }
+
+.countrySummary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.exploreGuide.waveBtn {
+  background: transparent;
+  border: 1px solid #ffae65;
+  border-radius: 999px;
+  padding-inline: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  color: #ffae65;
+  font-size: 14px;
+  font-weight: 600;
+}
+.exploreGuide.waveBtn:is(:hover, :focus-visible) {
+  background: transparent;
+  color: #081e42;
+}
+@media (pointer: coarse) {
+  .exploreGuide.waveBtn {
+    min-height: 44px;
+  }
+}

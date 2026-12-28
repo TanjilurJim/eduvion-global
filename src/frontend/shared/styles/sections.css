@@ -1,12 +1,10 @@
 @media (max-width: 760px) {
-  .guide section,
   .details,
   .contact {
     display: grid;
     grid-template-columns: 1fr;
     gap: 24px;
   }
-  .guide section,
   .overview {
     padding-block: 44px;
   }
@@ -14,19 +12,7 @@
     margin-top: 18px;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .guide section {
-    animation: service-in 0.65s ease-out both;
-  }
-  @keyframes service-in {
-    from {
-      transform: translateY(12px);
-      opacity: 0;
-    }
-  }
-}
 @media (max-width: 860px) {
-  .guide .serviceGuideCard,
   .aboutSplit,
   .aboutGrid,
   .missionGrid {

@@ -119,7 +119,7 @@ export default function Reach({ steps }: { steps: number }) {
           </dl>
         </div>
         {/* Persistent region controls also support visitors who cannot swipe. */}
-        <div className="regions" {...swipe} data-direction={direction}>
+        <div id="study-map" className="regions" {...swipe} data-direction={direction}>
           <div className="regionTabs">
             {regions.map(({ name }, i) => (
               <Button

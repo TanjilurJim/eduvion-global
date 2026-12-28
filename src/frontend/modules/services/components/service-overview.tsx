@@ -1,3 +1,4 @@
+import { Send } from "lucide-react";
 import { Button } from "@/frontend/shared/components/ui/button";
 import Link from "next/link";
 import ServiceCards from "./service-cards";
@@ -14,12 +15,17 @@ export function ServiceOverview() {
             How we can <em>help.</em>
           </h2>
         </div>
-        <Button asChild>
-          <Link href="/services">
-            Explore all services
-            <span aria-hidden="true">↗</span>
+        <div className="overviewActions">
+          <Link className="migrationJump" href="/services#migration-services">
+            Migration Services <Send size={16} aria-hidden="true" />
           </Link>
-        </Button>
+          <Button asChild>
+            <Link href="/services">
+              Explore all services
+              <span aria-hidden="true">↗</span>
+            </Link>
+          </Button>
+        </div>
       </div>
       <ServiceCards items={services} />
     </section>

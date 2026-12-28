@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import { DestinationMenu } from "./destination-menu";
+
 const aboutLinks = [
   ["Who we are", "/about#who-we-are"],
   ["Mission & vision", "/about#mission-vision"],
@@ -12,11 +14,10 @@ const aboutLinks = [
 ];
 
 const mainLinks = [
-  ["Destinations", "/#destinations"],
   ["Services", "/services"],
   ["Courses", "/#courses"],
   ["Scholarships", "/#scholarships"],
-  ["Contact", "#contact"],
+  ["Contact", "/contact"],
 ];
 
 function Chevron() {
@@ -41,10 +42,11 @@ function Chevron() {
 export default function SiteNav({
   activeRoute,
 }: {
-  activeRoute?: "home" | "about" | "services";
+  activeRoute?: "home" | "about" | "services" | "destinations" | "contact";
 }) {
   const [open, setOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [destinationsOpen, setDestinationsOpen] = useState(false);
   const [floating, setFloating] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
@@ -58,6 +60,7 @@ export default function SiteNav({
   const closeAll = () => {
     setOpen(false);
     setAboutOpen(false);
+    setDestinationsOpen(false);
   };
 
   return (
@@ -85,7 +88,7 @@ export default function SiteNav({
           />
         </Link>
 
-        <nav id="navigation" className={open ? "expanded" : ""}>
+        <nav data-lenis-prevent id="navigation" className={open ? "expanded" : ""}>
           <div className="navDropdown">
             <Link
               href="/about"
@@ -101,7 +104,10 @@ export default function SiteNav({
               className="navDisclosure"
               aria-expanded={aboutOpen}
               aria-controls="about-links"
-              onClick={() => setAboutOpen((expanded) => !expanded)}
+              onClick={() => {
+                setDestinationsOpen(false);
+                setAboutOpen(!aboutOpen);
+              }}
             >
               About us
               <Chevron />
@@ -118,9 +124,21 @@ export default function SiteNav({
             </div>
           </div>
 
+          <DestinationMenu
+            expanded={destinationsOpen}
+            current={activeRoute === "destinations"}
+            chevron={<Chevron />}
+            toggle={() => {
+              setAboutOpen(false);
+              setDestinationsOpen(!destinationsOpen);
+            }}
+            navigate={closeAll}
+          />
+
           {mainLinks.map(([label, href]) => {
             const isCurrent =
-              (href === "/services" && activeRoute === "services");
+              (href === "/services" && activeRoute === "services") ||
+              (href === "/contact" && activeRoute === "contact");
             return (
               <Link
                 key={href}
@@ -135,7 +153,7 @@ export default function SiteNav({
         </nav>
 
         <Button asChild>
-          <a href="#contact" onClick={closeAll}>
+          <Link href="/contact#consultation" onClick={closeAll}>
             Book a consultation{" "}
             <span>
               <svg
@@ -152,7 +170,7 @@ export default function SiteNav({
                 <path d="M5 19 19 5M6 5h13v13" />
               </svg>
             </span>
-          </a>
+          </Link>
         </Button>
 
         <Button

@@ -1,0 +1,773 @@
+/* Contact Us — aligned with Eduvion's navy/orange editorial language, wave CTAs, and Urbanist display type. */
+
+.contactPage {
+  background: white;
+  overflow-x: clip;
+}
+
+/* ---------- 01. NAVY HERO + CONSULTATION COMPOSER ---------- */
+.contactHero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+  background:
+    radial-gradient(680px circle at 84% 18%, rgb(245 130 32 / 22%), transparent 60%),
+    radial-gradient(560px circle at 12% 88%, rgb(43 102 204 / 30%), transparent 62%),
+    linear-gradient(142deg, #071936 0%, #102a58 54%, #183b80 100%);
+  padding: calc(86px + clamp(24px, 4.2vh, 52px)) 0 clamp(44px, 5.5vw, 76px);
+}
+
+.contactHeroGlow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(255 255 255 / 10%) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 75% 75% at 24% 38%, black 18%, transparent 78%);
+}
+
+.contactHeroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.contactIntro h1 {
+  font-size: clamp(56px, 6.6vw, 96px);
+  font-weight: 220;
+  line-height: 1.02;
+  margin: 18px 0 22px;
+}
+
+.contactIntro h1 em {
+  color: #ff963e;
+}
+
+.contactLead {
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.62;
+  color: #e4ecfb;
+  max-width: 44ch;
+}
+
+.directContact {
+  display: grid;
+  margin-top: 24px;
+  max-width: 380px;
+}
+
+.directContact a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-height: 54px;
+  color: white;
+  font-size: 16px;
+  font-weight: 480;
+}
+
+.directContact a + a {
+  border-top: 1px solid rgb(255 255 255 / 15%);
+}
+
+.directIcon {
+  display: grid;
+  color: #ffa357;
+}
+
+.contactQuickGuides {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 22px;
+}
+
+.contactQuickGuides a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 550;
+  color: #d8e5fb;
+  min-height: 32px;
+}
+
+.contactFlight {
+  display: block;
+  width: min(100%, 440px);
+  height: auto;
+  margin-top: 22px;
+  color: rgb(255 255 255 / 42%);
+  overflow: visible;
+}
+
+/* ---------- CONSULTATION COMPOSER CARD ---------- */
+.enquiryBox {
+  background: white;
+  color: var(--navy);
+  border-radius: 24px;
+  padding: clamp(26px, 2.8vw, 42px);
+  box-shadow: 0 24px 60px -24px rgb(4 16 38 / 42%);
+  display: grid;
+  gap: 22px;
+  container-type: inline-size;
+}
+
+.enquiryBox h2 {
+  font-size: clamp(28px, 2.5vw, 38px);
+  font-weight: 430;
+  letter-spacing: -0.028em;
+  margin: 0;
+  color: var(--navy);
+}
+
+.intentPills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 4px;
+  gap: 4px;
+  background: #f1f4f9;
+  border-radius: 14px;
+}
+
+.intentPill {
+  padding: 6px 4px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--navy);
+  min-height: 38px;
+}
+
+.intentPill[aria-pressed="true"] {
+  background: var(--navy);
+  color: white;
+}
+
+.enquiryForm,
+.enquiryFields {
+  display: grid;
+  gap: 22px;
+}
+
+.enquiryRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.enquiryBox label {
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2c4160;
+}
+
+.fieldOptional {
+  font-weight: 450;
+  color: #556a86;
+}
+
+.enquiryBox label:has(.fieldOptional) {
+  display: block;
+}
+
+.enquiryBox :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid #b3c1d4;
+  border-radius: 0;
+  background: transparent;
+  color: var(--navy);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 460;
+  padding: 8px 0;
+  min-height: 44px;
+  outline: none;
+}
+
+.enquiryBox textarea {
+  resize: vertical;
+  min-height: 72px;
+  line-height: 1.5;
+}
+
+.enquiryBox :is(input, select, textarea)::placeholder {
+  color: #5b6f8a;
+}
+
+.enquiryBox :is(input, select, textarea):focus {
+  border-color: #bc5300;
+  box-shadow: 0 1px #bc5300;
+}
+
+.enquiryActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.enquirySubject {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.enquirySubject span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a94900;
+}
+
+.enquirySubject strong {
+  color: var(--navy);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid #d4dfed;
+  background: white;
+  color: var(--navy);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.copyBtn[data-copied="true"] {
+  border-color: #1c8546;
+  background: #eaf8f0;
+  color: #0e5a2c;
+}
+
+.sendEnquiryBtn {
+  flex: none;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 22px;
+  font-size: 15.5px;
+  font-weight: 620;
+  background: var(--navy);
+  color: white;
+  border: 1.5px solid var(--navy);
+}
+
+.sendEnquiryBtn:is(:hover, :focus-visible) {
+  background: var(--navy);
+  color: #081e42;
+  border-color: var(--orange);
+}
+
+.sendEnquiryBtn:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.enquiryStatus {
+  padding: 8px 0;
+  min-height: 44px;
+  border-radius: 13px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.enquiryStatus.isSent {
+  background: #eaf8f0;
+  border: 1px solid #8bd2a6;
+  color: #0d4f28;
+}
+
+.enquiryStatus.isError {
+  background: #fff3e8;
+  border: 1px solid #f3bc89;
+  color: #7c3300;
+}
+
+.enquiryNote {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #4f637f;
+  text-align: center;
+}
+
+/* Direct contact and social links */
+.contactChannelsBand {
+  background: var(--paper);
+  padding-block: clamp(48px, 6vw, 92px);
+}
+
+.contactChannels {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+
+.contactOfficeCard h2,
+.contactQuestions h2 {
+  margin: 14px 0 0;
+  letter-spacing: -0.028em;
+}
+
+:is(.contactChannelsBand, .contactOffice, .contactQuestions) h2 em {
+  color: #bd5100;
+}
+
+.contactChannelsHead h2 {
+  margin: 0;
+  letter-spacing: -0.035em;
+}
+
+.contactChannelsHead em {
+  display: block;
+}
+
+.channelSocials,
+.channelSocials a,
+.channelWebsite,
+.channelRow,
+.channelRow a {
+  display: flex;
+  align-items: center;
+}
+
+.channelSocials {
+  flex-wrap: wrap;
+  gap: 10px clamp(16px, 2vw, 32px);
+  margin-top: 28px;
+}
+
+.channelSocials a {
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 580;
+}
+
+.channelSocials span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: white;
+}
+
+.facebookMark {
+  background: #0866ff;
+}
+
+.facebookMark svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.instagramMark {
+  background: radial-gradient(circle at 18% 102%, #ffcb52 4%, #fa443f 35%, #d31582 61%, #6942cb 92%);
+}
+
+.channelWebsite {
+  width: fit-content;
+  gap: 10px;
+  color: #465b78;
+  font-size: 15px;
+  margin-top: 16px;
+  min-height: 32px;
+}
+
+.channelRow {
+  gap: 12px;
+  padding: clamp(16px, 1.8vw, 28px) 0;
+  border-bottom: 1px solid #cbd7e8;
+}
+
+.channelRow:first-child {
+  border-top: 2px solid var(--orange);
+}
+
+.channelChat,
+.channelValue {
+  gap: clamp(12px, 1.5vw, 24px);
+  min-height: 44px;
+  font-size: clamp(20px, 2vw, 30px);
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+
+.channelRow svg {
+  flex: none;
+}
+
+.channelValue svg {
+  width: 30px;
+}
+
+.channelChat {
+  width: 100%;
+  color: #08643c;
+  font-weight: 550;
+}
+
+.channelChat img {
+  filter: brightness(0) saturate(100%) invert(33%) sepia(85%) saturate(560%) hue-rotate(105deg);
+}
+
+.channelLink,
+.channelChat svg {
+  margin-left: auto;
+}
+
+.channelLink {
+  gap: 5px;
+  font-size: 15px;
+  font-weight: 560;
+  min-height: 44px;
+}
+
+.contactChannels a:is(:hover, :focus-visible) {
+  color: #a94900;
+}
+
+/* ---------- 03. OFFICE + CRYSTAL PALACE MAP ---------- */
+.contactOffice {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 24px;
+  align-items: stretch;
+  padding-block: clamp(58px, 7vw, 102px);
+}
+
+.contactOfficeCard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: clamp(30px, 3.6vw, 48px);
+  background:
+    radial-gradient(360px circle at 95% 5%, rgb(245 130 32 / 18%), transparent 60%),
+    var(--navy);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contactOfficeCard h2 {
+  font-size: clamp(36px, 3.6vw, 56px);
+  color: white;
+}
+
+.contactOfficeCard h2 em {
+  color: #ff963e;
+}
+
+.contactOfficeCard address {
+  font-style: normal;
+  display: grid;
+  gap: 5px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: #e4ecfb;
+}
+
+.contactOfficeNote {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #c9daf4;
+  max-width: 38ch;
+}
+
+.contactOfficeActions {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.contactOfficeActions .waveBtn {
+  gap: 10px;
+  padding: 13px 22px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.officeCopyBtn {
+  padding: 11px 16px;
+  min-height: 46px;
+  border-color: rgb(255 255 255 / 32%);
+  background: rgb(255 255 255 / 8%);
+  color: white;
+}
+
+.officeCopyBtn[data-copied="true"] {
+  border-color: #52e88a;
+  background: rgb(37 211 102 / 18%);
+  color: #aef7c8;
+}
+
+.contactMapWrap {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid #dae2ed;
+  background: var(--paper);
+  min-height: 360px;
+  display: flex;
+}
+
+.contactMapWrap .officeMapFrame {
+  margin-top: 0;
+  border: 0;
+  border-radius: 0;
+  width: 100%;
+  display: flex;
+}
+
+.contactMapWrap .officeMapFrame iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 0;
+}
+
+.contactMapCaption {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgb(16 42 88 / 88%);
+  color: white;
+  font-size: 12.5px;
+  font-weight: 560;
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- 04. BEFORE YOU REACH OUT FAQ ---------- */
+.contactQuestions {
+  background: var(--paper);
+  border-top: 1px solid #dae2ed;
+  padding-block: clamp(54px, 6.5vw, 96px);
+}
+
+.contactQuestionsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 6vw, 72px);
+  align-items: start;
+}
+
+.contactFaqLead {
+  margin-top: 18px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #405576;
+  max-width: 38ch;
+}
+
+.contactFaqLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-top: 22px;
+}
+
+.contactFaqLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+  border-bottom: 2px solid var(--orange);
+  padding-bottom: 4px;
+}
+
+.contactQuestions details {
+  padding-block: 20px;
+  border-bottom: 1px solid #ccd6e7;
+}
+
+.contactQuestions summary {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.contactQuestions details p {
+  margin-top: 12px;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: #405576;
+}
+
+/* ---------- MICRO-INTERACTIONS (RESPECTS REDUCED MOTION) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .directContact a,
+  .contactQuickGuides a,
+  .intentPill,
+  .enquiryBox :is(input, select, textarea),
+  .copyBtn,
+  .contactChannels a,
+  .channelSocials span,
+  .channelRow a svg:last-child,
+  .contactFaqLinks a {
+    transition:
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 220ms ease,
+      border-color 220ms ease,
+      color 220ms ease,
+      box-shadow 260ms ease;
+  }
+
+  .directContact a:is(:hover, :focus-visible) {
+    transform: translateX(4px);
+    color: #ffb16d;
+  }
+
+  .contactQuickGuides a:is(:hover, :focus-visible) {
+    color: #ffb16d;
+  }
+
+  .intentPill:is(:hover, :focus-visible):not([aria-pressed="true"]) {
+    background: white;
+  }
+
+  .copyBtn:is(:hover, :focus-visible) {
+    border-color: var(--orange);
+  }
+
+  .officeCopyBtn:is(:hover, :focus-visible) {
+    background: rgb(255 255 255 / 16%);
+    border-color: #ffae65;
+  }
+
+  .channelSocials a:is(:hover, :focus-visible) span {
+    transform: translateY(-3px) rotate(-6deg);
+  }
+
+  .channelRow a:is(:hover, :focus-visible) svg:last-child {
+    transform: translate(3px, -3px);
+  }
+
+  .contactFaqLinks a:is(:hover, :focus-visible) {
+    color: #a94900;
+  }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 960px) {
+  .contactChannels,
+  .contactHeroGrid,
+  .contactOffice,
+  .contactQuestionsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .contactFlight {
+    margin-top: 24px;
+    width: min(100%, 340px);
+  }
+
+  .contactMapWrap,
+  .contactMapWrap .officeMapFrame iframe {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 640px) {
+  .contactHero {
+    padding-top: calc(74px + 34px);
+  }
+
+  .enquiryBox {
+    border-radius: 22px;
+    padding: 20px;
+  }
+
+  .channelRow {
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+
+  .channelValue {
+    font-size: clamp(17px, 4.8vw, 20px);
+    gap: 6px;
+  }
+
+  .channelValue svg {
+    width: 20px;
+  }
+
+  .channelSocials a {
+    font-size: 15px;
+    gap: 7px;
+  }
+
+  .contactOfficeCard,
+  .contactMapWrap {
+    border-radius: 22px;
+  }
+}
+
+@media (max-width: 370px) {
+  .channelLink span,
+  .channelValue svg {
+    display: none;
+  }
+
+  .channelLink {
+    justify-content: center;
+    width: 34px;
+  }
+}
+@media (pointer: coarse) {
+  .intentPill,
+  .copyBtn {
+    min-height: 44px;
+  }
+}
+
+@container (max-width: 430px) {
+  .intentPills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .enquiryRow {
+    grid-template-columns: 1fr;
+  }
+
+  .enquiryActions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .enquiryBox :is(input, select, textarea) {
+    font-size: 16px;
+  }
+}

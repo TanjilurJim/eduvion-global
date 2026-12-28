@@ -10,8 +10,7 @@ import {
   revealStickyHeading,
 } from "../landing-motion";
 import SiteNav from "@/frontend/shared/components/layout/site-nav";
-import Lenis from "lenis";
-import "lenis/dist/lenis.css";
+import { smoothScroll } from "@/frontend/shared/lib/smooth-scroll";
 import { useSwipe } from "@/frontend/shared/hooks/use-swipe";
 import Image from "next/image";
 import { useRef } from "react";
@@ -91,20 +90,7 @@ export default function Hero() {
           restoreChecklist?.();
         };
       });
-      // Smooth wheel input on the native document so sticky cards, focus and touch stay intact.
-      media.add(
-        "(prefers-reduced-motion: no-preference) and (pointer:fine)",
-        () => {
-          const scroll = new Lenis({ lerp: 0.115, anchors: true });
-          const tick = (seconds: number) => scroll.raf(seconds * 1000);
-          scroll.on("scroll", ScrollTrigger.update);
-          gsap.ticker.add(tick);
-          return () => {
-            gsap.ticker.remove(tick);
-            scroll.destroy();
-          };
-        },
-      );
+      smoothScroll(media);
       return () => {
         media.revert();
       };
