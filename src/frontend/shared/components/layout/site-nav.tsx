@@ -1,24 +1,13 @@
 "use client";
+
+import { useSiteData } from "@/frontend/shared/components/common/site-data-context";
 import { Button } from "@/frontend/shared/components/ui/button";
+import type { NavItemNode } from "@/modules/cms/types";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { DestinationMenu } from "./destination-menu";
-
-const aboutLinks = [
-  ["Who we are", "/about#who-we-are"],
-  ["Mission & vision", "/about#mission-vision"],
-  ["Our goals", "/about#goals"],
-  ["Why choose Eduvion", "/about#why-choose"],
-];
-
-const mainLinks = [
-  ["Services", "/services"],
-  ["Courses", "/#courses"],
-  ["Scholarships", "/#scholarships"],
-  ["Contact", "/contact"],
-];
 
 function Chevron() {
   return (
@@ -38,15 +27,68 @@ function Chevron() {
   );
 }
 
-// Shared floating navigation used on the homepage, About us, and Services routes.
+// Recursively render child -> grandchild -> ... menu items with unlimited nesting.
+function MenuItemLabel({ item }: { item: NavItemNode }) {
+  return (
+    <span className="navItemInner">
+      {item.imageUrl && (
+        /* eslint-disable-next-line @next/next/no-img-element */
+        <img src={item.imageUrl} alt="" className="navItemThumb" />
+      )}
+      <span>{item.label}</span>
+    </span>
+  );
+}
+
+function NestedMenuItem({
+  item,
+  onNavigate,
+}: {
+  item: NavItemNode;
+  onNavigate: () => void;
+}) {
+  if (item.children.length === 0) {
+    return (
+      <Link
+        href={item.url}
+        target={item.openInNewTab ? "_blank" : undefined}
+        rel={item.openInNewTab ? "noopener noreferrer" : undefined}
+        onClick={onNavigate}
+      >
+        <MenuItemLabel item={item} />
+      </Link>
+    );
+  }
+
+  return (
+    <div className="navSubmenuGroup">
+      <Link
+        href={item.url}
+        target={item.openInNewTab ? "_blank" : undefined}
+        rel={item.openInNewTab ? "noopener noreferrer" : undefined}
+        onClick={onNavigate}
+      >
+        <MenuItemLabel item={item} />
+        <Chevron />
+      </Link>
+      <div className="navSubmenu">
+        {item.children.map((child) => (
+          <NestedMenuItem key={child.id} item={child} onNavigate={onNavigate} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Shared floating navigation driven by CMS navigation tree and branding.
 export default function SiteNav({
   activeRoute,
 }: {
   activeRoute?: "home" | "about" | "services" | "destinations" | "contact";
 }) {
+  const { branding, headerCta, navigation } = useSiteData();
   const [open, setOpen] = useState(false);
-  const [aboutOpen, setAboutOpen] = useState(false);
-  const [destinationsOpen, setDestinationsOpen] = useState(false);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
   const [floating, setFloating] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
@@ -59,9 +101,16 @@ export default function SiteNav({
 
   const closeAll = () => {
     setOpen(false);
-    setAboutOpen(false);
-    setDestinationsOpen(false);
+    setExpandedId(null);
   };
+
+  function isActiveUrl(url: string) {
+    if (url === "/about" && activeRoute === "about") return true;
+    if (url === "/services" && activeRoute === "services") return true;
+    if (url === "/destinations" && activeRoute === "destinations") return true;
+    if (url === "/contact" && activeRoute === "contact") return true;
+    return false;
+  }
 
   return (
     <>
@@ -76,11 +125,11 @@ export default function SiteNav({
           href={activeRoute === "home" ? "#home" : "/"}
           onClick={closeAll}
           className="siteBrand"
-          aria-label="Eduvion Global home"
+          aria-label={`${branding.siteName} home`}
         >
           <Image
-            src="/landing/eduvion-global-light.svg"
-            alt="Eduvion Global — Education &amp; Migration Pathways"
+            src={branding.logoLightUrl || "/landing/eduvion-global-light.svg"}
+            alt={`${branding.siteName} — ${branding.tagline}`}
             width={4042}
             height={1760}
             unoptimized
@@ -89,89 +138,109 @@ export default function SiteNav({
         </Link>
 
         <nav data-lenis-prevent id="navigation" className={open ? "expanded" : ""}>
-          <div className="navDropdown">
-            <Link
-              href="/about"
-              aria-current={activeRoute === "about" ? "page" : undefined}
-              onClick={closeAll}
-            >
-              About us
-              <Chevron />
-            </Link>
-            <Button
-              variant="unstyled"
-              type="button"
-              className="navDisclosure"
-              aria-expanded={aboutOpen}
-              aria-controls="about-links"
-              onClick={() => {
-                setDestinationsOpen(false);
-                setAboutOpen(!aboutOpen);
-              }}
-            >
-              About us
-              <Chevron />
-            </Button>
-            <div id="about-links" className="navMenu">
-              <Link className="navOverview" href="/about" onClick={closeAll}>
-                About us overview
-              </Link>
-              {aboutLinks.map(([label, href]) => (
-                <Link key={href} href={href} onClick={closeAll}>
-                  {label}
-                </Link>
-              ))}
-            </div>
-          </div>
+          {navigation.map((item) => {
+            if (item.menuType === "mega_destinations") {
+              return (
+                <DestinationMenu
+                  key={item.id}
+                  label={item.label}
+                  href={item.url}
+                  items={item.children}
+                  expanded={expandedId === item.id}
+                  current={isActiveUrl(item.url)}
+                  chevron={<Chevron />}
+                  toggle={() =>
+                    setExpandedId((prev) => (prev === item.id ? null : item.id))
+                  }
+                  navigate={closeAll}
+                />
+              );
+            }
 
-          <DestinationMenu
-            expanded={destinationsOpen}
-            current={activeRoute === "destinations"}
-            chevron={<Chevron />}
-            toggle={() => {
-              setAboutOpen(false);
-              setDestinationsOpen(!destinationsOpen);
-            }}
-            navigate={closeAll}
-          />
+            if (item.children.length > 0 || item.menuType === "dropdown") {
+              const expanded = expandedId === item.id;
+              return (
+                <div key={item.id} className="navDropdown">
+                  <Link
+                    href={item.url}
+                    aria-current={isActiveUrl(item.url) ? "page" : undefined}
+                    target={item.openInNewTab ? "_blank" : undefined}
+                    rel={item.openInNewTab ? "noopener noreferrer" : undefined}
+                    onClick={closeAll}
+                  >
+                    {item.label}
+                    <Chevron />
+                  </Link>
+                  <Button
+                    variant="unstyled"
+                    type="button"
+                    className="navDisclosure"
+                    aria-expanded={expanded}
+                    aria-controls={`nav-menu-${item.id}`}
+                    onClick={() =>
+                      setExpandedId((prev) => (prev === item.id ? null : item.id))
+                    }
+                  >
+                    {item.label}
+                    <Chevron />
+                  </Button>
+                  <div id={`nav-menu-${item.id}`} className="navMenu">
+                    <Link
+                      className="navOverview"
+                      href={item.url}
+                      onClick={closeAll}
+                    >
+                      {item.label} overview
+                    </Link>
+                    {item.children.map((child) => (
+                      <NestedMenuItem
+                        key={child.id}
+                        item={child}
+                        onNavigate={closeAll}
+                      />
+                    ))}
+                  </div>
+                </div>
+              );
+            }
 
-          {mainLinks.map(([label, href]) => {
-            const isCurrent =
-              (href === "/services" && activeRoute === "services") ||
-              (href === "/contact" && activeRoute === "contact");
             return (
               <Link
-                key={href}
-                href={href}
-                aria-current={isCurrent ? "page" : undefined}
+                key={item.id}
+                href={item.url}
+                aria-current={isActiveUrl(item.url) ? "page" : undefined}
+                target={item.openInNewTab ? "_blank" : undefined}
+                rel={item.openInNewTab ? "noopener noreferrer" : undefined}
                 onClick={closeAll}
               >
-                {label}
+                {item.label}
               </Link>
             );
           })}
         </nav>
 
-        <Button asChild>
-          <Link href="/contact#consultation" onClick={closeAll}>
-            Book a consultation{" "}
-            <span>
-              <svg
-                aria-hidden="true"
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M5 19 19 5M6 5h13v13" />
-              </svg>
-            </span>
-          </Link>
-        </Button>
+        {headerCta.isVisible && (
+          <Button asChild>
+            <Link href={headerCta.url} onClick={closeAll}>
+              {headerCta.label}{" "}
+              <span>
+                <svg
+                  aria-hidden="true"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M5 19 19 5M6 5h13v13" />
+                </svg>
+              </span>
+            </Link>
+          </Button>
+        )}
 
         <Button
           variant="unstyled"

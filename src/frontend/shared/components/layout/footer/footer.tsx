@@ -1,58 +1,62 @@
+"use client";
+
 import { FacebookIcon, InstagramIcon } from "@/frontend/shared/components/common/social-icons";
+import { useSiteData } from "@/frontend/shared/components/common/site-data-context";
 import { Button } from "@/frontend/shared/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
 import Graduation from "./graduation";
 import NewsletterForm from "./newsletter-form";
 
-// Share verified contact routes and offer an inline newsletter field until a list provider is connected.
+// Share verified contact routes and offer an inline newsletter field backed by CMS settings.
 export default function Footer() {
+  const { footer, officeContact } = useSiteData();
+  const waHref = `https://wa.me/${officeContact.whatsappNumber || "8801886111080"}`;
+
   return (
     <footer id="contact">
       <Graduation />
       <div className="wrap">
         <div className="contact">
           <div>
-            <p className="label">Talk to a counsellor</p>
-            <h2>Where will you go?</h2>
+            <p className="label">{footer.ctaEyebrow}</p>
+            <h2>{footer.ctaHeading}</h2>
             <Button asChild>
-              <a href="https://wa.me/8801886111080">
+              <a href={waHref}>
                 <Image
                   src="/landing/whatsapp.svg"
                   width={23}
                   height={23}
                   alt=""
                 />
-                Chat on WhatsApp
+                {footer.ctaButtonLabel}
               </a>
             </Button>
           </div>
           <div className="newsletter">
-            <h3>Eduvion newsletter</h3>
-            <p>
-              Get study tips, scholarship updates and application reminders.
-            </p>
+            <h3>{footer.newsletterHeading}</h3>
+            <p>{footer.newsletterDescription}</p>
             <NewsletterForm />
           </div>
         </div>
         <div className="details">
           <div>
-            <strong>Gulshan office</strong>
+            <strong>{officeContact.officeName}</strong>
             <address>
-              Crystal Palace, House SE (D) 22, Road 140
-              <br />
-              Gulshan South Avenue, Gulshan-1
-              <br />
-              Dhaka 1212, Bangladesh
+              {officeContact.addressLines.map((line, idx) => (
+                <span key={line + idx}>
+                  {line}
+                  {idx < officeContact.addressLines.length - 1 && <br />}
+                </span>
+              ))}
             </address>
           </div>
           <div>
             <strong><Link href="/contact">Contact</Link></strong>
-            <a href="tel:+8801886111080">+880 1886 111 080</a>
-            <a href="mailto:info@eduvion-global.com">info@eduvion-global.com</a>
-            <a href="https://www.eduvion-global.com/">www.eduvion-global.com</a>
+            <a href={officeContact.hotlineHref}>{officeContact.hotlineDisplay}</a>
+            <a href={`mailto:${officeContact.email}`}>{officeContact.email}</a>
+            <a href={officeContact.websiteHref}>{officeContact.websiteDisplay}</a>
           </div>
-          {/* Keep Explore in two short columns under one heading. */}
           <div className="exploreLinks">
             <strong>Explore</strong>
             <Link href="/">Home</Link>
@@ -66,17 +70,11 @@ export default function Footer() {
           </div>
           <div className="socialLinks">
             <strong>Follow us</strong>
-            <a
-              className="socialLink"
-              href="https://www.facebook.com/eduvionglobal"
-            >
+            <a className="socialLink" href={officeContact.facebookHref}>
               <FacebookIcon />
               Facebook
             </a>
-            <a
-              className="socialLink"
-              href="https://www.instagram.com/eduvion.global/"
-            >
+            <a className="socialLink" href={officeContact.instagramHref}>
               <InstagramIcon />
               Instagram
             </a>

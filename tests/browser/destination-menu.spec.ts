@@ -31,6 +31,10 @@ test("Destinations opens on hover and keyboard focus and links to the overview",
   await expect(trigger).toBeFocused();
   await trigger.click();
   await expect(page).toHaveURL(/\/destinations$/);
+  // Check the visible banner itself because lower sections can reuse the same image URL.
+  const banner = page.locator(".pageBannerBg:visible img");
+  await expect(banner).toHaveAttribute("loading", "eager");
+  await expect(banner).toHaveAttribute("fetchpriority", "high");
   await expect(page.locator(".countryIndex h3")).toHaveCount(6);
   await page.locator(".countryIndex").getByText("New Zealand", { exact: true }).click();
   await expect(page).toHaveURL(/\/destinations\/new-zealand$/);

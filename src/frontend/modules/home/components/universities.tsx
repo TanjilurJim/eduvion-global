@@ -1,24 +1,35 @@
+"use client";
+
+import { useSiteData } from "@/frontend/shared/components/common/site-data-context";
 import Image from "next/image";
-import { ribbonSchools } from "../content/universities";
 
 // Two identical groups make the loop seamless. Only the first is read aloud.
 export default function Universities() {
+  const { featuredUniversities } = useSiteData();
+  const items = featuredUniversities.items;
+
+  if (items.length === 0) return null;
+
   return (
-    <section className="schools wrap" aria-label="Featured universities">
+    <section
+      className="schools wrap"
+      aria-label={featuredUniversities.heading || "Featured universities"}
+    >
       <div className="schoolTitle">
-        <h2>Featured universities</h2>
+        <h2>{featuredUniversities.heading || "Featured universities"}</h2>
       </div>
       <div className="ribbon">
         <div className="belt">
           {[0, 1].map((copy) => (
             <div key={copy} aria-hidden={copy === 1}>
-              {ribbonSchools.map(({ file, name }) => (
+              {items.map((school, idx) => (
                 <Image
-                  key={file}
-                  src={"/landing/" + file}
+                  key={`${school.name}-${idx}-${copy}`}
+                  src={school.logoUrl}
                   width={184}
                   height={70}
-                  alt={name}
+                  unoptimized={!school.logoUrl.startsWith("/landing/")}
+                  alt={school.name}
                 />
               ))}
             </div>
