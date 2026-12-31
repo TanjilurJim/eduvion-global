@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, BookOpen, Wallet, Send, Search } from "lucide-react";
 import SiteNav from "@/frontend/shared/components/layout/site-nav";
-import { PageBanner } from "@/frontend/shared/components/common/page-banner";
+import { PageFaqSection } from "@/frontend/shared/components/common/page-faq-section";
+import { CmsPageBanner } from "@/frontend/shared/components/common/cms-page-banner";
 import { destinationLinks } from "@/frontend/shared/components/layout/destination-links";
 import { DestinationAtlas } from "../home/components/destination-atlas";
 import { regions } from "../home/content/destinations";
@@ -33,15 +34,20 @@ export function DestinationContent({ place }: { place?: Place }) {
   const guide = place && guides[place.slug];
   return (
     <DestinationMotion>
-      <PageBanner
-        label={place ? "Destination guide" : "Study abroad"}
-        title={place ? <>Study in <em>{place.country}.</em></> : <>Explore <em>destinations.</em></>}
-        image={place ? `/landing/${place.image}.webp` : "/landing/day.webp"}
-        href={place ? "#campuses" : "#guides"}
-        linkLabel={place ? "Explore campuses" : "Compare countries"}
-      >
-        {guide?.intro ?? "Choose a country to explore its campuses, search Eduvion’s provider list and plan your application from Bangladesh."}
-      </PageBanner>
+      <CmsPageBanner
+        bannerKey={place ? `destinations-${place.slug}` : "destinations"}
+        fallback={{
+          label: place ? "Destination guide" : "Study abroad",
+          titlePrefix: place ? "Study in" : "Explore",
+          titleEmphasis: place ? `${place.country}.` : "destinations.",
+          description:
+            guide?.intro ??
+            "Choose a country to explore its campuses, search Eduvion’s provider list and plan your application from Bangladesh.",
+          imageUrl: place ? `/landing/${place.image}.webp` : "/landing/day.webp",
+          href: place ? "#campuses" : "#guides",
+          linkLabel: place ? "Explore campuses" : "Compare countries",
+        }}
+      />
       {place && guide ? (
         <>
           <section className="wrap guideMap" id="campuses" aria-label="Featured campuses">
@@ -113,6 +119,7 @@ export function DestinationContent({ place }: { place?: Place }) {
           </div>
         </section>
       )}
+      <PageFaqSection pageKey={place ? `destinations-${place.slug}` : "destinations"} />
     </DestinationMotion>
   );
 }

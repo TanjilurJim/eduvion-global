@@ -1,0 +1,797 @@
+/* Scope all admin tokens, including portal surfaces, away from the public theme. */
+[data-admin-theme="dark"] .eg-ui {
+  color-scheme: dark;
+}
+.eg-ui {
+  color-scheme: light;
+  --surface: light-dark(white, #152135);
+  --primary: light-dark(#183b80, #315fb8);
+  --line: light-dark(#dfe5ed, #314058);
+  --ink: light-dark(#142844, #eef4ff);
+  --sub: light-dark(#52647a, #afbed4);
+  --accent: light-dark(#183b80, #aac8ff);
+  color: var(--ink);
+  font:
+    14px/1.5 "Urbanist Variable",
+    Arial,
+    sans-serif;
+  font-weight: 520;
+  overflow-wrap: anywhere;
+  h1,
+  h2 {
+    color: var(--ink);
+    font-weight: 720;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    margin: 0;
+    font-size: 29px;
+  }
+  h2 {
+    font-size: 18px;
+    letter-spacing: -0.015em;
+  }
+  p {
+    color: var(--sub);
+    font: inherit;
+    font-weight: 500;
+    margin: 0;
+  }
+  strong {
+    font-weight: 700;
+  }
+  svg {
+    flex-shrink: 0;
+  }
+  :focus-visible {
+    outline: 3px solid light-dark(#3377cc, #93bcff);
+    outline-offset: 2px;
+  }
+  button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .eg-btn,
+  .eg-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 650;
+    border: 1px solid light-dark(#d3dbe6, #44556f);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--ink);
+    min-height: 36px;
+    padding: 0 13px;
+    transition: background 0.14s;
+  }
+  .eg-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+  .eg-btn:hover,
+  .eg-close:hover {
+    background: light-dark(#edf2fa, #273752);
+  }
+  .eg-btn.primary {
+    background: var(--primary);
+    color: white;
+    border-color: transparent;
+    min-height: 40px;
+    padding: 0 17px;
+  }
+  .eg-btn.primary:hover {
+    background: light-dark(#112e65, #2759af);
+  }
+  .icon,
+  .eg-close {
+    width: 36px;
+    border-color: transparent;
+    color: var(--sub);
+    padding: 0;
+  }
+  .destructive:hover {
+    color: light-dark(#ad2525, #ffaaa2);
+    background: light-dark(#fff1ef, #46252b);
+  }
+  .danger {
+    background: #af2626;
+    color: white;
+    border: 0;
+  }
+  .danger:hover {
+    background: #8c1616;
+  }
+  [data-slot="input"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid light-dark(#bac6d5, #61718a);
+    padding: 0 12px;
+    border-radius: 7px;
+    font-weight: 500;
+  }
+  [data-slot="input"]:disabled {
+    background: light-dark(#f1f4f8, #1d2a40);
+  }
+  [data-slot="input"]::placeholder {
+    color: light-dark(#607189, #a6b7d1);
+  }
+  [data-slot="badge"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: light-dark(#eef2f8, #28374f);
+    color: light-dark(#314766, #d1e0fa);
+    font-weight: 650;
+    font-size: 13px;
+    border-radius: 5px;
+    padding: 3px 8px;
+  }
+  /* Keep short account states intact when the creator and actions compete for space. */
+  [data-slot="badge"]:is(.active, .inactive) {
+    white-space: nowrap;
+  }
+  [data-slot="badge"].active {
+    color: light-dark(#11664a, #79e4bf);
+    background: light-dark(#e5f6ee, #103d35);
+  }
+  .active:before,
+  .inactive:before {
+    content: "";
+    background: currentColor;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+  [data-slot="checkbox"] {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    flex: none;
+    background: var(--surface);
+    border: 1px solid #8796ac;
+    border-radius: 4px;
+  }
+  [data-slot="checkbox"][data-state="checked"] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+  }
+  [role="alert"],
+  [role="status"] {
+    background: light-dark(#ffefec, #49272e);
+    color: light-dark(#992625, #ffb4aa);
+    padding: 12px 16px;
+    border-radius: 7px;
+    margin-bottom: 16px;
+  }
+  [role="status"] {
+    color: light-dark(#155b45, #88ebc9);
+    background: light-dark(#e5f6ee, #103d35);
+  }
+}
+/* Keep navigation fixed while long directories use normal document scrolling. */
+.eg-layout,
+.eg-center {
+  min-height: 100dvh;
+  background: light-dark(#f6f8fb, #0e1727);
+}
+.eg-layout {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+}
+.eg-layout > aside {
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+.eg-rail {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 26px 16px 20px;
+  overflow: auto;
+}
+.eg-rail > a {
+  margin-left: 12px;
+  align-self: flex-start;
+}
+.eg-rail nav a::after {
+  content: none;
+}
+.eg-rail nav {
+  /* Reset the public mobile dropdown inside the admin drawer. */
+  position: static;
+  padding: 0;
+  box-shadow: none;
+  display: grid;
+  gap: 4px;
+  align-items: stretch;
+  justify-content: stretch;
+}
+/* Make the entire module heading a keyboard-accessible disclosure. */
+.eg-module {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding: 10px 13px;
+  border-radius: 7px;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  color: var(--sub);
+}
+.eg-module[aria-expanded="false"] svg {
+  transform: rotate(-90deg);
+}
+.eg-rail nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 7px;
+  color: light-dark(#465872, #c4d1e6);
+  font-size: 15px;
+  font-weight: 620;
+}
+.eg-rail nav svg,
+.eg-entry svg {
+  width: 18px;
+  height: 18px;
+}
+.eg-module:hover,
+.eg-rail nav a:hover,
+a.eg-entry:hover {
+  background: light-dark(#f5f7fb, #1e2d45);
+}
+.eg-rail nav [aria-current="page"] {
+  background: light-dark(#eaf0fb, #243956);
+  color: var(--accent);
+  font-weight: 750;
+  box-shadow: inset 3px 0 var(--orange);
+}
+/* Keep account actions beside View site, with a compact avatar on mobile. */
+.eg-account {
+  position: relative;
+}
+.eg-ui .eg-profile {
+  border: 0;
+  padding: 0 4px;
+}
+.eg-profile strong {
+  max-width: min(16vw, 200px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.eg-ui .eg-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 20;
+  width: min(272px, 92vw);
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px #07152f26;
+  background: var(--surface);
+}
+.eg-dropdown > div {
+  border-bottom: 1px solid var(--line);
+  padding: 9px 12px;
+  margin-bottom: 4px;
+}
+.eg-dropdown p {
+  font-size: 13px;
+}
+.eg-ui .eg-dropdown .eg-btn {
+  justify-content: flex-start;
+  border: none;
+  width: 100%;
+  gap: 10px;
+  min-height: 40px;
+}
+/* Match the selected admin palette, including toasts that survive a route change. */
+[data-admin-theme] [data-sonner-toast][data-styled="true"] {
+  font: 650 14px/1.45 "Urbanist Variable", Arial, sans-serif;
+  border-radius: 10px;
+}
+[data-admin-theme="dark"] [data-sonner-toaster] {
+  --success-bg: #103d35;
+  --success-border: #276755;
+  --success-text: #88ebc9;
+  --error-bg: #49272e;
+  --error-border: #813c49;
+  --error-text: #ffb4aa;
+}
+.eg-center > .eg-theme {
+  position: absolute;
+  right: 18px;
+  top: 16px;
+}
+.eg-ui .eg-theme .eg-day,
+[data-admin-theme="dark"] .eg-theme .eg-night {
+  display: none;
+}
+[data-admin-theme="dark"] .eg-ui .eg-day {
+  display: inline-flex;
+}
+[data-admin-theme="dark"] :is(.eg-rail, .eg-login) img {
+  content: url("/landing/eduvion-global-light.svg");
+  object-fit: contain;
+  height: 54px;
+  width: 125px;
+  margin-left: 0;
+}
+.eg-banner {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: center;
+  background: light-dark(#fff1db, #47321d);
+  color: light-dark(#763b03, #ffdc9e);
+  border-bottom: 1px solid light-dark(#f5d3a2, #815326);
+  padding: 10px 16px;
+}
+.eg-ui .eg-mimic {
+  color: var(--accent);
+}
+.eg-person {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.eg-profile > span,
+.eg-person > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 35px;
+  height: 35px;
+  text-transform: uppercase;
+  font-weight: 720;
+  color: var(--accent);
+  background: light-dark(#e7eefa, #263e63);
+  border-radius: 50%;
+}
+.eg-person p,
+.eg-entry p,
+.eg-panel td p,
+.eg-entry time {
+  font-size: 13px;
+  color: var(--sub);
+}
+.eg-body header {
+  /* The website header floats over the hero. Keep this one in document flow. */
+  position: static;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 0 clamp(18px, 4vw, 64px);
+  height: 68px;
+}
+.eg-body header > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eg-body header .eg-crumb span {
+  color: var(--sub);
+}
+.eg-ui .eg-menu {
+  display: none;
+}
+.eg-body main {
+  max-width: 1400px;
+  padding: 40px clamp(18px, 4vw, 64px);
+  margin: auto;
+}
+.eg-heading,
+.eg-toolbar,
+.eg-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.eg-heading {
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+.eg-heading p,
+.eg-title p,
+.eg-confirm p,
+.eg-login > p {
+  margin-top: 5px;
+  font-size: 15px;
+}
+.eg-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(295px, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+.eg-entry {
+  padding: 18px 21px;
+  border-top: 1px solid var(--line);
+}
+.eg-entry time {
+  text-align: right;
+}
+.eg-entry > svg:last-child {
+  margin-left: auto;
+}
+.eg-panel,
+.eg-login {
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 2px 4px #102a5805;
+  min-width: 0;
+}
+.eg-toolbar {
+  padding: 16px 21px;
+  min-height: 68px;
+  color: var(--sub);
+}
+.eg-toolbar label {
+  width: min(320px, 70%);
+  position: relative;
+}
+.eg-toolbar label svg {
+  position: absolute;
+  left: 12px;
+  top: 11px;
+}
+.eg-toolbar [data-slot="input"] {
+  padding-left: 38px;
+  height: 39px;
+}
+.eg-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.eg-panel th,
+.eg-panel td {
+  border-top: 1px solid var(--line);
+  padding: 15px 20px;
+  max-width: 28vw;
+}
+.eg-panel th {
+  white-space: nowrap;
+  background: light-dark(#f8f9fc, #1b283c);
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 650;
+  padding-block: 10px;
+}
+.eg-panel th:last-child {
+  text-align: right;
+}
+.eg-panel tr:hover {
+  background: light-dark(#fafcff, #19273d);
+}
+.eg-panel summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 650;
+}
+.eg-panel details[open] summary {
+  margin-bottom: 10px;
+}
+.eg-actions,
+.eg-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.eg-actions {
+  justify-content: flex-end;
+}
+.eg-panel td:last-child {
+  width: 1%;
+  white-space: nowrap;
+}
+.eg-panel .eg-actions {
+  flex-wrap: nowrap;
+}
+.eg-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--sub);
+}
+.eg-empty p {
+  margin-bottom: 12px;
+}
+/* Sheet and AlertDialog portals need independent stacking and scroll containment. */
+.eg-overlay {
+  position: fixed;
+  inset: 0;
+  background: #10234466;
+  z-index: 1000;
+}
+.eg-sheet,
+.eg-confirm,
+.eg-drawer {
+  position: fixed;
+  z-index: 1001;
+  background: var(--surface);
+  box-shadow: 0 12px 50px #10234424;
+}
+.eg-drawer {
+  inset: 0 auto 0 0;
+  width: min(300px, 90vw);
+}
+.eg-sheet {
+  inset: 0 0 0 auto;
+  width: min(490px, 100%);
+  display: flex;
+  flex-direction: column;
+}
+.eg-title,
+.eg-foot {
+  padding: 21px 26px;
+}
+.eg-title {
+  border-bottom: 1px solid var(--line);
+  padding-right: 60px;
+}
+.eg-foot {
+  border-top: 1px solid var(--line);
+}
+.eg-ui .eg-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+.eg-confirm {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(420px, 92vw);
+  padding: 26px;
+  border-radius: 12px;
+  max-height: 90dvh;
+  overflow: auto;
+}
+.eg-confirm .eg-actions {
+  margin-top: 24px;
+}
+.eg-sheet form {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.eg-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+.eg-sheet .eg-fields {
+  overflow: auto;
+  flex: 1;
+  padding: 24px 26px;
+}
+.eg-fields label,
+.eg-fields legend {
+  font-weight: 660;
+}
+.eg-fields label > span {
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 500;
+}
+.eg-fields [data-slot="input"] {
+  margin: 6px 0 3px;
+}
+.eg-fields .eg-toolbar {
+  padding: 0;
+  min-height: auto;
+}
+.eg-fields fieldset {
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.eg-fields legend {
+  padding-right: 12px;
+  margin-bottom: 8px;
+}
+.eg-fields .eg-choice {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.eg-choice:has(:disabled) {
+  color: var(--sub);
+  cursor: not-allowed;
+}
+.eg-center {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.eg-login {
+  width: min(410px, 100%);
+  padding: clamp(22px, 4vw, 38px);
+}
+/* Crop the transparent square padding in the existing PNG within admin only. */
+.eg-rail img,
+.eg-login img {
+  width: 180px;
+  height: 66px;
+  object-fit: cover;
+  margin-left: -26px;
+}
+.eg-login img {
+  margin-bottom: 18px;
+}
+.eg-login form {
+  margin: 24px 0;
+}
+.eg-login > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent);
+}
+.eg-password {
+  position: relative;
+}
+.eg-password input {
+  padding-right: 48px;
+}
+.eg-password button {
+  position: absolute;
+  right: 4px;
+  bottom: 6px;
+}
+/* Keep common role names readable while allowing unusually long names to wrap. */
+@media (min-width: 881px) {
+  .eg-panel td[data-label="Roles"] .eg-tags {
+    min-width: 90px;
+  }
+}
+@media (min-width: 1081px) and (max-width: 1260px) {
+  .eg-layout {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+  .eg-body main,
+  .eg-body header {
+    padding-inline: 24px;
+  }
+}
+/* Leave room for Added By and the extra action before switching to labelled rows. */
+@media (min-width: 881px) and (max-width: 1350px) {
+  .eg-panel td,
+  .eg-panel th {
+    padding-inline: 9px;
+  }
+  .eg-panel .eg-actions {
+    gap: 4px;
+  }
+  .eg-panel .eg-btn {
+    padding-inline: 8px;
+  }
+  .eg-ui .eg-mimic svg {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .eg-crumb strong {
+    display: none;
+  }
+  .eg-body header .eg-tools {
+    gap: 5px;
+  }
+}
+/* Switch to labelled row groups at narrow widths without hiding actions. */
+@media (max-width: 1080px) {
+  .eg-layout {
+    display: block;
+  }
+  .eg-layout > aside {
+    display: none;
+  }
+  .eg-ui .eg-menu {
+    display: inline-flex;
+    padding: 0;
+    width: 36px;
+  }
+}
+@media (max-width: 880px) {
+  .eg-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .eg-body main {
+    padding: 24px 14px;
+  }
+  .eg-toolbar,
+  .eg-entry {
+    padding: 14px;
+  }
+  .eg-panel table,
+  .eg-panel tbody,
+  .eg-panel tr,
+  .eg-panel td {
+    display: block;
+  }
+  .eg-panel thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .eg-panel tr {
+    padding: 12px 15px;
+    border-top: 1px solid var(--line);
+  }
+  .eg-panel td,
+  .eg-panel td:last-child {
+    padding: 6px 0;
+    border: 0;
+    max-width: none;
+    width: auto;
+  }
+  .eg-panel td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .eg-panel td[data-label]:before {
+    content: attr(data-label);
+    color: var(--sub);
+    flex: none;
+    font-size: 13px;
+  }
+  .eg-panel td:has(.eg-actions:empty) {
+    display: none;
+  }
+  .eg-ui [data-slot="input"] {
+    font-size: 16px;
+  }
+  .eg-ui .eg-btn {
+    min-height: 40px;
+  }
+  .eg-body header {
+    padding: 0 12px;
+  }
+  .eg-ui .eg-profile strong,
+  .eg-ui .eg-profile svg,
+  .eg-body header .eg-crumb span,
+  .eg-body header .eg-crumb > svg {
+    display: none;
+  }
+  .eg-panel .eg-actions {
+    flex-wrap: wrap;
+  }
+  .eg-entry time {
+    max-width: 36%;
+  }
+}

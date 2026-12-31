@@ -1,4 +1,5 @@
 "use client";
+import { useSiteData } from "@/frontend/shared/components/common/site-data-context";
 import { Button } from "@/frontend/shared/components/ui/button";
 import {
   progressReasons,
@@ -20,14 +21,8 @@ import { useGSAP } from "@gsap/react";
 
 // Register once so React cleanup also removes scroll listeners.
 gsap.registerPlugin(ScrollTrigger, useGSAP);
-const places = [
-  ["Australia", "Sydney"],
-  ["New Zealand", "Auckland"],
-  ["United Kingdom", "London"],
-  ["Canada", "Toronto"],
-];
-// Give each skyline a different flight path and a local symbol.
-const routes = [
+
+const FALLBACK_ROUTES = [
   "M20 211 C115 230 318 102 240 72 C161 42 153 259 446 52",
   "M20 211 C66 76 198 203 295 121 C380 49 261 20 273 101 S384 113 446 52",
   "M20 211 C145 229 97 70 183 110 S229 232 282 177 Q375 82 446 52",
@@ -36,14 +31,23 @@ const routes = [
 
 // Keep the visual destination and the consultation topic in sync.
 export default function Hero() {
-  const { active, select, swipe, direction } = useSwipe(places.length);
+  const { heroSlides, heroCopy, officeContact } = useSiteData();
+  const slides = heroSlides;
+  const { active, select, swipe, direction } = useSwipe(Math.max(slides.length, 1));
+  const safeIndex = active < slides.length ? active : 0;
   const root = useRef<HTMLDivElement>(null);
-  const [country, city] = places[active];
+  const current = slides[safeIndex];
+  const country = current?.country ?? "Australia";
+  const city = current?.city ?? "Sydney";
+  const imageUrl = current?.imageUrl ?? "/landing/sydney.webp";
+  const routePath =
+    current?.routePath || FALLBACK_ROUTES[safeIndex % FALLBACK_ROUTES.length];
+  const waNumber = officeContact.whatsappNumber || "8801886111080";
+
   // Use native scrolling and skip decorative movement for reduced motion.
   useGSAP(
     () => {
       const media = gsap.matchMedia();
-      // Desktop has room to hold the introduction while each benefit opens.
       media.add(
         "(min-width:901px) and (min-height:730px) and (prefers-reduced-motion:no-preference)",
         progressReasons,
@@ -53,7 +57,6 @@ export default function Hero() {
         () => revealRows(".reasons li"),
       );
       media.add("(prefers-reduced-motion: no-preference)", () => {
-        // The sticky heading moves independently of its track, so observe its actual position.
         const stopHeading = revealStickyHeading();
         document
           .querySelectorAll(
@@ -70,7 +73,6 @@ export default function Hero() {
               scrollTrigger: replay(heading),
             });
           });
-        // Tie each reveal to its own viewport crossing, including on phones.
         revealRows(".subjects details,.questions details");
         revealServiceCards();
         drawCampus();
@@ -97,6 +99,7 @@ export default function Hero() {
     },
     { scope: root },
   );
+
   return (
     <div ref={root} id="home">
       <SiteNav activeRoute="home" />
@@ -104,19 +107,19 @@ export default function Hero() {
         {/* Account for the full-height crop on narrow screens. */}
         <div className="view">
           <Image
-            key={city}
-            src={"/landing/" + city.toLowerCase() + ".webp"}
-            alt=""
+            key={current?.id ?? city}
+            src={imageUrl}
+            alt={current?.altText ?? ""}
             fill
+            unoptimized={!imageUrl.startsWith("/landing/")}
             sizes="(max-width: 1100px) 1280px, 100vw"
-            preload={active === 0}
-            style={{ objectPosition: active === 0 ? "67% center" : "center" }}
+            preload={safeIndex === 0}
+            style={{ objectPosition: safeIndex === 0 ? "67% center" : "center" }}
           />
         </div>
         <div className="wrap stage">
-          {/* Remount only the drawing on selection so it traces once per destination. */}
           <svg
-            key={city}
+            key={current?.id ?? city}
             className={"flight " + city.toLowerCase()}
             viewBox="0 0 520 250"
             aria-hidden="true"
@@ -127,26 +130,16 @@ export default function Hero() {
             strokeLinejoin="round"
           >
             <circle cx="20" cy="211" r="7" fill="var(--orange)" />
-            <path className="trail" pathLength="1" d={routes[active]} />
-            {/* A paper plane, silver fern, clock tower and maple leaf mark the four routes. */}
+            <path className="trail" pathLength="1" d={routePath} />
             <g className="plane" fill="var(--orange)">
-              {active === 0 && (
+              {safeIndex % 4 === 0 && (
                 <g>
-                  <path
-                    d="M440 36 503 12 473 75 461 50Z"
-                    fill="var(--orange)"
-                  />
-                  <path
-                    d="M461 50 503 12 453 43 M461 50 450 62 453 43"
-                    fill="white"
-                  />
-                  <path
-                    d="M380 29v22m-11-11h22M493 105v14m-7-7h14"
-                    stroke="#ff963e"
-                  />
+                  <path d="M440 36 503 12 473 75 461 50Z" fill="var(--orange)" />
+                  <path d="M461 50 503 12 453 43 M461 50 450 62 453 43" fill="white" />
+                  <path d="M380 29v22m-11-11h22M493 105v14m-7-7h14" stroke="#ff963e" />
                 </g>
               )}
-              {active === 1 && (
+              {safeIndex % 4 === 1 && (
                 <g transform="translate(444 55) rotate(30)">
                   <path d="M0 8Q-28-27 0-72Q28-27 0 8Z" />
                   <path
@@ -155,7 +148,7 @@ export default function Hero() {
                   />
                 </g>
               )}
-              {active === 2 && (
+              {safeIndex % 4 === 2 && (
                 <g>
                   <path d="M447 90V38L464 6 481 38V90Z" />
                   <circle cx="464" cy="54" r="12" fill="#102a58" />
@@ -165,26 +158,23 @@ export default function Hero() {
                   />
                 </g>
               )}
-              {active === 3 && (
+              {safeIndex % 4 === 3 && (
                 <path d="M475 91V70L450 74 454 66 433 48 442 45 439 29 457 37 459 30 467 46 461 14 471 19 478 3 486 19 496 14 489 46 498 30 500 37 516 29 513 46 519 49 501 66 505 74 480 70 480 91Z" />
               )}
             </g>
           </svg>
           <div className="intro">
-            <p className="label">Education &amp; migration pathways</p>
+            <p className="label">{heroCopy.eyebrow}</p>
             <h1>
-              Ambition
+              {heroCopy.headlineTop}
               <br />
-              without <em>borders.</em>
+              <em>{heroCopy.headlineEmphasis}</em>
             </h1>
-            <p className="summary">
-              From choosing a course to preparing for departure, our Dhaka team
-              helps you plan your studies abroad.
-            </p>
+            <p className="summary">{heroCopy.summary}</p>
             <Button asChild>
               <a
                 href={
-                  "https://wa.me/8801886111080?text=" +
+                  `https://wa.me/${waNumber}?text=` +
                   encodeURIComponent(
                     "Hello Eduvion, I’d like to discuss studying in " +
                       country +
@@ -192,7 +182,7 @@ export default function Hero() {
                   )
                 }
               >
-                Start your journey{" "}
+                {heroCopy.primaryCtaLabel}{" "}
                 <svg
                   className="journeyCap"
                   aria-hidden="true"
@@ -210,8 +200,8 @@ export default function Hero() {
               </a>
             </Button>
             <Button asChild variant="secondary">
-              <a href="#services">
-                Explore services{" "}
+              <a href={heroCopy.secondaryCtaUrl}>
+                {heroCopy.secondaryCtaLabel}{" "}
                 <svg
                   aria-hidden="true"
                   width="22"
@@ -230,7 +220,7 @@ export default function Hero() {
           </div>
           <div className="picker" id="destinations">
             <div className="status">
-              <strong>Explore destinations</strong>
+              <strong>{heroCopy.pickerHeading}</strong>
               <span aria-live="polite">
                 <svg
                   width="17"
@@ -248,20 +238,21 @@ export default function Hero() {
               </span>
             </div>
             <div className="places">
-              {places.map(([name, town], i) => (
+              {slides.map((slide, i) => (
                 <Button
                   variant="unstyled"
-                  key={town}
-                  aria-pressed={active === i}
+                  key={slide.id}
+                  aria-pressed={safeIndex === i}
                   onClick={() => select(i)}
                 >
                   <Image
-                    src={"/landing/" + town.toLowerCase() + ".webp"}
+                    src={slide.imageUrl}
                     alt=""
                     width={66}
                     height={46}
+                    unoptimized={!slide.imageUrl.startsWith("/landing/")}
                   />
-                  {name}
+                  {slide.country}
                   <span>
                     <svg
                       aria-hidden="true"

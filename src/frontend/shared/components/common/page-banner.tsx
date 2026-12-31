@@ -23,7 +23,16 @@ export function PageBanner({
     <section className={image ? "pageBanner pageBannerPhoto" : "pageBanner pageBannerNavy"}>
       {image && (
         <div className="pageBannerBg" aria-hidden="true">
-          <Image src={image} alt="" fill priority sizes="100vw" />
+          {/* Load the visible page banner immediately without preloading lower-page copies. */}
+          <Image
+            src={image}
+            alt=""
+            fill
+            loading="eager"
+            fetchPriority="high"
+            unoptimized={!image.startsWith("/landing/")}
+            sizes="100vw"
+          />
         </div>
       )}
       <div className="wrap pageBannerBody">
